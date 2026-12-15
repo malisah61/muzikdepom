@@ -37,8 +37,21 @@ class Http(private val client: OkHttpClient) {
         return withContext(Dispatchers.Default) { DepoJson.parseToJsonElement(body) }
     }
 
-    private suspend fun text(url: HttpUrl): String = suspendCancellableCoroutine { waiter ->
-        val request = Request.Builder().url(url).header("Accept", "application/json").build()
+    /** Adresteki içeriğin türü, ör. "audio/mpeg". Gövdeyi indirmez. */
+    suspend fun contentType(address: String): String =
+        send(Request.Builder().url(address).header("Range", "bytes=0-1").build()) { response ->
+            if (!response.isSuccessful) throw HttpException(response.code, response.request.url.host)
+            response.header("Content-Type").orEmpty().substringBefore(';').trim().lowercase()
+        }
+
+    private suspend fun text(url: HttpUrl): String =
+        send(Request.Builder().url(url).header("Accept", "application/json").build()) { response ->
+            val body = response.body?.string().orEmpty()
+            if (!response.isSuccessful) throw HttpException(response.code, url.host, body.take(600))
+            body
+        }
+
+    private suspend fun <T> send(request: Request, read: (Response) -> T): T = suspendCancellableCoroutine { waiter ->
         val call = client.newCall(request)
         waiter.invokeOnCancellation { call.cancel() }
         call.enqueue(object : Callback {
@@ -47,13 +60,7 @@ class Http(private val client: OkHttpClient) {
             }
 
             override fun onResponse(call: Call, response: Response) {
-                val result = runCatching {
-                    response.use {
-                        val body = it.body?.string().orEmpty()
-                        if (!it.isSuccessful) throw HttpException(it.code, url.host, body.take(600))
-                        body
-                    }
-                }
+                val result = runCatching { response.use(read) }
                 if (!waiter.isActive) return
                 result.fold({ waiter.resume(it) }, { waiter.resumeWithException(it) })
             }

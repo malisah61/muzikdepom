@@ -1,36 +1,32 @@
 package com.mehmetalisahin.muzikdepom.data
 
 import java.io.File
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 
-/** Ana sayfa raflarının son iyi hâli. Kaynak o an yanıt vermezse ya da internet yoksa raf bununla açılır. */
+/** Ana sayfa raflarının son hâli. Uygulama açılır açılmaz bununla dolar; internet yoksa da boş kalmaz. */
 class Kept(private val folder: File) {
 
-    suspend fun <T> list(name: String, item: KSerializer<T>, fetch: suspend () -> List<T>): List<T> {
-        val file = File(folder, "$name.json")
-        val format = ListSerializer(item)
-        try {
-            val fresh = fetch()
-            if (fresh.isNotEmpty()) {
-                withContext(Dispatchers.IO) {
-                    runCatching {
-                        folder.mkdirs()
-                        file.writeText(DepoJson.encodeToString(format, fresh))
-                    }
-                }
+    class Shelf<T>(val items: List<T>, val ageMs: Long)
+
+    suspend fun <T> read(name: String, item: KSerializer<T>): Shelf<T>? = withContext(Dispatchers.IO) {
+        runCatching {
+            val file = File(folder, "$name.json")
+            if (!file.exists()) return@runCatching null
+            val items = DepoJson.decodeFromString(ListSerializer(item), file.readText())
+            if (items.isEmpty()) null else Shelf(items, System.currentTimeMillis() - file.lastModified())
+        }.getOrNull()
+    }
+
+    suspend fun <T> write(name: String, item: KSerializer<T>, items: List<T>) {
+        if (items.isEmpty()) return
+        withContext(Dispatchers.IO) {
+            runCatching {
+                folder.mkdirs()
+                File(folder, "$name.json").writeText(DepoJson.encodeToString(ListSerializer(item), items))
             }
-            return fresh
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            val last = withContext(Dispatchers.IO) {
-                runCatching { DepoJson.decodeFromString(format, file.readText()) }.getOrNull()
-            }
-            return last?.takeIf { it.isNotEmpty() } ?: throw e
         }
     }
 }

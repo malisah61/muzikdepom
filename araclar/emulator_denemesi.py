@@ -336,8 +336,8 @@ def test_youtube_site():
     time.sleep(22)
     shot("17-youtube-sitesi")
     check("Uygulama içi YouTube açılıyor", ok and find("YouTube") is not None)
-    # Sonuçlardan birine dokun: video değil, seçenekler açılmalı.
-    shell("input tap 540 1300")
+    # İlk sonuca dokun: video değil, seçenekler açılmalı.
+    shell("input tap 380 640")
     picked = wait_for("Listeye ekle", 15) is not None
     time.sleep(2)
     shot("17b-youtube-secim")
@@ -355,11 +355,25 @@ def share(link):
     shell(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '{link}' -n {MAIN}")
 
 
-def stage_seconds():
-    """Taklit oynatıcının ekranda yazan saniyesi (yoksa -1)."""
-    node = find(" / 20", exact=False)
-    match = re.search(r"(\d+) / 20", (node.get("text", "") + node.get("content-desc", ""))) if node is not None else None
-    return int(match.group(1)) if match else -1
+def on_stage():
+    """Taklit YouTube oynatıcısı çalıyor mu? (Duraklat düğmesi görünür, medya oturumu ise susar.)"""
+    return session()[0] != 3 and find("Duraklat") is not None
+
+
+def open_player():
+    shell(f"am start -n {MAIN} --ez oynaticiyi_ac true")
+    time.sleep(2.5)
+
+
+def to_video():
+    """Önceki düğmesiyle sıranın başındaki videoya döner."""
+    open_player()
+    for _ in range(3):
+        if on_stage():
+            return True
+        tap_text("Önceki", 8)
+        time.sleep(2.5)
+    return on_stage()
 
 
 def test_two_players():
@@ -370,10 +384,9 @@ def test_two_players():
     tap_text("Çal")
     check("İlk YouTube parçasından önce açıklama çıkıyor", wait_for("Anladım", 8) is not None)
     tap_text("Anladım", 5)
-    time.sleep(6)
+    time.sleep(5)
     shot("30-taklit-oynatici")
-    first = stage_seconds()
-    check("YouTube sahnesi çalıyor", find("Duraklat") is not None, f"{first}. saniye")
+    check("YouTube sahnesi çalıyor", on_stage())
 
     # Sıraya arka planda çalabilen bir parça ekle
     shell("input keyevent 4")
@@ -388,20 +401,25 @@ def test_two_players():
         tap_text("Sıranın sonuna ekle", 8)
     time.sleep(1)
 
-    # Video biterken sıradaki parçaya kendiliğinden geçmeli
-    moved = wait_playing(35)
-    check("Video bitince sıradaki parça kendiliğinden başlıyor", moved, session()[2])
-    shot("32-videodan-parcaya")
-
-    # Önceki düğmesi videoya döndürmeli
-    shell(f"am start -n {MAIN} --ez oynaticiyi_ac true")
-    time.sleep(2)
-    tap_text("Önceki", 8)
+    # Videonun sonuna sar; bitince sıradaki parça kendiliğinden başlamalı
+    open_player()
+    bar = find("Parçanın neresinde")
+    if bar is not None:
+        x1, y1, x2, y2 = box(bar)
+        shell(f"input tap {x1 + int((x2 - x1) * 0.94)} {(y1 + y2) // 2}")
     time.sleep(1)
-    if session()[0] == 3:
-        tap_text("Önceki", 8)
-    time.sleep(4)
-    check("Önceki düğmesi videoya dönüyor", session()[0] != 3 and find("Duraklat") is not None, f"{stage_seconds()}. saniye")
+    shot("32-video-sonu")
+    moved = wait_playing(40)
+    check("Video bitince sıradaki parça kendiliğinden başlıyor", moved, session()[2])
+    check("Önceki düğmesi videoya dönüyor", to_video())
+
+    # Kulaklık düğmesi
+    shell("input keyevent 79")
+    time.sleep(2)
+    check("Kulaklık düğmesi videoyu duraklatıyor", find("Çal") is not None and not on_stage())
+    shell("input keyevent 79")
+    time.sleep(2)
+    check("Kulaklık düğmesi videoyu sürdürüyor", on_stage())
 
     # Başka uygulamaya geçince küçük pencere
     shell("input keyevent 3")
@@ -410,28 +428,30 @@ def test_two_players():
     check("Başka uygulamaya geçince küçük pencere açılıyor", pinned())
     back_to_app()
     time.sleep(1)
-    check("Uygulamaya dönünce küçük pencere büyüyor", not pinned())
+    check("Uygulamaya dönünce küçük pencere büyüyor, video sürüyor", not pinned() and on_stage())
 
     # Ekran kapanınca video susmalı, sıradaki arka plan parçası çalmalı
-    if session()[0] == 3:
-        tap_text("Önceki", 8)
-        time.sleep(1)
-        tap_text("Önceki", 8)
-    tap_text("Önceki", 5)
-    time.sleep(3)
-    shell("input keyevent 223")
-    time.sleep(8)
-    quick = session()
-    time.sleep(25)
-    late = session()
-    check(
-        "Ekran kapanınca videodan arka plan parçasına geçiyor",
-        quick[0] == 3 and late[0] == 3 and audio_running(),
-        f"{quick[2]} durum={quick[0]}, 25 sn sonra durum={late[0]}",
-    )
-    wake()
+    def screen_off(name):
+        shell("input keyevent 223")
+        time.sleep(8)
+        quick = session()
+        time.sleep(25)
+        late = session()
+        check(
+            name,
+            quick[0] == 3 and late[0] == 3 and audio_running(),
+            f"{quick[2]} durum={quick[0]}, 25 sn sonra durum={late[0]}",
+        )
+        wake()
+
+    screen_off("Ekran kapanınca videodan arka plan parçasına geçiyor")
     back_to_app()
     shot("34-ekran-acilinca")
+    if to_video():
+        shell("input keyevent 3")
+        time.sleep(4)
+        screen_off("Küçük pencere açıkken ekran kapanınca da geçiyor")
+    back_to_app()
 
 
 def test_resume_after_kill():

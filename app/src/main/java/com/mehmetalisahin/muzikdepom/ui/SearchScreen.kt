@@ -207,7 +207,7 @@ private fun LinkResult(state: SearchState, model: DepoModel) {
     when (val link = state.linked) {
         null -> Unit
         Load.Busy -> RowSkeleton(1)
-        is Load.Failed -> Trouble("Bu bağlantı açılamadı. Video gizli ya da kaldırılmış olabilir.", { model.submitSearch() })
+        is Load.Failed -> Trouble("Bu bağlantıdan müzik çıkmadı. Herkese açık bir YouTube videosu ya da doğrudan ses dosyası bağlantısı olmalı.", { model.submitSearch() })
         is Load.Ready -> {
             val track = link.value
             Column(Modifier.padding(top = 12.dp)) {

@@ -51,7 +51,7 @@ class Depo(app: Application) {
 
     val streamClient: OkHttpClient = client.newBuilder().readTimeout(30, TimeUnit.SECONDS).build()
 
-    private val http = Http(client)
+    val http = Http(client)
     val settings = Settings(app)
     val audius = Audius(http)
     val openverse = Openverse(http)

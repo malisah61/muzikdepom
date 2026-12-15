@@ -62,7 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun DepoScreen(model: DepoModel, inPip: Boolean) {
     DepoTheme {
         val now by model.now.collectAsStateWithLifecycle()
-        val video by model.stage.state.collectAsStateWithLifecycle()
+        val stage by model.stagePlace.collectAsStateWithLifecycle()
         val snackbar = remember { SnackbarHostState() }
 
         LaunchedEffect(Unit) {
@@ -73,9 +73,8 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
         }
         // Bildirimden açılınca sıra bir an sonra gelir; oynatıcı o zaman görünür.
         val playerShown = model.playerOpen && now.track != null
-        val stageOpen = video.track != null && video.problem == null
         // Sayfalarda gezinirken video yalnızca çalıyorken altta yer kaplar; duraklayınca mini oynatıcı yeter.
-        val docked = stageOpen && video.wanted && !playerShown
+        val docked = stage.open && stage.wanted && !playerShown
 
         BackHandler(enabled = model.canGoBack && !playerShown) { model.back() }
 
@@ -112,7 +111,7 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
                 PlayerScreen(model)
             }
 
-            if (stageOpen) StageView(model.stage, model.stageBounds, fill = inPip, shown = docked || playerShown)
+            if (stage.open) StageView(model.stage, model.stageBounds, fill = inPip, shown = docked || playerShown)
             if (!inPip) Sheets(model)
         }
         }

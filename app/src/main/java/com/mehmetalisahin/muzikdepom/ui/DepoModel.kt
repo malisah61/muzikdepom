@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.mehmetalisahin.muzikdepom.data.Album
 import com.mehmetalisahin.muzikdepom.data.ChartSong
 import com.mehmetalisahin.muzikdepom.data.HttpException
+import com.mehmetalisahin.muzikdepom.data.Kept
 import com.mehmetalisahin.muzikdepom.data.LibraryData
 import com.mehmetalisahin.muzikdepom.data.Source
 import com.mehmetalisahin.muzikdepom.data.Track
@@ -33,10 +34,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.KSerializer
 
 sealed interface Load<out T> {
     data object Busy : Load<Nothing>
@@ -54,6 +57,39 @@ class Loader<T>(private val scope: CoroutineScope, private val fetch: suspend ()
         if (job?.isActive == true || _state.value is Load.Ready) return
         _state.value = Load.Busy
         job = scope.launch { _state.value = attempt(fetch) }
+    }
+}
+
+/** Ana sayfa rafı: önce son bilinen hâliyle açılır, eskidiyse arkadan tazelenir. */
+class ShelfLoader<T>(
+    private val scope: CoroutineScope,
+    private val kept: Kept,
+    private val name: String,
+    private val item: KSerializer<T>,
+    private val fetch: suspend () -> List<T>,
+) {
+    private val _state = MutableStateFlow<Load<List<T>>>(Load.Busy)
+    val state: StateFlow<Load<List<T>>> = _state.asStateFlow()
+    private var job: Job? = null
+
+    fun load() {
+        if (job?.isActive == true) return
+        job = scope.launch {
+            val last = kept.read(name, item)
+            if (last != null) {
+                _state.value = Load.Ready(last.items)
+                if (last.ageMs in 0..FRESH_FOR) return@launch
+            } else {
+                _state.value = Load.Busy
+            }
+            val result = attempt(fetch)
+            if (result is Load.Ready) kept.write(name, item, result.value)
+            if (result is Load.Ready || last == null) _state.value = result
+        }
+    }
+
+    private companion object {
+        const val FRESH_FOR = 3 * 60 * 60 * 1000L
     }
 }
 
@@ -206,11 +242,14 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
 
     // ---- Ana sayfa
 
-    val charts = Loader(viewModelScope) { depo.kept.list("liste", ChartSong.serializer()) { depo.charts.turkey() } }
-    val radios = Loader(viewModelScope) { depo.kept.list("radyolar", Track.serializer()) { depo.radio.turkish() } }
-    val trending = Loader(viewModelScope) { depo.kept.list("haftalik", Track.serializer()) { depo.audius.trending() } }
-    val readyLists = Loader(viewModelScope) { depo.kept.list("hazir", Album.serializer()) { depo.audius.popularLists() } }
-    val records = Loader(viewModelScope) { depo.kept.list("plaklar", Album.serializer()) { depo.archive.turkishRecords() } }
+    val charts = shelf("liste", ChartSong.serializer()) { depo.charts.turkey() }
+    val radios = shelf("radyolar", Track.serializer()) { depo.radio.turkish() }
+    val trending = shelf("haftalik", Track.serializer()) { depo.audius.trending() }
+    val readyLists = shelf("hazir", Album.serializer()) { depo.audius.popularLists() }
+    val records = shelf("plaklar", Album.serializer()) { depo.archive.turkishRecords() }
+
+    private fun <T> shelf(name: String, item: KSerializer<T>, fetch: suspend () -> List<T>) =
+        ShelfLoader(viewModelScope, depo.kept, name, item, fetch)
 
     private val pages = HashMap<String, Loader<List<Track>>>()
 
@@ -227,6 +266,13 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
         pages.getOrPut("radyo:$tag") { Loader(viewModelScope) { depo.radio.turkish(tag) } }
 
     // ---- Çalan parça
+
+    /** Sahnenin yerleşimi. Saniyede iki kez değişen konum bilgisi bilerek dışarıda: bütün ekran yeniden çizilmesin. */
+    data class StagePlace(val open: Boolean = false, val wanted: Boolean = false)
+
+    val stagePlace: StateFlow<StagePlace> = stage.state
+        .map { StagePlace(open = it.track != null && it.problem == null, wanted = it.wanted) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, StagePlace())
 
     val now: StateFlow<Now> = combine(hub.state, stage.state, hub.onAir, hub.from, library.data) { player, video, onAir, from, data ->
         val track = player.track
@@ -321,7 +367,12 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
     fun forgetSearch(query: String) = library.forgetSearch(query)
 
     private suspend fun runSearch(query: String, submitted: Boolean) = coroutineScope {
-        if (YouTube.parse(query) != null || Regex("https?://\\S+").matches(query)) {
+        val link = YouTube.parse(query)
+        if (link != null && link.videoId == null && link.listId != null) {
+            importYouTubeList(link.listId)
+            return@coroutineScope
+        }
+        if (link != null || Regex("https?://\\S+").matches(query)) {
             _search.value = SearchState(text = query, ran = query, linked = Load.Busy)
             _search.update { it.copy(linked = attempt { resolveLink(query) }) }
             return@coroutineScope
@@ -392,6 +443,9 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
         val video = YouTube.parse(text)?.videoId
         if (video != null) return depo.youtube.describe(video)
         val url = Regex("https?://\\S+").find(text)!!.value
+        val type = depo.http.contentType(url)
+        val hls = "mpegurl" in type
+        if (!hls && !type.startsWith("audio/") && type != "application/ogg") throw IOException("Ses değil: $type")
         val name = url.substringBefore('?').substringAfterLast('/').let(Uri::decode).ifBlank { url.toUri().host.orEmpty() }
         return Track(
             id = "link:$url",
@@ -400,6 +454,7 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
             artist = url.toUri().host.orEmpty(),
             stream = url,
             page = url,
+            hls = hls,
         )
     }
 

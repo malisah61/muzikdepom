@@ -8,8 +8,8 @@
 <body>
 <div id="yazi">Taklit oynatıcı</div>
 <script>
-// YouTubeStage sayfasıyla aynı işlevler, aynı haberler. 20 saniyelik bir video gibi davranır.
-var sure = 20, an = 0, saat = null, kimlik = '';
+// YouTubeStage sayfasıyla aynı işlevler, aynı haberler. 90 saniyelik bir video gibi davranır.
+var sure = 90, an = 0, saat = null, kimlik = '';
 function yaz() { document.getElementById('yazi').textContent = kimlik + '  ' + Math.floor(an) + ' / ' + sure; }
 function bildir() { yaz(); Depo.zaman(an, sure); }
 function durdur() { clearInterval(saat); saat = null; }

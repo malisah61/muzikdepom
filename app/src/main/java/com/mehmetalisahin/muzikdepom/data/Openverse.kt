@@ -27,6 +27,6 @@ class Openverse(private val http: Http) {
                 page = item.text("foreign_landing_url"),
                 album = item.at("audio_set").text("title")?.plain(),
             )
-        }
+        }.distinctBy { it.id }
     }
 }

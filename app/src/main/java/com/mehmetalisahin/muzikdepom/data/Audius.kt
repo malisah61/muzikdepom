@@ -51,7 +51,7 @@ class Audius(private val http: Http) {
                 durationMs = ((item.number("duration") ?: 0.0) * 1000).toLong(),
                 page = item.text("permalink")?.let { if (it.startsWith("http")) it else "https://audius.co$it" },
             )
-        }
+        }.distinctBy { it.id }
 
         internal fun albums(root: JsonElement, host: String): List<Album> = root.list("data").mapNotNull { item ->
             Album(
@@ -63,7 +63,7 @@ class Audius(private val http: Http) {
                 spareArtwork = spareCovers(item),
                 trackCount = item.number("track_count")?.toInt() ?: 0,
             )
-        }
+        }.distinctBy { it.id }
 
         private fun cover(item: JsonElement): String? = item.at("artwork").let { art ->
             art.text("480x480") ?: art.text("1000x1000") ?: art.text("150x150")

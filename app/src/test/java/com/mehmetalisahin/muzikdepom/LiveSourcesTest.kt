@@ -37,10 +37,12 @@ class LiveSourcesTest {
         val failed = ArrayList<String>()
 
         suspend fun <T> check(name: String, show: (T) -> String, ask: suspend () -> List<T>): List<T> {
+            val start = System.currentTimeMillis()
             val result = runCatching { ask() }
+            val took = System.currentTimeMillis() - start
             val items = result.getOrDefault(emptyList())
             val error = result.exceptionOrNull()?.let { " HATA: ${it.message}" }.orEmpty()
-            report.appendLine("## $name: ${items.size}$error")
+            report.appendLine("## $name: ${items.size} ($took ms)$error")
             items.take(5).forEach { report.appendLine("- " + show(it)) }
             if (items.isEmpty()) failed += name
             return items
@@ -70,6 +72,11 @@ class LiveSourcesTest {
         check("Radyo arama", track) { radio.search("power") }
 
         check("Türkiye listesi", { "${it.rank}. ${it.artist} - ${it.title} kapak=${it.artwork != null}" }) { Charts(http).turkey() }
+        for (host in listOf("https://rss.marketingtools.apple.com", "https://rss.applemarketingtools.com")) {
+            val start = System.currentTimeMillis()
+            val answer = opens("$host/api/v2/tr/music/most-played/50/songs.json")
+            report.appendLine("- $host: $answer, ${System.currentTimeMillis() - start} ms")
+        }
         check("YouTube bilgi", track) { listOf(YouTube(http) { "" }.describe("jNQXAC9IVRw")) }
 
         report.appendLine("## Audius kapakları")

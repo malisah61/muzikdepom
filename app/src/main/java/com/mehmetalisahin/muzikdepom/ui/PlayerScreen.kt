@@ -74,23 +74,33 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.media3.common.Player
 import com.mehmetalisahin.muzikdepom.data.Track
 import com.mehmetalisahin.muzikdepom.player.Sleep
 import com.mehmetalisahin.muzikdepom.player.YouTubeStage
 import kotlinx.coroutines.delay
 
+/** [read] değerini aralıklarla yeniler; uygulama ekranda değilken durur, pil harcamaz. */
 @Composable
-fun rememberPosition(model: DepoModel, trackId: String?): Long {
-    val position by produceState(model.hub.positionMs(), trackId) {
-        while (true) {
-            value = model.hub.positionMs()
-            delay(400)
+private fun rememberTicking(every: Long, key: Any?, read: () -> Long): Long {
+    val owner = LocalLifecycleOwner.current
+    val value by produceState(read(), key) {
+        owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                value = read()
+                delay(every)
+            }
         }
     }
-    return position
+    return value
 }
+
+@Composable
+fun rememberPosition(model: DepoModel, trackId: String?): Long = rememberTicking(400, trackId, model.hub::positionMs)
 
 @Composable
 fun PlayerScreen(model: DepoModel) {
@@ -178,15 +188,7 @@ fun PlayerScreen(model: DepoModel) {
 private fun sleepLabel(sleep: Sleep?): String = when (sleep) {
     null -> "Uyku"
     Sleep.EndOfTrack -> "Parça bitince"
-    is Sleep.At -> {
-        val left by produceState(sleepLeft(sleep), sleep) {
-            while (true) {
-                value = sleepLeft(sleep)
-                delay(1_000)
-            }
-        }
-        clock(left)
-    }
+    is Sleep.At -> clock(rememberTicking(1_000, sleep) { sleepLeft(sleep) })
 }
 
 private fun sleepLeft(sleep: Sleep.At): Long =

@@ -46,7 +46,7 @@ class Archive(private val http: Http) {
                 artist = doc.text("creator")?.plain().orEmpty(),
                 artwork = "https://archive.org/services/img/$id",
             )
-        }
+        }.distinctBy { it.id }
 
         internal fun tracks(root: JsonElement, id: String, album: Album): List<Track> {
             val best = LinkedHashMap<String, Pair<Int, JsonElement>>()

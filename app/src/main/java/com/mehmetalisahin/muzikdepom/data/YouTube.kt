@@ -42,7 +42,7 @@ class YouTube(private val http: Http, private val key: () -> String) {
             "q" to query,
         ).list("items").mapNotNull { item ->
             snippetTrack(item.at("id").text("videoId"), item.at("snippet"))
-        }
+        }.distinctBy { it.id }
         if (found.isEmpty()) return found
         val lengths = runCatching {
             durations(data("videos", "part" to "contentDetails", "id" to found.joinToString(",") { it.stream }))

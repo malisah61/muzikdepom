@@ -304,9 +304,10 @@ private val RadioTags = listOf(
 @Composable
 fun RadiosPage(model: DepoModel) {
     var tag by rememberSaveable { mutableStateOf("") }
-    val loader = remember(tag) { if (tag.isEmpty()) model.radios else model.radiosTagged(tag) }
-    LaunchedEffect(loader) { loader.load() }
-    val state by loader.state.collectAsStateWithLifecycle()
+    val tagged = remember(tag) { if (tag.isEmpty()) null else model.radiosTagged(tag) }
+    val load = if (tagged == null) model.radios::load else tagged::load
+    LaunchedEffect(tagged) { tagged?.load() }
+    val state by (tagged?.state ?: model.radios.state).collectAsStateWithLifecycle()
     val now by model.now.collectAsStateWithLifecycle()
 
     Column(Modifier.fillMaxSize()) {
@@ -317,17 +318,17 @@ fun RadiosPage(model: DepoModel) {
         ) {
             items(RadioTags) { (label, code) -> Chip(label, tag == code, { tag = code }) }
         }
-        when (val load = state) {
+        when (val radios = state) {
             Load.Busy -> RowSkeleton(8)
-            is Load.Failed -> Trouble(load.reason, loader::load)
+            is Load.Failed -> Trouble(radios.reason, load)
             is Load.Ready -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 28.dp)) {
-                if (load.value.isEmpty()) item { Empty("Bu türde radyo yok", "Başka bir tür seç.") }
-                itemsIndexed(load.value, key = { _, it -> it.id }) { index, station ->
+                if (radios.value.isEmpty()) item { Empty("Bu türde radyo yok", "Başka bir tür seç.") }
+                itemsIndexed(radios.value, key = { _, it -> it.id }) { index, station ->
                     TrackRow(
                         track = station,
                         current = now.track?.id == station.id,
                         playing = now.playing,
-                        onClick = { model.play(load.value, index, "Türkiye radyoları") },
+                        onClick = { model.play(radios.value, index, "Türkiye radyoları") },
                         onMore = { model.sheet = Sheet.ForTrack(station) },
                     )
                 }
