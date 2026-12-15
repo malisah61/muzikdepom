@@ -124,7 +124,7 @@ def session():
 
 def audio_running():
     """Ses sistemine göre uygulama şu an gerçekten ses veriyor mu?"""
-    uid = re.search(r"userId=(\d+)", shell(f"dumpsys package {PKG}"))
+    uid = re.search(r"uid:(\d+)", shell(f"pm list packages -U {PKG}"))
     dump = shell("dumpsys audio")
     players = [line for line in dump.splitlines() if "AudioPlaybackConfiguration" in line]
     return any(uid and f"u/pid:{uid.group(1)}/" in line and "state:started" in line for line in players)
@@ -301,13 +301,16 @@ def test_youtube():
 
 
 def test_youtube_site():
+    shell("input keyevent 4")
+    time.sleep(1)
     tap_text("Ara")
+    shot("17-ara-yeniden")
     tap_text("Aramayı temizle", 5)
     time.sleep(1)
     shell("input keyevent 111")
     tap_text("YouTube’da gez", 10)
     time.sleep(20)
-    shot("17-youtube-sitesi")
+    shot("17b-youtube-sitesi")
     shell("input keyevent 4")
     time.sleep(2)
 
@@ -348,6 +351,8 @@ def main():
             adb("logcat", "-c")
             adb("logcat", "-b", "crash", "-c")
             back_to_app()
+    with open(f"{OUT}/ses-sistemi.txt", "w") as file:
+        file.write(shell("dumpsys audio")[:200000] + "\n=====\n" + shell("dumpsys media_session"))
     with open(f"{OUT}/gunluk.txt", "w") as file:
         file.write(adb("logcat", "-d", "-t", "4000", timeout=120))
     with open(f"{OUT}/rapor.md", "w") as file:
