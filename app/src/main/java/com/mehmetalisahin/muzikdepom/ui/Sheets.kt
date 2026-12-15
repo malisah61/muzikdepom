@@ -98,7 +98,7 @@ fun Sheets(model: DepoModel) {
         }
     }
     model.nameDialog?.let { NameBox(model, it) }
-    if (model.youtubeNotice) YouTubeNotice(model::closeYouTubeNotice)
+    if (model.youtubeNotice != null) YouTubeNotice(model::closeYouTubeNotice)
 }
 
 @Composable

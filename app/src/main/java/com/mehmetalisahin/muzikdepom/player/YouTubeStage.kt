@@ -137,7 +137,12 @@ class YouTubeStage {
             }
         }
         view.addJavascriptInterface(Bridge(view), "Depo")
-        view.loadDataWithBaseURL(ORIGIN, PAGE, "text/html", "utf-8", null)
+        val page = if (BuildConfig.SAHTE_YOUTUBE) {
+            context.assets.open("sahte-oynatici.html").use { it.readBytes().decodeToString() }
+        } else {
+            PAGE
+        }
+        view.loadDataWithBaseURL(ORIGIN, page, "text/html", "utf-8", null)
         return view
     }
 

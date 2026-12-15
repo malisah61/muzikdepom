@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html,body{margin:0;height:100%;background:#1d3557;color:#fff;font:600 22px sans-serif;display:grid;place-items:center}</style>
+</head>
+<body>
+<div id="yazi">Taklit oynatıcı</div>
+<script>
+// YouTubeStage sayfasıyla aynı işlevler, aynı haberler. 20 saniyelik bir video gibi davranır.
+var sure = 20, an = 0, saat = null, kimlik = '';
+function yaz() { document.getElementById('yazi').textContent = kimlik + '  ' + Math.floor(an) + ' / ' + sure; }
+function bildir() { yaz(); Depo.zaman(an, sure); }
+function durdur() { clearInterval(saat); saat = null; }
+function basla() {
+  if (an >= sure) an = 0;
+  if (!saat) saat = setInterval(function () {
+    an += 0.5; bildir();
+    if (an >= sure) { durdur(); Depo.durum(0); }
+  }, 500);
+  Depo.durum(1);
+}
+function yukle(id, saniye) { durdur(); kimlik = id; an = saniye; yaz(); Depo.durum(-1); Depo.durum(3); setTimeout(basla, 600); }
+function hazirla(id, saniye) { durdur(); kimlik = id; an = saniye; yaz(); Depo.durum(5); }
+function cal() { basla(); }
+function dur() { if (saat) { durdur(); Depo.durum(2); } }
+function git(saniye) { an = saniye; bildir(); }
+setTimeout(function () { Depo.hazir(); }, 400);
+</script>
+</body>
+</html>

@@ -5,7 +5,10 @@ Sınadıkları: uygulama açılıyor mu, parça ve radyo çalıyor mu, ana ekran
 çalmaya devam ediyor mu, YouTube oynatıcısı açılıyor mu, küçük pencere ve geçişler çalışıyor mu.
 Ekran görüntüleri `ekranlar/` klasörüne, özet `ekranlar/rapor.md` dosyasına yazılır.
 
-Kullanım: araclar/emulator_denemesi.py uygulama.apk
+YouTube, bulut sunucularına video vermiyor ("robot olmadığını doğrula"). Bu yüzden iki deneme var:
+asıl APK ile gerçek kaynaklar, `deneme` derlemesiyle (taklit YouTube oynatıcısı) iki oynatıcı arasındaki geçişler.
+
+Kullanım: araclar/emulator_denemesi.py app-release.apk app-deneme.apk
 """
 
 import os
@@ -15,8 +18,9 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = "com.mehmetalisahin.muzikdepom"
-MAIN = f"{PKG}/.MainActivity"
+APP = "com.mehmetalisahin.muzikdepom"
+PKG = APP
+MAIN = f"{PKG}/{APP}.MainActivity"
 OUT = "ekranlar"
 VIDEO = "https://youtu.be/jNQXAC9IVRw"
 
@@ -169,7 +173,10 @@ def wake():
     time.sleep(1.5)
 
 
-def start(apk):
+def start(apk, package):
+    global PKG, MAIN
+    PKG = package
+    MAIN = f"{PKG}/{APP}.MainActivity"
     adb("install", "-r", "-g", apk, timeout=180)
     shell("settings put system screen_off_timeout 1800000")
     shell("settings put global window_animation_scale 1")
@@ -340,15 +347,107 @@ def test_youtube_site():
         time.sleep(1)
 
 
-def test_youtube_in_chrome():
-    """Karşılaştırma: aynı video bu sunucuda Chrome'da açılıyor mu, yoksa YouTube sunucuyu mu engelliyor?"""
-    adb("root")
+def pinned():
+    return "pinned" in shell("dumpsys activity activities | grep -iE 'windowingMode|mWindowingMode|mode='")
+
+
+def share(link):
+    shell(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '{link}' -n {MAIN}")
+
+
+def stage_seconds():
+    """Taklit oynatıcının ekranda yazan saniyesi (yoksa -1)."""
+    node = find(" / 20", exact=False)
+    match = re.search(r"(\d+) / 20", (node.get("text", "") + node.get("content-desc", ""))) if node is not None else None
+    return int(match.group(1)) if match else -1
+
+
+def test_two_players():
+    """Aynı sırada bir YouTube parçası ve bir Audius parçası: ekran açıkken biri, kapanınca diğeri çalmalı."""
+    wait_for("Türkiye radyoları", 40)
+    share(VIDEO)
+    wait_for("Listeye ekle", 25)
+    tap_text("Çal")
+    check("İlk YouTube parçasından önce açıklama çıkıyor", wait_for("Anladım", 8) is not None)
+    tap_text("Anladım", 5)
+    time.sleep(6)
+    shot("30-taklit-oynatici")
+    first = stage_seconds()
+    check("YouTube sahnesi çalıyor", find("Duraklat") is not None, f"{first}. saniye")
+
+    # Sıraya arka planda çalabilen bir parça ekle
+    shell("input keyevent 4")
+    time.sleep(1.5)
+    shot("31-video-altta")
+    to_tab("Ara")
+    tap_text("Pop")
+    wait_for("Karıştır", 30)
+    more = find("için seçenekler", exact=False)
+    if more is not None:
+        tap(more)
+        tap_text("Sıranın sonuna ekle", 8)
+    time.sleep(1)
+
+    # Video biterken sıradaki parçaya kendiliğinden geçmeli
+    moved = wait_playing(35)
+    check("Video bitince sıradaki parça kendiliğinden başlıyor", moved, session()[2])
+    shot("32-videodan-parcaya")
+
+    # Önceki düğmesi videoya döndürmeli
+    shell(f"am start -n {MAIN} --ez oynaticiyi_ac true")
+    time.sleep(2)
+    tap_text("Önceki", 8)
+    time.sleep(1)
+    if session()[0] == 3:
+        tap_text("Önceki", 8)
+    time.sleep(4)
+    check("Önceki düğmesi videoya dönüyor", session()[0] != 3 and find("Duraklat") is not None, f"{stage_seconds()}. saniye")
+
+    # Başka uygulamaya geçince küçük pencere
+    shell("input keyevent 3")
+    time.sleep(4)
+    shot("33-kucuk-pencere")
+    check("Başka uygulamaya geçince küçük pencere açılıyor", pinned())
+    back_to_app()
+    time.sleep(1)
+    check("Uygulamaya dönünce küçük pencere büyüyor", not pinned())
+
+    # Ekran kapanınca video susmalı, sıradaki arka plan parçası çalmalı
+    if session()[0] == 3:
+        tap_text("Önceki", 8)
+        time.sleep(1)
+        tap_text("Önceki", 8)
+    tap_text("Önceki", 5)
     time.sleep(3)
-    shell("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
-    shell("am set-debug-app --persistent com.android.chrome")
-    shell("am start -a android.intent.action.VIEW -d 'https://m.youtube.com/watch?v=jNQXAC9IVRw' -n com.android.chrome/com.google.android.apps.chrome.Main")
+    shell("input keyevent 223")
+    time.sleep(8)
+    quick = session()
     time.sleep(25)
-    shot("21-karsilastirma-chrome")
+    late = session()
+    check(
+        "Ekran kapanınca videodan arka plan parçasına geçiyor",
+        quick[0] == 3 and late[0] == 3 and audio_running(),
+        f"{quick[2]} durum={quick[0]}, 25 sn sonra durum={late[0]}",
+    )
+    wake()
+    back_to_app()
+    shot("34-ekran-acilinca")
+
+
+def test_resume_after_kill():
+    """Uygulama tamamen kapatılıp açılınca son sıra yerinde durmalı, kendiliğinden çalmamalı."""
+    before = session()[2]
+    shell("input keyevent 127")
+    time.sleep(2)
+    shell(f"am force-stop {PKG}")
+    time.sleep(2)
+    back_to_app()
+    time.sleep(6)
+    after = session()
+    check("Kapatılıp açılınca son sıra duruyor", after[0] != 3 and find("Çal") is not None, f"önce {before}, sonra {after[2]}")
+    tap_text("Çal", 8)
+    check("Kaldığı yerden çalıyor", wait_playing(30), session()[2])
+    shot("35-kaldigi-yerden")
 
 
 def test_shelf():
@@ -373,13 +472,7 @@ def test_shelf():
     shot("20-ayarlar")
 
 
-def main():
-    os.makedirs(OUT, exist_ok=True)
-    start(sys.argv[1])
-    steps = [
-        test_home, test_stream_in_background, test_radio, test_search,
-        test_youtube, test_youtube_site, test_shelf, test_youtube_in_chrome,
-    ]
+def run(steps):
     for step in steps:
         try:
             step()
@@ -392,6 +485,18 @@ def main():
             adb("logcat", "-c")
             adb("logcat", "-b", "crash", "-c")
             back_to_app()
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    report.append(f"# Android {shell('getprop ro.build.version.release').strip()}")
+    start(sys.argv[1], APP)
+    run([test_home, test_stream_in_background, test_radio, test_search, test_youtube, test_youtube_site, test_shelf])
+    shell(f"am force-stop {PKG}")
+    if len(sys.argv) > 2:
+        report.append("\n# Taklit oynatıcıyla geçişler")
+        start(sys.argv[2], APP + ".deneme")
+        run([test_two_players, test_resume_after_kill])
     with open(f"{OUT}/ses-sistemi.txt", "w") as file:
         file.write(shell("dumpsys audio")[:200000] + "\n=====\n" + shell("dumpsys media_session"))
     with open(f"{OUT}/gunluk.txt", "w") as file:

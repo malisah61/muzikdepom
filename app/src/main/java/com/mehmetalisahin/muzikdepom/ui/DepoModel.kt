@@ -119,6 +119,8 @@ sealed interface Sheet {
     data object SleepTimer : Sheet
 }
 
+data class PendingPlay(val tracks: List<Track>, val index: Int, val from: String)
+
 /** Ad sorulan pencere: yeni liste ya da var olanın adını değiştirme. */
 data class NameDialog(val listId: String? = null, val current: String = "", val track: Track? = null)
 
@@ -169,7 +171,9 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
         private set
     var sheet by mutableStateOf<Sheet?>(null)
     var nameDialog by mutableStateOf<NameDialog?>(null)
-    var youtubeNotice by mutableStateOf(false)
+
+    /** İlk YouTube parçasından önce gösterilen açıklama; kapanınca [PendingPlay] çalmaya başlar. */
+    var youtubeNotice by mutableStateOf<PendingPlay?>(null)
         private set
 
     /** YouTube oynatıcısının ekranda kapladığı yer (piksel). */
@@ -254,10 +258,11 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
             openPlayer()
             return
         }
-        if (track.isYouTube) {
-            openPlayer()
-            noticeYouTube()
+        if (track.isYouTube && !settings.youtubeNoticeSeen) {
+            youtubeNotice = PendingPlay(tracks, index, from)
+            return
         }
+        if (track.isYouTube) openPlayer()
         hub.play(tracks, index, from)
     }
 
@@ -277,13 +282,11 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    private fun noticeYouTube() {
-        if (!settings.youtubeNoticeSeen) youtubeNotice = true
-    }
-
     fun closeYouTubeNotice() {
         settings.youtubeNoticeSeen = true
-        youtubeNotice = false
+        val pending = youtubeNotice ?: return
+        youtubeNotice = null
+        play(pending.tracks, pending.index, pending.from)
     }
 
     // ---- Arama

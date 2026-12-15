@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -70,16 +71,18 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
                 snackbar.showSnackbar(message, duration = SnackbarDuration.Short)
             }
         }
-        LaunchedEffect(now.track == null) { if (now.track == null) model.closePlayer() }
+        // Bildirimden açılınca sıra bir an sonra gelir; oynatıcı o zaman görünür.
+        val playerShown = model.playerOpen && now.track != null
         val stageOpen = video.track != null && video.problem == null
         // Sayfalarda gezinirken video yalnızca çalıyorken altta yer kaplar; duraklayınca mini oynatıcı yeter.
-        val docked = stageOpen && video.wanted && !model.playerOpen
+        val docked = stageOpen && video.wanted && !playerShown
 
-        BackHandler(enabled = model.canGoBack && !model.playerOpen) { model.back() }
+        BackHandler(enabled = model.canGoBack && !playerShown) { model.back() }
 
         CompositionLocalProvider(LocalContentColor provides Ink.Cream) {
         Box(Modifier.fillMaxSize().background(Ink.Ground)) {
-            Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            // Oynatıcı açıkken arkada kalan sayfa ekran okuyucuya okunmaz.
+            Column(Modifier.fillMaxSize().statusBarsPadding().then(if (playerShown) Modifier.clearAndSetSemantics {} else Modifier)) {
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     CurrentScreen(model)
                     SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter)) { data ->
@@ -93,7 +96,7 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
                             .fillMaxWidth()
                             .aspectRatio(16f / 9f)
                             .background(Color.Black)
-                            .onGloballyPositioned { if (!model.playerOpen) model.stageBounds = it.boundsInRoot() },
+                            .onGloballyPositioned { if (!playerShown) model.stageBounds = it.boundsInRoot() },
                     )
                 }
                 if (now.track != null) MiniPlayer(model, now)
@@ -101,15 +104,15 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
             }
 
             AnimatedVisibility(
-                visible = model.playerOpen && now.track != null,
+                visible = playerShown,
                 enter = slideInVertically(tween(320, easing = FastOutSlowInEasing)) { it },
                 exit = slideOutVertically(tween(260, easing = FastOutSlowInEasing)) { it },
             ) {
-                BackHandler(enabled = model.playerOpen) { model.closePlayer() }
+                BackHandler(enabled = playerShown) { model.closePlayer() }
                 PlayerScreen(model)
             }
 
-            if (stageOpen) StageView(model.stage, model.stageBounds, fill = inPip, shown = docked || model.playerOpen)
+            if (stageOpen) StageView(model.stage, model.stageBounds, fill = inPip, shown = docked || playerShown)
             if (!inPip) Sheets(model)
         }
         }

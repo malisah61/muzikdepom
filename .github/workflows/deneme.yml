@@ -28,7 +28,7 @@ jobs:
       - name: Testler ve APK
         run: |
           set -o pipefail
-          ./gradlew --console=plain testReleaseUnitTest assembleRelease 2>&1 | tee derleme.txt
+          ./gradlew --console=plain testReleaseUnitTest assembleRelease assembleDeneme 2>&1 | tee derleme.txt
 
       - name: Hataları özetle
         if: failure()
@@ -40,7 +40,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: |
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/apk/deneme/app-deneme.apk
 
       - name: Kaynakları canlı sına
         continue-on-error: true
@@ -63,6 +65,10 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 36]
     steps:
       - uses: actions/checkout@v5
 
@@ -79,7 +85,7 @@ jobs:
       - name: Emülatörde dene
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           profile: pixel_6
@@ -87,20 +93,20 @@ jobs:
           ram-size: 4096M
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 araclar/emulator_denemesi.py app-release.apk
+          script: python3 araclar/emulator_denemesi.py release/app-release.apk deneme/app-deneme.apk
 
       - name: Rapor
         if: always()
         run: cat ekranlar/rapor.md | tee -a "$GITHUB_STEP_SUMMARY" || true
 
       # Görüntüler tek commit'lik ayrı bir dala konur; her denemede üstüne yazılır.
-      - name: Görüntüleri deneme-goruntuleri dalına koy
+      - name: Görüntüleri ayrı dala koy
         if: always()
         run: |
           cd ekranlar
-          git init -q -b deneme-goruntuleri
+          git init -q -b deneme-goruntuleri-${{ matrix.api }}
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -qm "Deneme ${{ github.run_number }} (${GITHUB_SHA::7})"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" deneme-goruntuleri
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" deneme-goruntuleri-${{ matrix.api }}

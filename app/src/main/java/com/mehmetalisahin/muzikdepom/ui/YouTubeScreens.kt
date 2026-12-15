@@ -101,7 +101,8 @@ fun YouTubePage(model: DepoModel, query: String) {
                         }
                     }
                     webViewClient = PickVideo { link -> model.openShared(link) }
-                    loadUrl(if (query.isBlank()) "https://m.youtube.com/" else YouTube.searchPage(query))
+                    // Oturum açılmamış YouTube ana sayfası boş gelir; gezmek için yeni şarkılarla başla.
+                    loadUrl(YouTube.searchPage(query.ifBlank { "yeni çıkan türkçe şarkılar" }))
                     web = this
                 }
             },

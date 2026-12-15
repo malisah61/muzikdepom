@@ -20,6 +20,7 @@ android {
         targetSdk = 36
         versionCode = surum
         versionName = "1.0.$surum"
+        buildConfigField("boolean", "SAHTE_YOUTUBE", "false")
     }
 
     signingConfigs {
@@ -41,6 +42,14 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("depo")
+        }
+        // Yalnızca emülatör denemesi için: YouTube, bulut sunucularına video vermiyor ("robot olmadığını doğrula").
+        // İki oynatıcı arasındaki geçişler taklit bir oynatıcıyla sınanır. Telefona bu derleme gitmez.
+        create("deneme") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".deneme"
+            matchingFallbacks += "release"
+            buildConfigField("boolean", "SAHTE_YOUTUBE", "true")
         }
     }
 
