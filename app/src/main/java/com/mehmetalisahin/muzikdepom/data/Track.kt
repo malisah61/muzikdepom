@@ -36,6 +36,8 @@ data class Track(
     val hls: Boolean = false,
     /** [artwork] açılmazsa sırayla denenecek adresler. */
     val spareArtwork: List<String> = emptyList(),
+    /** Yalnızca radyolarda: istasyonun girdiği türler ([RadioGenre] adları). */
+    val genres: List<String> = emptyList(),
 ) {
     val isLive: Boolean get() = source == Source.RADIO
     val isYouTube: Boolean get() = source == Source.YOUTUBE

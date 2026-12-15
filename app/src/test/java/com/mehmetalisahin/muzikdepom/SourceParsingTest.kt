@@ -7,6 +7,7 @@ import com.mehmetalisahin.muzikdepom.data.Charts
 import com.mehmetalisahin.muzikdepom.data.DepoJson
 import com.mehmetalisahin.muzikdepom.data.Openverse
 import com.mehmetalisahin.muzikdepom.data.RadioBrowser
+import com.mehmetalisahin.muzikdepom.data.RadioGenre
 import com.mehmetalisahin.muzikdepom.data.Source
 import com.mehmetalisahin.muzikdepom.data.YouTube
 import com.mehmetalisahin.muzikdepom.data.plain
@@ -100,19 +101,52 @@ class SourceParsingTest {
         val stations = RadioBrowser.stations(
             json(
                 """[
-                {"stationuuid":"1","name":"  Radyo   Bir ","url":"http://a","url_resolved":"http://a/stream","favicon":"","tags":"music,arabesk","state":"İstanbul"},
-                {"stationuuid":"2","name":"radyo bir","url":"http://b"},
-                {"stationuuid":"3","name":"Radyo İki","url":"http://c","favicon":"https://c/logo.png","hls":1},
+                {"stationuuid":"1","name":"  DamarTurk   FM ","url":"http://a","url_resolved":"http://a/stream","favicon":"","tags":"","state":"İstanbul"},
+                {"stationuuid":"2","name":"Damar Türk FM","url":"http://b"},
+                {"stationuuid":"3","name":"Metro fm turkey","url":"http://c","favicon":"https://c/logo.png","tags":"jazz","hls":1},
                 {"stationuuid":"4","name":"Adressiz"}
                 ]""",
             ),
         )
-        assertEquals(listOf("Radyo Bir", "Radyo İki"), stations.map { it.title })
+        assertEquals(listOf("DamarTurk FM", "Metro fm"), stations.map { it.title })
         assertEquals("http://a/stream", stations[0].stream)
         assertEquals("Arabesk, İstanbul", stations[0].artist)
+        assertEquals(listOf("ARABESK"), stations[0].genres)
         assertNull(stations[0].artwork)
         assertTrue(stations.all { it.isLive })
+        assertEquals("Caz", stations[1].artist)
         assertEquals(listOf(false, true), stations.map { it.hls })
+    }
+
+    @Test
+    fun `radyolar adindan ve etiketinden turune ayrilir`() {
+        fun first(name: String, tags: String = "") = RadioGenre.of(name, tags).firstOrNull()
+        mapOf(
+            "POWER TÜRK FM" to RadioGenre.POP, "KRAL FM" to RadioGenre.POP, "JOY TÜRK" to RadioGenre.POP, "TRT FM" to RadioGenre.POP,
+            "Süper FM" to RadioGenre.POP, "Radyo 7" to RadioGenre.POP,
+            "Arabesk FM" to RadioGenre.ARABESK, "Harbi Damar FM" to RadioGenre.ARABESK, "91.8 İstanbul'un Sesi" to RadioGenre.ARABESK,
+            "TRT Türkü" to RadioGenre.TURKU, "Türkülerle Türkiye" to RadioGenre.TURKU, "Radyo 7 Türkü" to RadioGenre.TURKU,
+            "TRT NAĞME" to RadioGenre.SANAT, "Kalp FM" to RadioGenre.SLOW, "ALTIN ŞARKILAR" to RadioGenre.NOSTALGIA,
+            "Radyo 45'lik" to RadioGenre.NOSTALGIA, "Türk Rock FM" to RadioGenre.RAP, "Radyo Karadeniz" to RadioGenre.BLACK_SEA,
+            "Ankara Havaları" to RadioGenre.DANCE, "EGE HAVALARI" to RadioGenre.DANCE, "Radyo İlahi" to RadioGenre.HYMN,
+            "Diyanet Kur'an Radyo" to RadioGenre.HYMN, "TRT Radyo Kurdî" to RadioGenre.KURDISH, "NTV Radyo" to RadioGenre.NEWS,
+        ).forEach { (name, genre) -> assertEquals(name, genre, first(name)) }
+        assertTrue(RadioGenre.SLOW in RadioGenre.of("SlowTürk", "ballads,turkish pop"))
+        assertTrue(RadioGenre.NOSTALGIA in RadioGenre.of("90'lar Türkçe Pop", ""))
+        assertTrue(RadioGenre.TURKU in RadioGenre.of("101.4 HATAY TEMPO FM", "anadolu rock,folk,halk müziği,thm,türkü"))
+        assertNull(first("Virgin Radio Türkiye", "pop rock".replace("rock", "")))
+        assertNull(first("Metro FM"))
+    }
+
+    @Test
+    fun `tas plak adindan sanatci ayrilir`() {
+        val named = Archive.record(Album("archive:k1", Source.ARCHIVE, "Katibim (Üsküdar'a Gider iken) - Safiye Ayla"))
+        assertEquals("Katibim (Üsküdar'a Gider iken)", named.title)
+        assertEquals("Safiye Ayla", named.artist)
+        assertEquals("arsiv:k1", named.stream)
+        val plain = Archive.record(Album("archive:k2", Source.ARCHIVE, "GEL GEL - NAZ ETME", "Müşerref"))
+        assertEquals("GEL GEL - NAZ ETME", plain.title)
+        assertEquals("Müşerref", plain.artist)
     }
 
     @Test

@@ -89,6 +89,7 @@ class LibraryTest {
     fun `bozuk dosya uygulamayi dusurmez`() {
         File(folder.root, "bozuk.json").writeText("{yarım")
         assertTrue(library("bozuk.json").data.value.liked.isEmpty())
+        assertEquals("{yarım", File(folder.root, "bozuk.json.bozuk").readText())
         File(folder.root, "sira.json").writeText("[]")
         assertNull(QueueStore(File(folder.root, "sira.json"), scope).load())
     }

@@ -6,6 +6,7 @@ import com.mehmetalisahin.muzikdepom.data.Charts
 import com.mehmetalisahin.muzikdepom.data.Http
 import com.mehmetalisahin.muzikdepom.data.Openverse
 import com.mehmetalisahin.muzikdepom.data.RadioBrowser
+import com.mehmetalisahin.muzikdepom.data.RadioGenre
 import com.mehmetalisahin.muzikdepom.data.Track
 import com.mehmetalisahin.muzikdepom.data.USER_AGENT
 import com.mehmetalisahin.muzikdepom.data.YouTube
@@ -60,15 +61,22 @@ class LiveSourcesTest {
         val jamendo = check("Jamendo arama", track) { Openverse(http).search("istanbul") }
 
         val archive = Archive(http)
-        val records = check("Taş plak", { "${it.title} | ${it.artist}" }) { archive.turkishRecords() }
+        val records = check("Taş plak", track) { archive.turkishRecords() }
         check("Arşiv arama", { "${it.title} | ${it.artist}" }) { archive.search("anatolian") }
-        val plates = records.firstOrNull()?.let { album -> check("Taş plak içi", track) { archive.tracks(album) } }.orEmpty()
+        val plates = records.take(6).map { item ->
+            val address = runCatching { archive.resolve(item.stream.substringAfter(':')) }
+            report.appendLine("- ${item.title}: ${address.getOrElse { "HATA ${it.message}" }}")
+            item.copy(stream = address.getOrDefault(""))
+        }
 
         val radio = RadioBrowser(http)
         val stations = check("TR radyo", track) { radio.turkish() }
-        for (tag in listOf("pop", "arabesk", "folk", "slow", "rock", "jazz", "news")) {
-            check("TR radyo $tag", track) { radio.turkish(tag) }
+        for (genre in RadioGenre.entries) {
+            val found = stations.filter { genre.name in it.genres }
+            report.appendLine("- ${genre.label} (${found.size}): " + found.take(14).joinToString { it.title })
+            if (found.size < 3) failed += "radyo türü ${genre.label}"
         }
+        report.appendLine("- türsüz ilk 40: " + stations.filter { it.genres.isEmpty() }.take(40).joinToString { it.title })
         check("Radyo arama", track) { radio.search("power") }
 
         check("Türkiye listesi", { "${it.rank}. ${it.artist} - ${it.title} kapak=${it.artwork != null}" }) { Charts(http).turkey() }
@@ -85,7 +93,8 @@ class LiveSourcesTest {
         }
 
         report.appendLine("## Ses akışları")
-        val streams = listOfNotNull(trending.firstOrNull(), jamendo.firstOrNull(), plates.firstOrNull()) + stations.take(6)
+        val best = RadioGenre.entries.mapNotNull { genre -> stations.firstOrNull { genre.name in it.genres } }
+        val streams = listOfNotNull(trending.firstOrNull(), jamendo.firstOrNull()) + plates + (stations.take(8) + best).distinct()
         for (item in streams) report.appendLine("- ${item.source} ${item.title}: ${opens(item.stream)}")
 
         File("build/canli-kaynaklar.md").writeText(report.toString())

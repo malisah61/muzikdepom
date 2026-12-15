@@ -11,8 +11,8 @@ class RadioBrowser(private val http: Http) {
     @Volatile
     private var hosts: List<String> = emptyList()
 
-    suspend fun turkish(tag: String? = null, limit: Int = 60): List<Track> =
-        find("countrycode" to "TR", "tag" to tag, "limit" to limit.toString())
+    /** Türkiye'den yayın yapan bütün radyolar, en çok dinlenenden başlayarak. */
+    suspend fun turkish(): List<Track> = find("countrycode" to "TR", "limit" to "1000")
 
     suspend fun search(query: String): List<Track> = find("name" to query, "limit" to "30")
 
@@ -64,43 +64,49 @@ class RadioBrowser(private val http: Http) {
             val items = root as? List<*> ?: return emptyList()
             return items.filterIsInstance<JsonElement>().mapNotNull { item ->
                 val stream = item.text("url_resolved") ?: item.text("url") ?: return@mapNotNull null
-                val name = item.text("name")?.plain()?.replace(Regex("\\s+"), " ") ?: return@mapNotNull null
+                val name = item.text("name")?.plain()?.replace(Regex("\\s+"), " ")?.let(::tidy) ?: return@mapNotNull null
+                val tags = item.text("tags").orEmpty()
                 Track(
                     id = "radio:" + (item.text("stationuuid") ?: return@mapNotNull null),
                     source = Source.RADIO,
                     title = name,
-                    artist = describe(item),
+                    artist = describe(item, name, tags),
                     artwork = item.text("favicon")?.takeIf { it.startsWith("http") },
                     stream = stream,
                     page = item.text("homepage")?.takeIf { it.startsWith("http") },
                     hls = item.flag("hls") == true || ".m3u8" in stream,
+                    genres = RadioGenre.of(name, tags).map { it.name },
                 )
-            }.distinctBy { it.title.lowercase() }
+            }.distinctBy { sameStation(it.title) }
         }
 
-        private fun describe(item: JsonElement): String {
-            val tags = item.text("tags")?.lowercase()?.split(',')?.map { it.trim() }.orEmpty()
-            val genre = tags.firstNotNullOfOrNull { GENRES[it] }
+        /** "Metro fm turkey" → "Metro fm" */
+        private fun tidy(name: String): String =
+            name.replace(Regex("\\s+turkey$", RegexOption.IGNORE_CASE), "").ifBlank { name }
+
+        /** Aynı radyo rehberde birkaç kez kayıtlı olabiliyor: "Damar Türk FM" ile "DamarTurk FM" aynıdır. */
+        private fun sameStation(name: String): String {
+            val plain = RadioGenre.fold(name)
+            return plain.replace(Regex("\\b(fm|radyo|radio|turkiye|\\d{2,3}[.,]\\d)\\b"), "")
+                .filter { it.isLetterOrDigit() }
+                .ifEmpty { plain }
+        }
+
+        private fun describe(item: JsonElement, name: String, tags: String): String {
+            val genre = RadioGenre.of(name, tags).firstOrNull()?.label
+                ?: tags.lowercase().split(',').firstNotNullOfOrNull { GENRES[it.trim()] }
             val place = item.text("state")?.takeIf { it.length in 3..24 && it.none(Char::isDigit) }
             return listOfNotNull(genre, place).distinct().joinToString(", ")
         }
 
-        /** Rehberdeki etiketler gönüllülerden gelir ve dağınıktır; yalnızca tanıdıklarımız Türkçesiyle gösterilir. */
+        /** Türk radyolarına özgü olmayan türlerin Türkçesi. */
         private val GENRES = mapOf(
-            "turkish pop" to "Türkçe pop", "türkçe pop" to "Türkçe pop", "turkce pop" to "Türkçe pop",
-            "pop" to "Pop", "pop music" to "Pop", "pop rock" to "Pop rock", "top 40" to "Pop",
-            "arabesk" to "Arabesk", "arabesque" to "Arabesk", "arabesk fantazi" to "Arabesk", "damar" to "Arabesk",
-            "türkü" to "Türkü", "turku" to "Türkü", "folk" to "Halk müziği", "folk music" to "Halk müziği",
-            "turkish folk" to "Halk müziği", "halk müziği" to "Halk müziği",
-            "slow" to "Slow", "love songs" to "Slow", "romantic" to "Slow",
-            "rock" to "Rock", "alternative rock" to "Alternatif rock", "alternative" to "Alternatif", "metal" to "Metal",
-            "jazz" to "Caz", "blues" to "Blues", "classical" to "Klasik", "classical music" to "Klasik",
-            "dance" to "Dans", "electronic" to "Elektronik", "house" to "House", "techno" to "Techno",
-            "hip hop" to "Hip hop", "hip-hop" to "Hip hop", "rap" to "Rap", "r&b" to "R&B", "lounge" to "Lounge",
-            "chillout" to "Chillout", "oldies" to "Nostalji", "nostalgic" to "Nostalji", "nostalji" to "Nostalji",
-            "news" to "Haber", "haber" to "Haber", "talk" to "Sohbet", "sports" to "Spor", "sport" to "Spor", "spor" to "Spor",
-            "religious" to "Dini", "islamic" to "Dini", "islam" to "Dini", "dini" to "Dini", "quran" to "Kur’an",
-            "children" to "Çocuk", "culture" to "Kültür", "world music" to "Dünya müziği",
+            "pop" to "Pop", "pop music" to "Pop", "pop rock" to "Pop rock", "top 40" to "Pop", "hits" to "Pop",
+            "folk" to "Halk müziği", "folk music" to "Halk müziği", "world music" to "Dünya müziği",
+            "alternative" to "Alternatif", "indie" to "Indie", "jazz" to "Caz", "blues" to "Blues",
+            "classical" to "Klasik", "classical music" to "Klasik", "dance" to "Dans", "electronic" to "Elektronik",
+            "house" to "House", "techno" to "Techno", "r&b" to "R&B", "lounge" to "Lounge", "chillout" to "Chillout",
+            "oldies" to "Nostalji", "talk" to "Sohbet", "children" to "Çocuk", "culture" to "Kültür",
         )
     }
 }

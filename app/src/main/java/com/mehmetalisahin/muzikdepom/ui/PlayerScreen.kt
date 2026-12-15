@@ -30,6 +30,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.BrightnessLow
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
@@ -177,6 +178,7 @@ fun PlayerScreen(model: DepoModel) {
 
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp), horizontalArrangement = Arrangement.SpaceBetween) {
             FootButton(Icons.Rounded.Bedtime, sleepLabel(sleep), active = sleep != null) { model.sheet = Sheet.SleepTimer }
+            if (track.isYouTube) FootButton(Icons.Rounded.BrightnessLow, "Karart", active = false) { model.dimmed = true }
             FootButton(Icons.AutoMirrored.Rounded.QueueMusic, if (now.upcoming.isEmpty()) "Sıra" else "Sırada ${now.upcoming.size}", active = false) {
                 model.sheet = Sheet.Queue
             }

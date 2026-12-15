@@ -16,9 +16,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
@@ -46,6 +48,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mehmetalisahin.muzikdepom.data.Album
+import com.mehmetalisahin.muzikdepom.data.RadioGenre
 import com.mehmetalisahin.muzikdepom.data.Track
 
 /** Depom: her liste üst üste duran bir plağın sırtı. Parça arttıkça sırt kalınlaşır. */
@@ -128,7 +131,7 @@ fun StationsPage(model: DepoModel) {
         title = "Radyolarım",
         tracks = shelf.stations,
         shuffle = false,
-        empty = { Empty("Henüz radyo eklemedin", "Dinlediğin radyoda kalbe dokun, burada birikir.") { QuietButton("Radyolara bak", { model.open(Screen.Radios) }) } },
+        empty = { Empty("Henüz radyo eklemedin", "Dinlediğin radyoda kalbe dokun, burada birikir.") { QuietButton("Radyolara bak", { model.open(Screen.Radios()) }) } },
     )
 }
 
@@ -289,50 +292,57 @@ private fun LoadedTrackPage(
     )
 }
 
-/** Radyo rehberindeki etiketler; boş etiket bütün Türkiye radyoları demek. */
-private val RadioTags = listOf(
-    "Hepsi" to "",
-    "Pop" to "pop",
-    "Arabesk" to "arabesk",
-    "Türkü" to "folk",
-    "Slow" to "slow",
-    "Rock" to "rock",
-    "Caz" to "jazz",
-    "Haber" to "news",
-)
-
 @Composable
-fun RadiosPage(model: DepoModel) {
-    var tag by rememberSaveable { mutableStateOf("") }
-    val tagged = remember(tag) { if (tag.isEmpty()) null else model.radiosTagged(tag) }
-    val load = if (tagged == null) model.radios::load else tagged::load
-    LaunchedEffect(tagged) { tagged?.load() }
-    val state by (tagged?.state ?: model.radios.state).collectAsStateWithLifecycle()
+fun RadiosPage(model: DepoModel, start: RadioGenre?) {
+    var chosen by rememberSaveable { mutableStateOf(start?.name) }
+    val state by model.radios.state.collectAsStateWithLifecycle()
     val now by model.now.collectAsStateWithLifecycle()
+    val genre = RadioGenre.entries.find { it.name == chosen }
+    val title = genre?.label ?: "Türkiye radyoları"
 
     Column(Modifier.fillMaxSize()) {
-        PageTitle("Türkiye radyoları", model::back)
+        PageTitle(title, model::back)
+        val chips = rememberLazyListState(initialFirstVisibleItemIndex = start?.let { it.ordinal + 1 } ?: 0)
         LazyRow(
+            state = chips,
             contentPadding = PaddingValues(horizontal = Edge, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            items(RadioTags) { (label, code) -> Chip(label, tag == code, { tag = code }) }
+            item { Chip("Hepsi", genre == null, { chosen = null }) }
+            items(RadioGenre.entries) { option -> Chip(option.label, genre == option, { chosen = option.name }) }
         }
         when (val radios = state) {
             Load.Busy -> RowSkeleton(8)
-            is Load.Failed -> Trouble(radios.reason, load)
-            is Load.Ready -> LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 28.dp)) {
-                if (radios.value.isEmpty()) item { Empty("Bu türde radyo yok", "Başka bir tür seç.") }
-                itemsIndexed(radios.value, key = { _, it -> it.id }) { index, station ->
-                    TrackRow(
-                        track = station,
-                        current = now.track?.id == station.id,
-                        playing = now.playing,
-                        onClick = { model.play(radios.value, index, "Türkiye radyoları") },
-                        onMore = { model.sheet = Sheet.ForTrack(station) },
-                    )
+            is Load.Failed -> Trouble(radios.reason, model.radios::load)
+            is Load.Ready -> {
+                val shown = remember(radios, genre) { if (genre == null) radios.value else radios.value.filter { genre.name in it.genres } }
+                val list = remember(genre) { LazyListState() }
+                LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 28.dp)) {
+                    if (shown.isEmpty()) item { Empty("Bu türde radyo yok", "Başka bir tür seç.") }
+                    itemsIndexed(shown, key = { _, it -> it.id }) { index, station ->
+                        TrackRow(
+                            track = station,
+                            current = now.track?.id == station.id,
+                            playing = now.playing,
+                            onClick = { model.play(shown, index, title) },
+                            onMore = { model.sheet = Sheet.ForTrack(station) },
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+fun RecordsPage(model: DepoModel) {
+    val state by model.records.state.collectAsStateWithLifecycle()
+    LoadedTrackPage(model, "Taş plaklar", state, model.records::load) {
+        Text(
+            "Safiye Ayla’dan Hafız Burhan’a, Internet Archive’daki Türkçe taş plak kayıtları.",
+            style = Type.body,
+            color = Ink.Muted,
+            modifier = Modifier.padding(horizontal = Edge, vertical = 4.dp),
+        )
     }
 }

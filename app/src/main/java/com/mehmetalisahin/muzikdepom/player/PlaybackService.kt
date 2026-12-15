@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import androidx.annotation.OptIn
 import androidx.core.content.getSystemService
+import androidx.core.net.toUri
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -17,6 +18,7 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.datasource.okhttp.OkHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -31,6 +33,7 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import com.mehmetalisahin.muzikdepom.Depo
 import com.mehmetalisahin.muzikdepom.MainActivity
+import com.mehmetalisahin.muzikdepom.data.Archive
 import com.mehmetalisahin.muzikdepom.data.SavedQueue
 import com.mehmetalisahin.muzikdepom.depo
 import kotlinx.coroutines.CoroutineScope
@@ -40,6 +43,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 
 /**
  * Müziği uygulama kapalıyken, ekran kilitliyken de çalan servis.
@@ -73,8 +77,14 @@ class PlaybackService : MediaSessionService() {
         super.onCreate()
         depo = applicationContext.depo
 
-        val streams = DefaultMediaSourceFactory(this)
-            .setDataSourceFactory(DefaultDataSource.Factory(this, OkHttpDataSource.Factory(depo.streamClient)))
+        val network = DefaultDataSource.Factory(this, OkHttpDataSource.Factory(depo.streamClient))
+        val streams = DefaultMediaSourceFactory(this).setDataSourceFactory(
+            ResolvingDataSource.Factory(network) { request ->
+                if (request.uri.scheme != Archive.SCHEME) return@Factory request
+                val address = runBlocking { depo.archive.resolve(request.uri.schemeSpecificPart) }
+                request.withUri(address.toUri())
+            },
+        )
 
         exo = ExoPlayer.Builder(this)
             .setMediaSourceFactory(QueueSourceFactory(streams))

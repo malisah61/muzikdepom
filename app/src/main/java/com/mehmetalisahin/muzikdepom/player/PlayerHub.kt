@@ -149,9 +149,13 @@ class PlayerHub(private val app: Application, private val depo: Depo) {
 
     fun play(tracks: List<Track>, index: Int = 0, from: String = "") {
         if (tracks.isEmpty()) return
+        // Yüzlerce radyoluk listeyi olduğu gibi sıraya koyma; dokunulan yerin çevresi yeter.
+        val start = index.coerceIn(tracks.indices)
+        val first = (start - 50).coerceAtLeast(0)
+        val part = tracks.subList(first, (start + 150).coerceAtMost(tracks.size))
         use { player ->
             this.from.value = from
-            player.setMediaItems(tracks.map { it.toMediaItem() }, index.coerceIn(tracks.indices), C.TIME_UNSET)
+            player.setMediaItems(part.map { it.toMediaItem() }, start - first, C.TIME_UNSET)
             player.prepare()
             player.play()
         }

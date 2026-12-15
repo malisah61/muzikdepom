@@ -16,6 +16,7 @@ import com.mehmetalisahin.muzikdepom.data.ChartSong
 import com.mehmetalisahin.muzikdepom.data.HttpException
 import com.mehmetalisahin.muzikdepom.data.Kept
 import com.mehmetalisahin.muzikdepom.data.LibraryData
+import com.mehmetalisahin.muzikdepom.data.RadioGenre
 import com.mehmetalisahin.muzikdepom.data.Source
 import com.mehmetalisahin.muzikdepom.data.Track
 import com.mehmetalisahin.muzikdepom.data.YouTube
@@ -118,8 +119,9 @@ sealed interface Screen {
     data object Liked : Screen { override val key = "begenilen" }
     data object Stations : Screen { override val key = "radyolarim" }
     data object History : Screen { override val key = "gecmis" }
-    data object Radios : Screen { override val key = "radyolar" }
+    data object Records : Screen { override val key = "plaklar" }
     data object Settings : Screen { override val key = "ayarlar" }
+    data class Radios(val genre: RadioGenre? = null) : Screen { override val key = "radyolar:${genre?.name}" }
     data class ListPage(val id: String) : Screen { override val key = "liste:$id" }
     data class AlbumPage(val album: Album) : Screen { override val key = "album:${album.id}" }
     data class GenrePage(val genre: Genre) : Screen { override val key = "tur:${genre.name}" }
@@ -215,6 +217,9 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
     /** YouTube oynatıcısının ekranda kapladığı yer (piksel). */
     var stageBounds by mutableStateOf<Rect?>(null)
 
+    /** Ekran karartıldı mı? YouTube çalarken telefon masada dursun diye; dokununca açılır. */
+    var dimmed by mutableStateOf(false)
+
     fun open(target: Screen) {
         if (stack.last() != target) stack += target
         playerOpen = false
@@ -246,7 +251,7 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
     val radios = shelf("radyolar", Track.serializer()) { depo.radio.turkish() }
     val trending = shelf("haftalik", Track.serializer()) { depo.audius.trending() }
     val readyLists = shelf("hazir", Album.serializer()) { depo.audius.popularLists() }
-    val records = shelf("plaklar", Album.serializer()) { depo.archive.turkishRecords() }
+    val records = shelf("plaklar", Track.serializer()) { depo.archive.turkishRecords() }
 
     private fun <T> shelf(name: String, item: KSerializer<T>, fetch: suspend () -> List<T>) =
         ShelfLoader(viewModelScope, depo.kept, name, item, fetch)
@@ -261,9 +266,6 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
 
     fun genre(genre: Genre): Loader<List<Track>> =
         pages.getOrPut("tur:${genre.code}") { Loader(viewModelScope) { depo.audius.trending(genre.code) } }
-
-    fun radiosTagged(tag: String): Loader<List<Track>> =
-        pages.getOrPut("radyo:$tag") { Loader(viewModelScope) { depo.radio.turkish(tag) } }
 
     // ---- Çalan parça
 

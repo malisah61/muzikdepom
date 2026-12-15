@@ -39,6 +39,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -49,8 +50,10 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -59,7 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Uygulamanın tamamı: sayfa, mini oynatıcı, alt çubuk ve üste açılan oynatıcı. */
 @Composable
-fun DepoScreen(model: DepoModel, inPip: Boolean) {
+fun DepoScreen(model: DepoModel, inPip: Boolean, onShrink: () -> Unit) {
     DepoTheme {
         val now by model.now.collectAsStateWithLifecycle()
         val stage by model.stagePlace.collectAsStateWithLifecycle()
@@ -77,6 +80,16 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
         val docked = stage.open && stage.wanted && !playerShown
 
         BackHandler(enabled = model.canGoBack && !playerShown) { model.back() }
+        // YouTube çalarken uygulamadan geri tuşuyla çıkılırsa da video küçük pencerede sürsün.
+        BackHandler(enabled = !model.canGoBack && docked) { onShrink() }
+
+        // Video çalarken ekran kendiliğinden kapanmasın: kapanırsa YouTube susar.
+        val view = LocalView.current
+        val awake = stage.open && stage.wanted
+        DisposableEffect(awake) {
+            view.keepScreenOn = awake
+            onDispose { view.keepScreenOn = false }
+        }
 
         CompositionLocalProvider(LocalContentColor provides Ink.Cream) {
         Box(Modifier.fillMaxSize().background(Ink.Ground)) {
@@ -111,8 +124,21 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
                 PlayerScreen(model)
             }
 
+            // Karartılmış ekran: video görünür kalır, geri kalan her yer siyah. Oynatıcının üstüne bir şey çizilmez.
+            if (model.dimmed) {
+                Box(Modifier.fillMaxSize().background(Color.Black).pointerInput(Unit) {}, contentAlignment = Alignment.BottomCenter) {
+                    Text(
+                        "Dokununca ekran açılır",
+                        style = Type.meta,
+                        color = Ink.Muted,
+                        modifier = Modifier.navigationBarsPadding().padding(bottom = 40.dp),
+                    )
+                }
+            }
+
             if (stage.open) StageView(model.stage, model.stageBounds, fill = inPip, shown = docked || playerShown)
             if (!inPip) Sheets(model)
+            BackHandler(enabled = model.dimmed) { model.dimmed = false }
         }
         }
     }
@@ -130,8 +156,9 @@ private fun CurrentScreen(model: DepoModel) {
             Screen.Liked -> LikedPage(model)
             Screen.Stations -> StationsPage(model)
             Screen.History -> HistoryPage(model)
-            Screen.Radios -> RadiosPage(model)
+            Screen.Records -> RecordsPage(model)
             Screen.Settings -> SettingsScreen(model)
+            is Screen.Radios -> RadiosPage(model, screen.genre)
             is Screen.ListPage -> PlaylistPage(model, screen.id)
             is Screen.AlbumPage -> AlbumPage(model, screen.album)
             is Screen.GenrePage -> GenrePage(model, screen.genre)

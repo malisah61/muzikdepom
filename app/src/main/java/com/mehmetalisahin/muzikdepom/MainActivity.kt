@@ -14,6 +14,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
 import android.util.Rational
+import android.view.MotionEvent
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -22,8 +24,12 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -51,7 +57,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val clear = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
         enableEdgeToEdge(clear, clear)
-        setContent { DepoScreen(model, inPip) }
+        setContent { DepoScreen(model, inPip, onShrink = ::shrink) }
 
         ContextCompat.registerReceiver(this, pipButtons, IntentFilter(PIP_ACTION), ContextCompat.RECEIVER_NOT_EXPORTED)
         if (savedInstanceState == null) handle(intent)
@@ -63,6 +69,7 @@ class MainActivity : ComponentActivity() {
                     .collect { updatePip() }
             }
         }
+        lifecycleScope.launch { snapshotFlow { model.dimmed }.collect(::dim) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -92,6 +99,7 @@ class MainActivity : ComponentActivity() {
         depo.queue?.leftScreen(screenOff)
         depo.stage.visible = false
         depo.stage.pause()
+        model.dimmed = false
         depo.hub.disconnectSoon()
         super.onStop()
     }
@@ -101,13 +109,41 @@ class MainActivity : ComponentActivity() {
         super.onDestroy()
     }
 
+    // ---- Karartma: parlaklık en dibe iner, sistem çubukları gizlenir. İlk dokunuş yalnızca ekranı açar.
+
+    private fun dim(on: Boolean) {
+        window.attributes = window.attributes.apply {
+            screenBrightness = if (on) 0.01f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+        }
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            if (on) hide(WindowInsetsCompat.Type.systemBars()) else show(WindowInsetsCompat.Type.systemBars())
+        }
+    }
+
+    private var swallowTouch = false
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            swallowTouch = model.dimmed
+            model.dimmed = false
+        }
+        return swallowTouch || super.dispatchTouchEvent(event)
+    }
+
     // ---- Küçük pencere: YouTube çalarken başka uygulamaya geçilince video köşede sürer.
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && depo.stage.isPlaying) {
-            runCatching { enterPictureInPictureMode(pipParams()) }
-        }
+        // Android 12 ve sonrasında sistem kendisi geçer (setAutoEnterEnabled).
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) shrink()
+    }
+
+    private fun shrink() {
+        if (!depo.stage.wanted) return
+        model.dimmed = false
+        val entered = runCatching { enterPictureInPictureMode(pipParams()) }.getOrDefault(false)
+        if (!entered) moveTaskToBack(true)
     }
 
     override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {

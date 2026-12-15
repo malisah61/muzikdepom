@@ -1,5 +1,6 @@
 package com.mehmetalisahin.muzikdepom.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,12 +8,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -20,6 +23,8 @@ import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.staggeredgrid.LazyHorizontalStaggeredGrid
+import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
@@ -29,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -37,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mehmetalisahin.muzikdepom.data.Album
 import com.mehmetalisahin.muzikdepom.data.ChartSong
+import com.mehmetalisahin.muzikdepom.data.RadioGenre
 import com.mehmetalisahin.muzikdepom.data.Track
 
 @Composable
@@ -67,6 +74,9 @@ fun HomeScreen(model: DepoModel) {
             }
         }
 
+        item(key = "turkce-baslik") { SectionTitle("Türkçe müzik") }
+        item(key = "turkce") { TurkishShelf(model) }
+
         if (shelf.history.isNotEmpty()) {
             item(key = "gecmis-baslik") {
                 SectionTitle("Son çaldıkların", action = "Tümü", onAction = { model.open(Screen.History) })
@@ -77,7 +87,7 @@ fun HomeScreen(model: DepoModel) {
         }
 
         item(key = "radyo-baslik") {
-            SectionTitle("Türkiye radyoları", action = "Tümü", onAction = { model.open(Screen.Radios) })
+            SectionTitle("Türkiye radyoları", action = "Tümü", onAction = { model.open(Screen.Radios()) })
         }
         item(key = "radyo") {
             LoadedShelf(radios, model.radios::load, round = true) { stations ->
@@ -94,6 +104,15 @@ fun HomeScreen(model: DepoModel) {
             LoadedShelf(charts, model.charts::load) { songs -> ChartShelf(songs, model::findOnYouTube) }
         }
 
+        item(key = "plak-baslik") {
+            SectionTitle("Taş plaklar", action = "Tümü", onAction = { model.open(Screen.Records) })
+        }
+        item(key = "plak") {
+            LoadedShelf(records, model.records::load) { tracks ->
+                TrackShelf(tracks.take(24), now) { index -> model.play(tracks, index, "Taş plaklar") }
+            }
+        }
+
         item(key = "haftalik-baslik") { SectionTitle("Dünyada bu hafta") }
         item(key = "haftalik") {
             LoadedShelf(trending, model.trending::load) { tracks ->
@@ -105,13 +124,39 @@ fun HomeScreen(model: DepoModel) {
         item(key = "hazir") {
             LoadedShelf(lists, model.readyLists::load) { AlbumShelf(it, model) }
         }
+    }
+}
 
-        item(key = "plak-baslik") { SectionTitle("Taş plak arşivi") }
-        item(key = "plak") {
-            LoadedShelf(records, model.records::load) { AlbumShelf(it, model) }
+/** Türkçe müziğin türleri, raftaki plak sırtları gibi. Hepsi ekran kapalıyken de çalar. */
+@Composable
+private fun TurkishShelf(model: DepoModel) {
+    val genres = RadioGenre.music
+    LazyHorizontalStaggeredGrid(
+        rows = StaggeredGridCells.Fixed(2),
+        contentPadding = ShelfPadding,
+        horizontalItemSpacing = 6.dp,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier.height(126.dp),
+    ) {
+        items(genres.size + 1) { index ->
+            val genre = genres.getOrNull(index)
+            Box(
+                Modifier
+                    .fillMaxHeight()
+                    .widthIn(min = 92.dp)
+                    .clip(SleeveShape)
+                    .background(GenreInks[index % GenreInks.size])
+                    .clickable { model.open(if (genre == null) Screen.Records else Screen.Radios(genre)) }
+                    .padding(horizontal = 16.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(genre?.label ?: "Taş plak", style = Type.rank, color = Ink.Ground, maxLines = 1)
+            }
         }
     }
 }
+
+private val GenreInks = listOf(Ink.Mustard, Ink.Coral, Ink.Teal, Ink.Sand, Ink.Lilac, Ink.Pistachio, Ink.Coral, Ink.Mustard, Ink.Sand, Ink.Teal, Ink.Pistachio, Ink.Lilac)
 
 @Composable
 private fun <T> LoadedShelf(

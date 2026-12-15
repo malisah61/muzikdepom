@@ -138,9 +138,13 @@ class Library(private val file: File, scope: CoroutineScope) {
     private companion object {
         const val HISTORY_LIMIT = 100
 
-        fun read(file: File): LibraryData? = runCatching {
-            if (file.exists()) DepoJson.decodeFromString(LibraryData.serializer(), file.readText()) else null
-        }.getOrNull()
+        fun read(file: File): LibraryData? {
+            if (!file.exists()) return null
+            return runCatching { DepoJson.decodeFromString(LibraryData.serializer(), file.readText()) }
+                // Okunamayan dosyanın üstüne yazılmasın; kurtarılabilsin diye kenara ayrılır.
+                .onFailure { runCatching { file.copyTo(File(file.parentFile, "${file.name}.bozuk"), overwrite = true) } }
+                .getOrNull()
+        }
     }
 }
 

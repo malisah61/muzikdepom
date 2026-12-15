@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlaylistRemove
 import androidx.compose.material.icons.rounded.Share
@@ -75,6 +76,12 @@ fun openPage(context: Context, page: String?) {
     if (page == null) return
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, page.toUri())) }
 }
+
+/** Telefonda YouTube Music kuruluysa parçayı orada açan istek. Arka planda çalma orada Premium üyelere açık. */
+private fun youTubeMusic(context: Context, track: Track): Intent? =
+    Intent(Intent.ACTION_VIEW, "https://music.youtube.com/watch?v=${track.stream}".toUri())
+        .setPackage("com.google.android.apps.youtube.music")
+        .takeIf { it.resolveActivity(context.packageManager) != null }
 
 /** Alttan açılan bütün pencereler ve ad soran kutu. */
 @Composable
@@ -145,8 +152,13 @@ private fun TrackSheet(model: DepoModel, sheet: Sheet.ForTrack) {
             Action(Icons.Rounded.Share, "Paylaş") { close(); model.share(track)?.let { runCatching { context.startActivity(it) } } }
         }
         if (track.isYouTube) {
+            val music = remember { youTubeMusic(context, track) }
+            if (music != null) {
+                Action(Icons.Rounded.MusicNote, "YouTube Music’te aç") { close(); runCatching { context.startActivity(music) } }
+            }
             Text(
-                "YouTube parçaları ekran açıkken ya da küçük pencerede çalar.",
+                if (music == null) "YouTube parçaları ekran açıkken ya da küçük pencerede çalar."
+                else "YouTube parçaları burada ekran açıkken ya da küçük pencerede çalar. YouTube Premium üyeliğin varsa YouTube Music’te ekran kapalıyken de çalar.",
                 style = Type.meta, color = Ink.Muted, modifier = Modifier.padding(horizontal = Edge, vertical = 10.dp),
             )
         }

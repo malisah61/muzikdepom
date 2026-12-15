@@ -185,7 +185,7 @@ def start(apk, package):
 
 
 def test_home():
-    ok = wait_for("Türkiye radyoları", 40) is not None
+    ok = wait_for("Türkçe müzik", 40) is not None
     check("Uygulama açılıyor", ok and not crashes())
     time.sleep(12)
     shot("01-ana-sayfa")
@@ -249,6 +249,39 @@ def test_stream_in_background():
     time.sleep(6)
     check("Kilit ekranından sonraki parçaya geçiliyor", session()[2] != title, f"{title} → {session()[2]}")
     wake()
+
+
+def test_turkish():
+    """Türkçe türler: sayfa açılıyor, ilk birkaç radyodan en az ikisi gerçekten çalıyor mu?"""
+    back_to_app()
+    to_tab("Ana sayfa")
+    shell("input swipe 540 600 540 2000 250")
+    time.sleep(1)
+    tap_text("Arabesk")
+    time.sleep(3)
+    shot("08-arabesk")
+    rows = [n for n in nodes() if "için seçenekler" in n.get("content-desc", "")]
+    check("Arabesk radyoları listeleniyor", len(rows) >= 4, f"{len(rows)} satır")
+    heard = []
+    for row in rows[:4]:
+        y1, y2 = box(row)[1], box(row)[3]
+        shell(f"input tap 420 {(y1 + y2) // 2}")
+        time.sleep(1)
+        if wait_playing(20):
+            time.sleep(2)
+            heard.append(session()[2])
+    check("Türkçe radyolar çalıyor", len(heard) >= 2, "; ".join(heard))
+    shell("input keyevent 4")
+    time.sleep(1)
+    # Taş plak: ses adresi çalma anında bulunuyor
+    shell("input swipe 950 640 150 640 250")
+    time.sleep(1)
+    if not tap_text("Taş plak", 6):
+        shell("input swipe 950 640 150 640 250")
+        tap_text("Taş plak", 6)
+    if tap_text("Çal", 25):
+        check("Taş plak çalıyor", wait_playing(45), session()[2])
+    shot("08b-tas-plak")
 
 
 def test_radio():
@@ -368,17 +401,19 @@ def open_player():
 def to_video():
     """Önceki düğmesiyle sıranın başındaki videoya döner."""
     open_player()
-    for _ in range(3):
-        if on_stage():
-            return True
-        tap_text("Önceki", 8)
-        time.sleep(2.5)
+    if not on_stage():
+        # İlk basış parçayı başa alır, hemen ardından gelen ikincisi önceki parçaya geçer.
+        node = wait_for("Önceki", 8)
+        if node is not None:
+            x1, y1, x2, y2 = box(node)
+            shell(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}; sleep 0.6; input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+            time.sleep(4)
     return on_stage()
 
 
 def test_two_players():
     """Aynı sırada bir YouTube parçası ve bir Audius parçası: ekran açıkken biri, kapanınca diğeri çalmalı."""
-    wait_for("Türkiye radyoları", 40)
+    wait_for("Türkçe müzik", 40)
     share(VIDEO)
     wait_for("Listeye ekle", 25)
     tap_text("Çal")
@@ -429,6 +464,28 @@ def test_two_players():
     back_to_app()
     time.sleep(1)
     check("Uygulamaya dönünce küçük pencere büyüyor, video sürüyor", not pinned() and on_stage())
+
+    # Geri tuşuyla çıkınca da küçük pencere
+    shell("input keyevent 4")
+    time.sleep(1)
+    to_tab("Ana sayfa")
+    shell("input keyevent 4")
+    time.sleep(4)
+    check("Geri tuşuyla çıkınca da küçük pencere açılıyor", pinned())
+    back_to_app()
+
+    # Karartma: ekran açık ve video çalıyor olmalı, ilk dokunuş yalnızca ekranı açmalı
+    open_player()
+    tap_text("Karart", 8)
+    time.sleep(3)
+    shot("33b-karartma")
+    shell("settings put system screen_off_timeout 15000")
+    time.sleep(22)
+    awake = "Awake" in shell("dumpsys power | grep mWakefulness=")
+    shell("settings put system screen_off_timeout 1800000")
+    shell("input tap 540 1500")
+    time.sleep(2)
+    check("Karartılmışken ekran kapanmıyor, video sürüyor", awake and on_stage())
 
     # Ekran kapanınca video susmalı, sıradaki arka plan parçası çalmalı
     def screen_off(name):
@@ -511,7 +568,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     report.append(f"# Android {shell('getprop ro.build.version.release').strip()}")
     start(sys.argv[1], APP)
-    run([test_home, test_stream_in_background, test_radio, test_search, test_youtube, test_youtube_site, test_shelf])
+    run([test_home, test_turkish, test_stream_in_background, test_radio, test_search, test_youtube, test_youtube_site, test_shelf])
     shell(f"am force-stop {PKG}")
     if len(sys.argv) > 2:
         report.append("\n# Taklit oynatıcıyla geçişler")

@@ -1,6 +1,8 @@
 package com.mehmetalisahin.muzikdepom.data
 
+import java.io.IOException
 import java.net.URLEncoder
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.serialization.json.JsonElement
 
 /** Internet Archive: taş plaklar, konser kayıtları ve net etiketleri. */
@@ -12,10 +14,19 @@ class Archive(private val http: Http) {
         return find("($words) AND mediatype:audio AND collection:(78rpm OR netlabels OR etree)", 20)
     }
 
-    suspend fun turkishRecords(): List<Album> = find(
-        "collection:78rpm AND mediatype:audio AND (language:(Turkish OR tur) OR subject:(Turkish OR Turkey))",
-        24,
-    )
+    /** Türkçe taş plaklar. Her kayıt tek parçadır; ses dosyasının adresi çalınacağı an bulunur ([resolve]). */
+    suspend fun turkishRecords(): List<Track> = find(
+        "collection:78rpm AND mediatype:audio AND (language:(Turkish OR tur) OR subject:Turkish)",
+        150,
+    ).map(::record)
+
+    /** "arsiv:kimlik" adresini gerçek ses dosyasına çevirir. Oynatıcının yükleme iş parçacığından çağrılır. */
+    suspend fun resolve(identifier: String): String = resolved.getOrPut(identifier) {
+        val album = Album("archive:$identifier", Source.ARCHIVE, identifier)
+        tracks(album).firstOrNull()?.stream ?: throw IOException("Kayıtta ses dosyası yok: $identifier")
+    }
+
+    private val resolved = ConcurrentHashMap<String, String>()
 
     private suspend fun find(query: String, rows: Int): List<Album> = albums(
         http.json(
@@ -37,6 +48,24 @@ class Archive(private val http: Http) {
     }
 
     companion object {
+        const val SCHEME = "arsiv"
+
+        internal fun record(album: Album): Track {
+            // Sanatçı alanı boşsa ad çoğu zaman "Katibim - Safiye Ayla" biçimindedir.
+            val split = album.title.split(" - ", limit = 2)
+            val named = album.artist.isEmpty() && split.size == 2
+            val identifier = album.id.substringAfter(':')
+            return Track(
+                id = album.id,
+                source = Source.ARCHIVE,
+                title = if (named) split[0].trim() else album.title,
+                artist = if (named) split[1].trim() else album.artist,
+                artwork = album.artwork,
+                stream = "$SCHEME:$identifier",
+                page = "https://archive.org/details/$identifier",
+            )
+        }
+
         internal fun albums(root: JsonElement): List<Album> = root.at("response").list("docs").mapNotNull { doc ->
             val id = doc.text("identifier") ?: return@mapNotNull null
             Album(
