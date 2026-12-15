@@ -1,0 +1,58 @@
+name: Deneme
+
+# main dışındaki dallarda: derler, testleri çalıştırır, kaynakları canlı sınar,
+# telefona gidecek APK'yı emülatörde açıp ekran kapalıyken çaldığını doğrular.
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deneme-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Testler ve APK
+        run: |
+          set -o pipefail
+          ./gradlew --console=plain testReleaseUnitTest assembleRelease 2>&1 | tee derleme.txt
+
+      - name: Hataları özetle
+        if: failure()
+        run: |
+          ozet=$(grep -E "^e: |error:|FAILED|What went wrong|Could not|Execution failed|AssertionError" derleme.txt | sed "s#file://$GITHUB_WORKSPACE/##" | head -60)
+          ozet="${ozet//'%'/'%25'}"; ozet="${ozet//$'\n'/'%0A'}"
+          echo "::error title=Derleme::$ozet"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/build/outputs/apk/release/app-release.apk
+
+      - name: Kaynakları canlı sına
+        continue-on-error: true
+        env:
+          CANLI: "1"
+        run: ./gradlew --console=plain testReleaseUnitTest --tests "*LiveSources*" --rerun
+
+      - name: Kaynak raporu
+        if: always()
+        run: |
+          f=app/build/canli-kaynaklar.md
+          [ -f "$f" ] || exit 0
+          cat "$f" | tee -a "$GITHUB_STEP_SUMMARY"
+          ozet=$(cat "$f"); ozet="${ozet//'%'/'%25'}"; ozet="${ozet//$'\r'/}"; ozet="${ozet//$'\n'/'%0A'}"
+          echo "::notice title=Kaynaklar::$ozet"

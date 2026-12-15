@@ -1,0 +1,89 @@
+package com.mehmetalisahin.muzikdepom
+
+import com.mehmetalisahin.muzikdepom.data.Archive
+import com.mehmetalisahin.muzikdepom.data.Audius
+import com.mehmetalisahin.muzikdepom.data.Charts
+import com.mehmetalisahin.muzikdepom.data.Http
+import com.mehmetalisahin.muzikdepom.data.Openverse
+import com.mehmetalisahin.muzikdepom.data.RadioBrowser
+import com.mehmetalisahin.muzikdepom.data.Track
+import com.mehmetalisahin.muzikdepom.data.USER_AGENT
+import com.mehmetalisahin.muzikdepom.data.YouTube
+import java.io.File
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+
+/**
+ * Kaynakların gerçekten yanıt verdiğini ve seslerin açıldığını sınar. İnternet ister, yalnızca CANLI=1 iken çalışır:
+ * CANLI=1 ./gradlew testReleaseUnitTest --tests '*LiveSources*'
+ */
+class LiveSourcesTest {
+
+    private val client = OkHttpClient.Builder()
+        .connectTimeout(15, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS)
+        .addInterceptor { it.proceed(it.request().newBuilder().header("User-Agent", USER_AGENT).build()) }
+        .build()
+    private val http = Http(client)
+    private val report = StringBuilder()
+
+    @Test
+    fun `butun kaynaklar yanit verir`() = runBlocking {
+        assumeTrue(System.getenv("CANLI") == "1")
+        val failed = ArrayList<String>()
+
+        suspend fun <T> check(name: String, show: (T) -> String, ask: suspend () -> List<T>): List<T> {
+            val result = runCatching { ask() }
+            val items = result.getOrDefault(emptyList())
+            val error = result.exceptionOrNull()?.let { " HATA: ${it.message}" }.orEmpty()
+            report.appendLine("## $name: ${items.size}$error")
+            items.take(5).forEach { report.appendLine("- " + show(it)) }
+            if (items.isEmpty()) failed += name
+            return items
+        }
+
+        val track: (Track) -> String = { "${it.title} | ${it.artist} | ${it.durationMs / 1000} sn | kapak=${it.artwork != null}" }
+
+        val audius = Audius(http)
+        val trending = check("Audius haftalık", track) { audius.trending() }
+        check("Audius arama", track) { audius.search("istanbul") }
+        check("Audius tür", track) { audius.trending("Lo-Fi") }
+        val lists = check("Audius listeler", { "${it.title} (${it.trackCount})" }) { audius.popularLists() }
+        lists.firstOrNull()?.let { list -> check("Audius liste içi", track) { audius.listTracks(list.id) } }
+
+        val jamendo = check("Jamendo arama", track) { Openverse(http).search("istanbul") }
+
+        val archive = Archive(http)
+        val records = check("Taş plak", { "${it.title} | ${it.artist}" }) { archive.turkishRecords() }
+        check("Arşiv arama", { "${it.title} | ${it.artist}" }) { archive.search("anatolian") }
+        val plates = records.firstOrNull()?.let { album -> check("Taş plak içi", track) { archive.tracks(album) } }.orEmpty()
+
+        val radio = RadioBrowser(http)
+        val stations = check("TR radyo", track) { radio.turkish() }
+        for (tag in listOf("pop", "arabesk", "folk", "slow", "rock", "jazz", "news")) {
+            check("TR radyo $tag", track) { radio.turkish(tag) }
+        }
+        check("Radyo arama", track) { radio.search("power") }
+
+        check("Türkiye listesi", { "${it.rank}. ${it.artist} - ${it.title} kapak=${it.artwork != null}" }) { Charts(http).turkey() }
+        check("YouTube bilgi", track) { listOf(YouTube(http) { "" }.describe("jNQXAC9IVRw")) }
+
+        report.appendLine("## Ses akışları")
+        val streams = listOfNotNull(trending.firstOrNull(), jamendo.firstOrNull(), plates.firstOrNull()) + stations.take(6)
+        for (item in streams) report.appendLine("- ${item.source} ${item.title}: ${opens(item.stream)}")
+
+        File("build/canli-kaynaklar.md").writeText(report.toString())
+        println(report)
+        assertTrue("Yanıt vermeyen: $failed", failed.isEmpty())
+    }
+
+    private fun opens(url: String): String = runCatching {
+        client.newCall(Request.Builder().url(url).header("Range", "bytes=0-2047").build()).execute().use {
+            "${it.code} ${it.header("Content-Type")} ilk=${it.body!!.source().let { s -> s.request(512); s.buffer.size }} bayt"
+        }
+    }.getOrElse { "HATA ${it.message}" }
+}
