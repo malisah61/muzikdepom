@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
@@ -29,6 +30,8 @@ class YouTubeStage {
 
     data class State(
         val track: Track? = null,
+        /** Kullanıcı çalmasını istiyor; yüklenirken ve reklam sırasında da true. */
+        val wanted: Boolean = false,
         val playing: Boolean = false,
         val loading: Boolean = false,
         val positionMs: Long = 0L,
@@ -36,14 +39,14 @@ class YouTubeStage {
         val problem: Problem? = null,
     )
 
-    enum class Problem { NOT_EMBEDDABLE, NOT_FOUND, OTHER }
+    enum class Problem { NOT_ALLOWED, NOT_FOUND, OTHER }
 
     private val _state = MutableStateFlow(State())
     val state: StateFlow<State> = _state.asStateFlow()
 
-    /** Kullanıcı çalmasını istiyor mu? Yüklenirken de true kalır. */
-    var wanted = false
-        private set
+    var wanted: Boolean
+        get() = _state.value.wanted
+        private set(value) = _state.update { it.copy(wanted = value) }
 
     /** Uygulama (veya küçük penceresi) şu an ekranda mı? */
     var visible = false
@@ -57,13 +60,13 @@ class YouTubeStage {
     private var pageReady = false
 
     fun play(track: Track) {
-        wanted = true
         val current = _state.value
         if (current.track?.id == track.id && current.problem == null) {
+            wanted = true
             run("cal()")
             return
         }
-        _state.value = State(track = track, loading = true, durationMs = track.durationMs)
+        _state.value = State(track = track, wanted = true, loading = true, durationMs = track.durationMs)
         if (pageReady) run("yukle('${track.stream}', 0)")
     }
 
@@ -92,9 +95,11 @@ class YouTubeStage {
 
     /** Sahneyi boşaltır; ekrandaki oynatıcı kalkar. */
     fun stop() {
-        wanted = false
-        if (_state.value.track != null) _state.value = State()
+        _state.value = State()
     }
+
+    private fun fail(problem: Problem) =
+        _state.update { it.copy(wanted = false, playing = false, loading = false, problem = problem) }
 
     private fun run(script: String) {
         if (pageReady) web?.evaluateJavascript(script, null)
@@ -126,8 +131,7 @@ class YouTubeStage {
             override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                 if (web === view) {
                     pageReady = false
-                    wanted = false
-                    _state.update { it.copy(playing = false, loading = false, problem = Problem.OTHER) }
+                    fail(Problem.OTHER)
                 }
                 return true
             }
@@ -163,6 +167,7 @@ class YouTubeStage {
         @JavascriptInterface
         fun durum(code: Int) {
             post {
+                Log.i(TAG, "YouTube durumu: $code")
                 when (code) {
                     ENDED -> {
                         _state.update { it.copy(playing = false, loading = false) }
@@ -196,18 +201,20 @@ class YouTubeStage {
         @JavascriptInterface
         fun hata(code: Int) {
             post {
-                wanted = false
-                val problem = when (code) {
-                    101, 150 -> Problem.NOT_EMBEDDABLE
-                    2, 100 -> Problem.NOT_FOUND
-                    else -> Problem.OTHER
-                }
-                _state.update { it.copy(playing = false, loading = false, problem = problem) }
+                Log.w(TAG, "YouTube oynatıcısı hata verdi: $code")
+                fail(
+                    when (code) {
+                        101, 150 -> Problem.NOT_ALLOWED
+                        2, 100 -> Problem.NOT_FOUND
+                        else -> Problem.OTHER
+                    },
+                )
             }
         }
     }
 
     private companion object {
+        const val TAG = "MuzikDepom"
         const val ENDED = 0
         const val PLAYING = 1
         const val PAUSED = 2

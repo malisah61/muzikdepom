@@ -71,6 +71,9 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
             }
         }
         LaunchedEffect(now.track == null) { if (now.track == null) model.closePlayer() }
+        val stageOpen = video.track != null && video.problem == null
+        // Sayfalarda gezinirken video yalnızca çalıyorken altta yer kaplar; duraklayınca mini oynatıcı yeter.
+        val docked = stageOpen && video.wanted && !model.playerOpen
 
         BackHandler(enabled = model.canGoBack && !model.playerOpen) { model.back() }
 
@@ -84,7 +87,7 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
                     }
                 }
                 // YouTube çalarken sayfalar arasında gezinilebilsin diye videoya altta yer ayrılır.
-                if (video.track != null && !model.playerOpen) {
+                if (docked) {
                     Box(
                         Modifier
                             .fillMaxWidth()
@@ -106,7 +109,7 @@ fun DepoScreen(model: DepoModel, inPip: Boolean) {
                 PlayerScreen(model)
             }
 
-            if (video.track != null) StageView(model.stage, model.stageBounds, fill = inPip)
+            if (stageOpen) StageView(model.stage, model.stageBounds, fill = inPip, shown = docked || model.playerOpen)
             if (!inPip) Sheets(model)
         }
         }
@@ -139,7 +142,7 @@ private fun CurrentScreen(model: DepoModel) {
 private fun MiniPlayer(model: DepoModel, now: Now) {
     val track = now.track ?: return
     val position = rememberPosition(model, track.id)
-    val fraction = if (now.durationMs > 0) (position.toFloat() / now.durationMs).coerceIn(0f, 1f) else 0f
+    val fraction = if (now.durationMs > 0 && !track.isLive) (position.toFloat() / now.durationMs).coerceIn(0f, 1f) else 0f
     Row(
         Modifier
             .fillMaxWidth()

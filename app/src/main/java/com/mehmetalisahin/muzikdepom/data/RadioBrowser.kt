@@ -1,7 +1,6 @@
 package com.mehmetalisahin.muzikdepom.data
 
 import java.net.InetAddress
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonElement
@@ -80,13 +79,28 @@ class RadioBrowser(private val http: Http) {
         }
 
         private fun describe(item: JsonElement): String {
-            val tag = item.text("tags")?.split(',')?.map { it.trim() }
-                ?.firstOrNull { it.length in 3..18 && it.lowercase() !in DULL }
-                ?.replaceFirstChar { it.toString().uppercase(Locale.forLanguageTag("tr")) }
-            val place = item.text("state")?.takeIf { it.length in 3..24 }
-            return listOfNotNull(tag, place).distinct().joinToString(", ")
+            val tags = item.text("tags")?.lowercase()?.split(',')?.map { it.trim() }.orEmpty()
+            val genre = tags.firstNotNullOfOrNull { GENRES[it] }
+            val place = item.text("state")?.takeIf { it.length in 3..24 && it.none(Char::isDigit) }
+            return listOfNotNull(genre, place).distinct().joinToString(", ")
         }
 
-        private val DULL = setOf("music", "müzik", "muzik", "radio", "radyo", "turkey", "türkiye", "turkiye", "turkish", "türkçe", "turkce")
+        /** Rehberdeki etiketler gönüllülerden gelir ve dağınıktır; yalnızca tanıdıklarımız Türkçesiyle gösterilir. */
+        private val GENRES = mapOf(
+            "turkish pop" to "Türkçe pop", "türkçe pop" to "Türkçe pop", "turkce pop" to "Türkçe pop",
+            "pop" to "Pop", "pop music" to "Pop", "pop rock" to "Pop rock", "top 40" to "Pop",
+            "arabesk" to "Arabesk", "arabesque" to "Arabesk", "arabesk fantazi" to "Arabesk", "damar" to "Arabesk",
+            "türkü" to "Türkü", "turku" to "Türkü", "folk" to "Halk müziği", "folk music" to "Halk müziği",
+            "turkish folk" to "Halk müziği", "halk müziği" to "Halk müziği",
+            "slow" to "Slow", "love songs" to "Slow", "romantic" to "Slow",
+            "rock" to "Rock", "alternative rock" to "Alternatif rock", "alternative" to "Alternatif", "metal" to "Metal",
+            "jazz" to "Caz", "blues" to "Blues", "classical" to "Klasik", "classical music" to "Klasik",
+            "dance" to "Dans", "electronic" to "Elektronik", "house" to "House", "techno" to "Techno",
+            "hip hop" to "Hip hop", "hip-hop" to "Hip hop", "rap" to "Rap", "r&b" to "R&B", "lounge" to "Lounge",
+            "chillout" to "Chillout", "oldies" to "Nostalji", "nostalgic" to "Nostalji", "nostalji" to "Nostalji",
+            "news" to "Haber", "haber" to "Haber", "talk" to "Sohbet", "sports" to "Spor", "sport" to "Spor", "spor" to "Spor",
+            "religious" to "Dini", "islamic" to "Dini", "islam" to "Dini", "dini" to "Dini", "quran" to "Kur’an",
+            "children" to "Çocuk", "culture" to "Kültür", "world music" to "Dünya müziği",
+        )
     }
 }

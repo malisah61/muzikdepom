@@ -156,6 +156,7 @@ private fun TrackShelf(tracks: List<Track>, now: Now, onPlay: (Int) -> Unit) {
                 artwork = track.artwork,
                 ink = track.source.ink,
                 onClick = { onPlay(index) },
+                spares = track.spareArtwork,
             )
         }
     }
@@ -165,7 +166,14 @@ private fun TrackShelf(tracks: List<Track>, now: Now, onPlay: (Int) -> Unit) {
 private fun AlbumShelf(albums: List<Album>, model: DepoModel) {
     LazyRow(contentPadding = ShelfPadding, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         items(albums, key = { it.id }) { album ->
-            SleeveCard(album.title, album.artist, album.artwork, album.source.ink, { model.open(Screen.AlbumPage(album)) })
+            SleeveCard(
+                title = album.title,
+                subtitle = album.artist,
+                artwork = album.artwork,
+                ink = album.source.ink,
+                onClick = { model.open(Screen.AlbumPage(album)) },
+                spares = album.spareArtwork,
+            )
         }
     }
 }

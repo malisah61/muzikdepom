@@ -246,7 +246,7 @@ fun AlbumPage(model: DepoModel, album: Album) {
     val state by loader.state.collectAsStateWithLifecycle()
     LoadedTrackPage(model, album.title, state, loader::load) {
         Row(Modifier.padding(start = Edge, end = Edge, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Cover(album.artwork, album.title, album.source.ink, Modifier.size(112.dp), letter = Type.screen)
+            Cover(album.artwork, album.title, album.source.ink, Modifier.size(112.dp), letter = Type.screen, spares = album.spareArtwork)
             Column(Modifier.padding(start = 16.dp)) {
                 Text(album.title, style = Type.title, color = Ink.Cream, maxLines = 3, overflow = TextOverflow.Ellipsis)
                 if (album.artist.isNotEmpty()) {

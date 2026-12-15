@@ -67,6 +67,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -96,6 +97,8 @@ fun PlayerScreen(model: DepoModel) {
     val now by model.now.collectAsStateWithLifecycle()
     val sleep by model.hub.sleep.collectAsStateWithLifecycle()
     val track = now.track ?: return
+    val focus = LocalFocusManager.current
+    LaunchedEffect(Unit) { focus.clearFocus() }
 
     Column(
         Modifier
@@ -222,7 +225,7 @@ private fun Sleeve(track: Track, spinning: Boolean) {
                     .size(disc)
                     .graphicsLayer { rotationZ = angle.value },
             )
-            Cover(track.artwork, track.title, track.source.ink, Modifier.size(side), letter = Type.screen)
+            Cover(track.artwork, track.title, track.source.ink, Modifier.size(side), letter = Type.screen, spares = track.spareArtwork)
         }
     }
 }
@@ -254,7 +257,7 @@ private fun Disc(label: Color, modifier: Modifier) {
 private fun RadioFace(track: Track) {
     BoxWithConstraints(Modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
         val side = minOf(maxWidth * 0.78f, maxHeight)
-        Cover(track.artwork, track.title, track.source.ink, Modifier.size(side), CircleShape, Type.screen)
+        TrackCover(track, side, letter = Type.screen)
     }
 }
 
@@ -270,7 +273,7 @@ private fun VideoPlace(model: DepoModel, now: Now, track: Track) {
             .onGloballyPositioned { if (model.playerOpen) model.stageBounds = it.boundsInRoot() },
         contentAlignment = Alignment.Center,
     ) {
-        if (video.track?.id != track.id) {
+        if (video.track?.id != track.id || video.problem != null) {
             Cover(track.artwork, track.title, track.source.ink, Modifier.fillMaxSize(), RoundedCornerShape(0.dp))
         }
     }
@@ -283,7 +286,7 @@ private fun VideoProblem(model: DepoModel, problem: YouTubeStage.Problem, track:
     Column(Modifier.padding(horizontal = 24.dp, vertical = 16.dp)) {
         Text(
             when (problem) {
-                YouTubeStage.Problem.NOT_EMBEDDABLE -> "Videonun sahibi YouTube dışında çalınmasına izin vermiyor."
+                YouTubeStage.Problem.NOT_ALLOWED -> "YouTube bu videonun uygulama içinde çalmasına izin vermedi."
                 YouTubeStage.Problem.NOT_FOUND -> "Video kaldırılmış ya da gizlenmiş."
                 YouTubeStage.Problem.OTHER -> "YouTube oynatıcısı açılamadı. Bağlantını kontrol edip yeniden dene."
             },
@@ -291,7 +294,7 @@ private fun VideoProblem(model: DepoModel, problem: YouTubeStage.Problem, track:
             color = Ink.Cream,
         )
         Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            if (problem == YouTubeStage.Problem.OTHER) FilledButton("Yeniden dene", { model.stage.play(track) })
+            if (problem != YouTubeStage.Problem.NOT_FOUND) FilledButton("Yeniden dene", { model.stage.play(track) })
             QuietButton("YouTube’da aç", { openPage(context, track.page) })
         }
     }

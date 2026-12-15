@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -28,7 +29,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,7 +68,10 @@ fun clock(ms: Long): String {
     return if (hours > 0) "$hours:${minutes.toString().padStart(2, '0')}:$seconds" else "$minutes:$seconds"
 }
 
-/** Kapak resmi. Resim yoksa ya da açılmazsa kaynağın renginde baş harf görünür. */
+/**
+ * Kapak resmi. Resim yoksa ya da hiçbir adresten açılmazsa kaynağın renginde baş harf görünür.
+ * [logo] true ise kareye yakın olmayan resim kırpılmaz, açık zemine sığdırılır: radyo logoları genelde yataydır.
+ */
 @Composable
 fun Cover(
     url: String?,
@@ -72,20 +80,34 @@ fun Cover(
     modifier: Modifier = Modifier,
     shape: Shape = SleeveShape,
     letter: TextStyle = Type.section,
-    fit: ContentScale = ContentScale.Crop,
+    logo: Boolean = false,
+    spares: List<String> = emptyList(),
 ) {
-    Box(modifier.clip(shape).background(ink), contentAlignment = Alignment.Center) {
-        Text(
-            text = name.firstOrNull { it.isLetterOrDigit() }?.toString()?.uppercase(Turkish).orEmpty(),
-            style = letter,
-            color = Ink.Ground,
-        )
-        if (url != null) {
+    var attempt by remember(url) { mutableIntStateOf(0) }
+    var shown by remember(url) { mutableStateOf(false) }
+    var wide by remember(url) { mutableStateOf(false) }
+    val source = if (attempt == 0) url else spares.getOrNull(attempt - 1)
+
+    Box(modifier.clip(shape).background(if (shown && logo) Color.White else ink), contentAlignment = Alignment.Center) {
+        if (!shown) {
+            Text(
+                text = name.firstOrNull { it.isLetterOrDigit() }?.toString()?.uppercase(Turkish).orEmpty(),
+                style = letter,
+                color = Ink.Ground,
+            )
+        }
+        if (source != null) {
             AsyncImage(
-                model = url,
+                model = source,
                 contentDescription = null,
-                contentScale = fit,
-                modifier = Modifier.matchParentSize(),
+                contentScale = if (wide) ContentScale.Fit else ContentScale.Crop,
+                modifier = if (wide) Modifier.fillMaxSize(0.8f) else Modifier.matchParentSize(),
+                onSuccess = { state ->
+                    val image = state.result.image
+                    wide = logo && image.height > 0 && image.width.toFloat() / image.height !in 0.85f..1.18f
+                    shown = true
+                },
+                onError = { if (attempt <= spares.size) attempt++ },
             )
         }
     }
@@ -95,9 +117,9 @@ fun Cover(
 @Composable
 fun TrackCover(track: Track, height: Dp, modifier: Modifier = Modifier, letter: TextStyle = Type.section) {
     when {
-        track.isLive -> Cover(track.artwork, track.title, track.source.ink, modifier.size(height), CircleShape, letter)
+        track.isLive -> Cover(track.artwork, track.title, track.source.ink, modifier.size(height), CircleShape, letter, logo = true)
         track.isYouTube -> Cover(track.artwork, track.title, track.source.ink, modifier.height(height).aspectRatio(16f / 9f), SleeveShape, letter)
-        else -> Cover(track.artwork, track.title, track.source.ink, modifier.size(height), SleeveShape, letter)
+        else -> Cover(track.artwork, track.title, track.source.ink, modifier.size(height), SleeveShape, letter, spares = track.spareArtwork)
     }
 }
 
@@ -163,7 +185,7 @@ fun AlbumRow(album: Album, onClick: () -> Unit, modifier: Modifier = Modifier) {
     ) {
         Row(Modifier.height(50.dp)) {
             Box(Modifier.fillMaxHeight().width(4.dp).background(album.source.ink))
-            Cover(album.artwork, album.title, album.source.ink, Modifier.size(50.dp))
+            Cover(album.artwork, album.title, album.source.ink, Modifier.size(50.dp), spares = album.spareArtwork)
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -182,9 +204,17 @@ fun AlbumRow(album: Album, onClick: () -> Unit, modifier: Modifier = Modifier) {
 
 /** Yatay raflardaki kare kılıf. */
 @Composable
-fun SleeveCard(title: String, subtitle: String, artwork: String?, ink: Color, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SleeveCard(
+    title: String,
+    subtitle: String,
+    artwork: String?,
+    ink: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    spares: List<String> = emptyList(),
+) {
     Column(modifier.width(140.dp).clickable(onClick = onClick, onClickLabel = "Aç")) {
-        Cover(artwork, title, ink, Modifier.size(140.dp), letter = Type.screen)
+        Cover(artwork, title, ink, Modifier.size(140.dp), letter = Type.screen, spares = spares)
         Spacer(Modifier.height(9.dp))
         Text(title, style = Type.card, color = Ink.Cream, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (subtitle.isNotEmpty()) {
@@ -199,7 +229,7 @@ fun RadioDial(track: Track, current: Boolean, onClick: () -> Unit, modifier: Mod
         modifier.width(88.dp).clickable(onClick = onClick, onClickLabel = "Dinle"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Cover(track.artwork, track.title, track.source.ink, Modifier.size(80.dp), CircleShape, Type.screen)
+        TrackCover(track, 80.dp, letter = Type.screen)
         Spacer(Modifier.height(8.dp))
         Text(
             track.title,

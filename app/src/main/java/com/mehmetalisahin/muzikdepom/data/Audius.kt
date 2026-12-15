@@ -1,6 +1,8 @@
 package com.mehmetalisahin.muzikdepom.data
 
 import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 
 /** Audius: sanatçıların kendilerinin yüklediği, tam uzunlukta ve ücretsiz dinlenen parçalar. */
 class Audius(private val http: Http) {
@@ -44,6 +46,7 @@ class Audius(private val http: Http) {
                 title = item.text("title") ?: return@mapNotNull null,
                 artist = item.at("user").text("name").orEmpty(),
                 artwork = cover(item),
+                spareArtwork = spareCovers(item),
                 stream = "$host/v1/tracks/$id/stream?app_name=$APP_NAME",
                 durationMs = ((item.number("duration") ?: 0.0) * 1000).toLong(),
                 page = item.text("permalink")?.let { if (it.startsWith("http")) it else "https://audius.co$it" },
@@ -57,12 +60,23 @@ class Audius(private val http: Http) {
                 title = item.text("playlist_name") ?: return@mapNotNull null,
                 artist = item.at("user").text("name").orEmpty(),
                 artwork = cover(item),
+                spareArtwork = spareCovers(item),
                 trackCount = item.number("track_count")?.toInt() ?: 0,
             )
         }
 
         private fun cover(item: JsonElement): String? = item.at("artwork").let { art ->
             art.text("480x480") ?: art.text("1000x1000") ?: art.text("150x150")
+        }
+
+        /** Kapaklar birkaç sunucuda birden durur; ilki kapalıysa aynı dosya diğerlerinden istenir. */
+        private fun spareCovers(item: JsonElement): List<String> {
+            val path = cover(item)?.substringAfter("://", "")?.substringAfter('/', "")?.takeIf { it.isNotEmpty() } ?: return emptyList()
+            return item.at("artwork").list("mirrors")
+                .mapNotNull { (it as? JsonPrimitive)?.contentOrNull?.trimEnd('/') }
+                .filter { it.startsWith("https://") }
+                .take(3)
+                .map { "$it/$path" }
         }
     }
 }

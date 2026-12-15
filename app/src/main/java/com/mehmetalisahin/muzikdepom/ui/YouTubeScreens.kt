@@ -38,7 +38,7 @@ import kotlin.math.roundToInt
 
 /** Resmî YouTube oynatıcısını ekranda kendisine ayrılan yere oturtur. Üstüne hiçbir şey çizilmez. */
 @Composable
-fun StageView(stage: YouTubeStage, bounds: Rect?, fill: Boolean) {
+fun StageView(stage: YouTubeStage, bounds: Rect?, fill: Boolean, shown: Boolean) {
     if (bounds == null && !fill) return
     val density = LocalDensity.current
     val place = if (fill || bounds == null) {
@@ -46,7 +46,8 @@ fun StageView(stage: YouTubeStage, bounds: Rect?, fill: Boolean) {
     } else {
         with(density) {
             Modifier
-                .offset { IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) }
+                // Duraklatılmış video kaldığı yeri unutmasın diye silinmez, ekranın dışında bekler.
+                .offset { if (shown) IntOffset(bounds.left.roundToInt(), bounds.top.roundToInt()) else IntOffset(-20_000, 0) }
                 .size(bounds.width.toDp(), bounds.height.toDp())
         }
     }

@@ -34,12 +34,15 @@ data class Track(
     val album: String? = null,
     /** Yayın HLS listesi (m3u8) mi? Adresten anlaşılmadığında oynatıcıya söylemek gerekir. */
     val hls: Boolean = false,
+    /** [artwork] açılmazsa sırayla denenecek adresler. */
+    val spareArtwork: List<String> = emptyList(),
 ) {
     val isLive: Boolean get() = source == Source.RADIO
     val isYouTube: Boolean get() = source == Source.YOUTUBE
 }
 
 /** Açılınca içinden parçalar çıkan kayıt: albüm, hazır liste, arşiv kaydı. */
+@Serializable
 data class Album(
     val id: String,
     val source: Source,
@@ -47,9 +50,11 @@ data class Album(
     val artist: String = "",
     val artwork: String? = null,
     val trackCount: Int = 0,
+    val spareArtwork: List<String> = emptyList(),
 )
 
 /** Listede adı geçen ama çalınacak yeri henüz bulunmamış şarkı. */
+@Serializable
 data class ChartSong(
     val rank: Int,
     val title: String,

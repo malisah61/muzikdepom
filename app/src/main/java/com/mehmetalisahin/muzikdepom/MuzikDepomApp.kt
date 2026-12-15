@@ -6,6 +6,7 @@ import com.mehmetalisahin.muzikdepom.data.Archive
 import com.mehmetalisahin.muzikdepom.data.Audius
 import com.mehmetalisahin.muzikdepom.data.Charts
 import com.mehmetalisahin.muzikdepom.data.Http
+import com.mehmetalisahin.muzikdepom.data.Kept
 import com.mehmetalisahin.muzikdepom.data.Library
 import com.mehmetalisahin.muzikdepom.data.Openverse
 import com.mehmetalisahin.muzikdepom.data.QueueStore
@@ -58,6 +59,7 @@ class Depo(app: Application) {
     val radio = RadioBrowser(http)
     val charts = Charts(http)
     val youtube = YouTube(http) { settings.youtubeKey.value }
+    val kept = Kept(File(app.cacheDir, "raflar"))
 
     val library = Library(File(app.filesDir, "depo.json"), scope)
     val queueStore = QueueStore(File(app.filesDir, "sira.json"), scope)

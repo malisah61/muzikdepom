@@ -109,6 +109,19 @@ def tap_text(text, seconds=20, exact=True):
     return True
 
 
+def to_tab(name):
+    """Açık oynatıcıyı, klavyeyi ve alt sayfaları kapatıp istenen sekmeye gider."""
+    for _ in range(5):
+        node = find(name)
+        if node is not None and find("Depom") is not None:
+            tap(node)
+            return True
+        shell("input keyevent 4")
+        time.sleep(1.5)
+    note(f"{name} sekmesine gidilemedi")
+    return False
+
+
 def session():
     """Uygulamanın medya oturumu: (durum, konum ms, açıklama)."""
     dump = shell("dumpsys media_session")
@@ -195,7 +208,11 @@ def test_stream_in_background():
     shell("input keyevent 3")
     time.sleep(12)
     check("Ana ekrana dönünce çalmaya devam ediyor", session()[0] == 3 and audio_running())
-    shot("07-ana-ekranda")
+    shell("cmd statusbar expand-notifications")
+    time.sleep(3)
+    shot("07-bildirim")
+    shell("cmd statusbar collapse")
+    time.sleep(1)
 
     shell("input keyevent 127")
     time.sleep(2)
@@ -220,7 +237,6 @@ def test_stream_in_background():
     time.sleep(3)
     shell("input keyevent 224")
     time.sleep(3)
-    shot("08-kilit-ekrani")
     title = session()[2]
     shell("input keyevent 87")
     time.sleep(6)
@@ -230,9 +246,7 @@ def test_stream_in_background():
 
 def test_radio():
     back_to_app()
-    shell("input keyevent 4")
-    time.sleep(1)
-    tap_text("Ana sayfa")
+    to_tab("Ana sayfa")
     shell("input swipe 540 600 540 2000 250")
     time.sleep(1)
     tree = nodes()
@@ -245,8 +259,12 @@ def test_radio():
     ok = wait_playing(45)
     time.sleep(8)
     check("Radyo çalıyor", ok and audio_running(), session()[2])
-    tap_text("Tümü")
-    time.sleep(3)
+    tree = nodes()
+    title = find("Türkiye radyoları", tree=tree)
+    if title is not None:
+        x1, y1, x2, y2 = box(title)
+        shell(f"input tap 980 {(y1 + y2) // 2}")
+    time.sleep(4)
     shot("09-radyolar")
     shell(f"am start -n {MAIN} --ez oynaticiyi_ac true")
     time.sleep(3)
@@ -257,7 +275,7 @@ def test_radio():
 
 
 def test_search():
-    tap_text("Ara")
+    to_tab("Ara")
     time.sleep(1)
     field = find("Şarkı, sanatçı, radyo ya da YouTube linki")
     if field is None:
@@ -282,8 +300,11 @@ def test_youtube():
     time.sleep(2)
     shot("13-youtube-notu")
     tap_text("Anladım", 8)
-    time.sleep(12)
+    time.sleep(15)
     shot("14-youtube-oynatici")
+    for line in adb("logcat", "-d").splitlines():
+        if "MuzikDepom" in line and "YouTube" in line or "chromium" in line and "CONSOLE" in line:
+            note(line[:400])
     state = web_audio = audio_running()
     note(f"YouTube sesi ses sisteminde görünüyor: {web_audio}")
     shell("input keyevent 4")
@@ -301,22 +322,37 @@ def test_youtube():
 
 
 def test_youtube_site():
-    shell("input keyevent 4")
-    time.sleep(1)
-    tap_text("Ara")
-    shot("17-ara-yeniden")
-    tap_text("Aramayı temizle", 5)
-    time.sleep(1)
-    shell("input keyevent 111")
-    tap_text("YouTube’da gez", 10)
-    time.sleep(20)
-    shot("17b-youtube-sitesi")
-    shell("input keyevent 4")
+    to_tab("Ara")
+    if find("YouTube’da", exact=False) is None:
+        tap_text("Aramayı temizle", 5)
+    ok = tap_text("YouTube’da", 10, exact=False)
+    time.sleep(22)
+    shot("17-youtube-sitesi")
+    check("Uygulama içi YouTube açılıyor", ok and find("YouTube") is not None)
+    # Sonuçlardan birine dokun: video değil, seçenekler açılmalı.
+    shell("input tap 540 1300")
+    picked = wait_for("Listeye ekle", 15) is not None
     time.sleep(2)
+    shot("17b-youtube-secim")
+    note(f"Siteden video seçimi: {picked}")
+    if picked:
+        shell("input keyevent 4")
+        time.sleep(1)
+
+
+def test_youtube_in_chrome():
+    """Karşılaştırma: aynı video bu sunucuda Chrome'da açılıyor mu, yoksa YouTube sunucuyu mu engelliyor?"""
+    adb("root")
+    time.sleep(3)
+    shell("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line")
+    shell("am set-debug-app --persistent com.android.chrome")
+    shell("am start -a android.intent.action.VIEW -d 'https://m.youtube.com/watch?v=jNQXAC9IVRw' -n com.android.chrome/com.google.android.apps.chrome.Main")
+    time.sleep(25)
+    shot("21-karsilastirma-chrome")
 
 
 def test_shelf():
-    tap_text("Depom")
+    to_tab("Depom")
     time.sleep(2)
     tap_text("Yeni liste")
     time.sleep(2)
@@ -325,11 +361,13 @@ def test_shelf():
     tap_text("Kaydet")
     time.sleep(2)
     shot("18-yeni-liste")
-    tap_text("Depom")
+    to_tab("Depom")
     time.sleep(2)
     shot("19-depom")
     check("Liste oluşturuluyor", find("Yolculuk") is not None)
-    tap_text("Ana sayfa")
+    to_tab("Ana sayfa")
+    shell("input swipe 540 600 540 2000 250")
+    time.sleep(1)
     tap_text("Ayarlar")
     time.sleep(2)
     shot("20-ayarlar")
@@ -338,7 +376,10 @@ def test_shelf():
 def main():
     os.makedirs(OUT, exist_ok=True)
     start(sys.argv[1])
-    steps = [test_home, test_stream_in_background, test_radio, test_search, test_youtube, test_youtube_site, test_shelf]
+    steps = [
+        test_home, test_stream_in_background, test_radio, test_search,
+        test_youtube, test_youtube_site, test_shelf, test_youtube_in_chrome,
+    ]
     for step in steps:
         try:
             step()
@@ -354,7 +395,8 @@ def main():
     with open(f"{OUT}/ses-sistemi.txt", "w") as file:
         file.write(shell("dumpsys audio")[:200000] + "\n=====\n" + shell("dumpsys media_session"))
     with open(f"{OUT}/gunluk.txt", "w") as file:
-        file.write(adb("logcat", "-d", "-t", "4000", timeout=120))
+        keep = re.compile(r"MuzikDepom|chromium|cr_|AndroidRuntime|ExoPlayer|MediaSessionService|ForegroundService", re.I)
+        file.write("\n".join(line for line in adb("logcat", "-d", timeout=120).splitlines() if keep.search(line)))
     with open(f"{OUT}/rapor.md", "w") as file:
         file.write("\n".join(report) + "\n")
     sys.exit(1 if failures else 0)

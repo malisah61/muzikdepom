@@ -202,11 +202,11 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
 
     // ---- Ana sayfa
 
-    val charts = Loader(viewModelScope) { depo.charts.turkey() }
-    val radios = Loader(viewModelScope) { depo.radio.turkish() }
-    val trending = Loader(viewModelScope) { depo.audius.trending() }
-    val readyLists = Loader(viewModelScope) { depo.audius.popularLists() }
-    val records = Loader(viewModelScope) { depo.archive.turkishRecords() }
+    val charts = Loader(viewModelScope) { depo.kept.list("liste", ChartSong.serializer()) { depo.charts.turkey() } }
+    val radios = Loader(viewModelScope) { depo.kept.list("radyolar", Track.serializer()) { depo.radio.turkish() } }
+    val trending = Loader(viewModelScope) { depo.kept.list("haftalik", Track.serializer()) { depo.audius.trending() } }
+    val readyLists = Loader(viewModelScope) { depo.kept.list("hazir", Album.serializer()) { depo.audius.popularLists() } }
+    val records = Loader(viewModelScope) { depo.kept.list("plaklar", Album.serializer()) { depo.archive.turkishRecords() } }
 
     private val pages = HashMap<String, Loader<List<Track>>>()
 

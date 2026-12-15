@@ -5,6 +5,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonElement
@@ -24,7 +25,15 @@ class HttpException(val code: Int, host: String, val body: String = "") : IOExce
 class Http(private val client: OkHttpClient) {
 
     suspend fun json(base: String, vararg params: Pair<String, String?>): JsonElement {
-        val body = text(address(base, *params))
+        val url = address(base, *params)
+        val body = try {
+            text(url)
+        } catch (e: HttpException) {
+            // Kaynak anlık tökezlediyse bir kez daha sor.
+            if (e.code !in 500..599) throw e
+            delay(700)
+            text(url)
+        }
         return withContext(Dispatchers.Default) { DepoJson.parseToJsonElement(body) }
     }
 

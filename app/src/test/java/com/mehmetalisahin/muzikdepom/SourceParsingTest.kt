@@ -25,7 +25,7 @@ class SourceParsingTest {
             json(
                 """{"data":[
                 {"id":"D7KyD","title":"Gece Yolu","duration":215,"permalink":"/dj/gece-yolu","is_streamable":true,
-                 "user":{"name":"DJ Ekin"},"artwork":{"150x150":"a","480x480":"b","1000x1000":"c"},"access":{"stream":true}},
+                 "user":{"name":"DJ Ekin"},"artwork":{"150x150":"https://bir/x/150.jpg","480x480":"https://bir/x/480.jpg","mirrors":["https://iki/","http://uc","https://dort"]},"access":{"stream":true}},
                 {"id":"kilit","title":"Ücretli","duration":100,"access":{"stream":false}},
                 {"id":"silik","title":"Silinmiş","is_delete":true},
                 {"title":"Kimliksiz"}
@@ -37,7 +37,8 @@ class SourceParsingTest {
         val track = tracks.single()
         assertEquals("audius:D7KyD", track.id)
         assertEquals("DJ Ekin", track.artist)
-        assertEquals("b", track.artwork)
+        assertEquals("https://bir/x/480.jpg", track.artwork)
+        assertEquals(listOf("https://iki/x/480.jpg", "https://dort/x/480.jpg"), track.spareArtwork)
         assertEquals(215_000L, track.durationMs)
         assertEquals("https://audius.co/dj/gece-yolu", track.page)
         assertTrue(track.stream.startsWith("https://api.audius.co/v1/tracks/D7KyD/stream"))

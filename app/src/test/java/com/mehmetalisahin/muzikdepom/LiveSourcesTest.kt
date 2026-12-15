@@ -72,6 +72,11 @@ class LiveSourcesTest {
         check("Türkiye listesi", { "${it.rank}. ${it.artist} - ${it.title} kapak=${it.artwork != null}" }) { Charts(http).turkey() }
         check("YouTube bilgi", track) { listOf(YouTube(http) { "" }.describe("jNQXAC9IVRw")) }
 
+        report.appendLine("## Audius kapakları")
+        for (item in trending.take(10)) {
+            report.appendLine("- ${item.title}: ${opens(item.artwork.orEmpty())} | yedek ${item.spareArtwork.map { opens(it) }}")
+        }
+
         report.appendLine("## Ses akışları")
         val streams = listOfNotNull(trending.firstOrNull(), jamendo.firstOrNull(), plates.firstOrNull()) + stations.take(6)
         for (item in streams) report.appendLine("- ${item.source} ${item.title}: ${opens(item.stream)}")
