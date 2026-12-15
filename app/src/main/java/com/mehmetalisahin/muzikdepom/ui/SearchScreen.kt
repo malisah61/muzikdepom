@@ -253,7 +253,7 @@ private fun LazyListScope.results(state: SearchState, filter: Filter, now: Now, 
         when (val albums = state.albums) {
             null -> Unit
             Load.Busy -> item(key = "album-bekle") { SectionTitle("Albümler ve arşiv"); RowSkeleton(3) }
-            is Load.Failed -> if (!short) item(key = "album-hata") { Trouble(albums.reason) { model.submitSearch(state.ran) } }
+            is Load.Failed -> if (!short) item(key = "album-hata") { Trouble(albums.reason, { model.submitSearch(state.ran) }) }
             is Load.Ready -> {
                 if (albums.value.isNotEmpty()) {
                     item(key = "album-baslik") { SectionTitle("Albümler ve arşiv") }
