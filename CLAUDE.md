@@ -11,13 +11,14 @@ Android müzik uygulaması (Kotlin, Jetpack Compose, Media3). Sahibi Türkçe ko
 
 ## Yapı (`app/src/main/java/com/mehmetalisahin/muzikdepom/`)
 
-- `data/`: kaynaklar (`Audius`, `Openverse` = Jamendo, `Archive`, `RadioBrowser`, `Charts`, `YouTube`), `Library` (beğenilenler, listeler, geçmiş; `depo.json`), `QueueStore` (son sıra), `Kept` (ana sayfa raflarının önbelleği). Android'e bağımlı değil, düz JVM testleriyle sınanır.
-- `player/`: `PlaybackService` (arka plan servisi, bildirim, kilit ekranı), `QueuePlayer` (tek sıra, iki oynatıcı), `YouTubeStage` (resmî YouTube IFrame oynatıcısı), `PlayerHub` (arayüz köprüsü).
+- `data/`: kaynaklar (`Audius`, `Openverse` = Jamendo, `Archive`, `RadioBrowser`, `Charts`, `YouTube`), `RadioGenre` (Türk radyolarını adına ve etiketine göre türlere ayırır), `Library` (beğenilenler, listeler, geçmiş; `depo.json`), `QueueStore` (son sıra), `Kept` (ana sayfa raflarının önbelleği). Android'e bağımlı değil, düz JVM testleriyle sınanır.
+- `player/`: `PlaybackService` (arka plan servisi, bildirim, kilit ekranı), `QueuePlayer` (tek sıra, iki oynatıcı), `YouTubeStage` (resmî YouTube IFrame oynatıcısı), `YouTubeApps` (parçayı YouTube Music / YouTube uygulamasına devretme), `PlayerHub` (arayüz köprüsü).
 - `ui/`: ekranlar. Renkler ve yazı `Theme.kt`'de; renk kaynağı, biçim türü anlatır (kare = parça, daire = radyo, yatay = YouTube).
 
 ## Değişmeyecek kurallar
 
-- **YouTube:** yalnızca resmî gömülü oynatıcı, yalnızca ekranda görünürken. Akış adresi çıkarma, sesi ayırma, ekran kapalıyken çalma, reklam engelleme eklenmez (YouTube API Developer Policies III.E.1, III.I.5-9). Ekran kapanınca `QueuePlayer` sıradaki YouTube dışı parçaya geçer.
+- **YouTube:** uygulamanın içinde yalnızca resmî gömülü oynatıcı, yalnızca ekranda görünürken. Akış adresi çıkarma, sesi ayırma, ekran kapalıyken çalma, reklam engelleme eklenmez (YouTube API Developer Policies III.E.1, III.I.5-9). Ekran kapanınca `QueuePlayer` sıradaki YouTube dışı parçaya geçer.
+- **YouTube Premium:** sahibinin Premium üyeliği var. Arka planda çalma hakkı yalnızca YouTube'un kendi uygulamalarında geçer; bu yüzden parçalar `YouTubeApps` ile oraya devredilir (`Settings.youtubePlace`). Birden çok parça `watch_videos?video_ids=` ile geçici listeye çevrilir (en çok 50).
 - Oynatıcının üstüne hiçbir şey çizilmez; en az 200×200 dp olur.
 - Müzik diske indirilmez.
 - YouTube API anahtarı kullanıcınındır, yalnızca telefonda durur; depoya yazılmaz.

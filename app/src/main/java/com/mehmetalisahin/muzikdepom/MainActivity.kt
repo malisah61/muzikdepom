@@ -69,6 +69,8 @@ class MainActivity : ComponentActivity() {
                     .collect { updatePip() }
             }
         }
+        // Model burada, snapshotFlow'un dışında oluşmalı: içinde oluşursa salt okunur anlık görüntüye yazmaya çalışıp çöker.
+        val model = model
         lifecycleScope.launch { snapshotFlow { model.dimmed }.collect(::dim) }
     }
 

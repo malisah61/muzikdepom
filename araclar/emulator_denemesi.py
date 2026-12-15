@@ -364,7 +364,9 @@ def test_hand_over():
     shot("24-youtube-uygulamasi")
     sent = [line for line in adb("logcat", "-d").splitlines() if "START u0" in line and "com.google.android.youtube" in line]
     note(sent[0][:260] if sent else "YouTube'a giden istek günlükte yok")
-    check("YouTube şarkısı YouTube uygulamasına devrediliyor", top_app() == "com.google.android.youtube", top_app())
+    # Emülatördeki YouTube sürümü eski olduğu için kendisi tarayıcıya yönlendirebiliyor; isteğin ona ulaşması yeter.
+    check("YouTube şarkısı YouTube uygulamasına devrediliyor", any("cmp=com.google.android.youtube/" in x for x in sent), f"öndeki uygulama: {top_app()}")
+    check("Devredince buradaki müzik susuyor", session()[0] != 3)
     shell("am force-stop com.google.android.youtube")
     back_to_app()
 
@@ -596,7 +598,11 @@ def run(steps):
         crash = crashes()
         if crash:
             check("Çökme yok", False, step.__name__)
-            note(crash[:3000])
+            lines = [re.sub(r"^.*?AndroidRuntime: ", "", line) for line in crash.splitlines()]
+            for line in [x for x in lines if "Caused by" in x or "Exception" in x][:6]:
+                note(line[:300])
+            with open(f"{OUT}/cokme-{step.__name__}.txt", "w") as file:
+                file.write(crash)
             adb("logcat", "-c")
             adb("logcat", "-b", "crash", "-c")
             back_to_app()
