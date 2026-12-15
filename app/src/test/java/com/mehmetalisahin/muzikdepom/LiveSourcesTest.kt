@@ -87,6 +87,9 @@ class LiveSourcesTest {
         }
         check("YouTube bilgi", track) { listOf(YouTube(http) { "" }.describe("jNQXAC9IVRw")) }
 
+        val list = runCatching { YouTube(http) { "" }.temporaryList(listOf("dQw4w9WgXcQ", "jNQXAC9IVRw", "9bZkp7q19f0")) }
+        report.appendLine("## YouTube geçici liste: ${list.getOrElse { "HATA ${it.message}" }}")
+
         report.appendLine("## Audius kapakları")
         for (item in trending.take(10)) {
             report.appendLine("- ${item.title}: ${opens(item.artwork.orEmpty())} | yedek ${item.spareArtwork.map { opens(it) }}")

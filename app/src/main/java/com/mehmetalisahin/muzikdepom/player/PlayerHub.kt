@@ -178,6 +178,11 @@ class PlayerHub(private val app: Application, private val depo: Depo) {
         }
     }
 
+    /** Parça YouTube uygulamasına devredilirken buradaki müzik sussun. */
+    fun pause() {
+        depo.queue?.pause()
+    }
+
     fun next() = use { it.seekToNext() }
 
     fun previous() = use { it.seekToPrevious() }

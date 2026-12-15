@@ -36,6 +36,16 @@ class YouTubeLinkTest {
     }
 
     @Test
+    fun `gecici liste kimligi varilan adresten okunur`() {
+        assertEquals("TLGGyc5oTGfqXdswNjEwMjAyMA", YouTube.listIn("https://www.youtube.com/watch?v=$id&list=TLGGyc5oTGfqXdswNjEwMjAyMA"))
+        assertEquals(
+            "TLGGabc_-1",
+            YouTube.listIn("https://consent.youtube.com/m?continue=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D$id%26list%3DTLGGabc_-1%26x%3D1"),
+        )
+        assertNull(YouTube.listIn("https://www.youtube.com/watch?v=$id"))
+    }
+
+    @Test
     fun `karisim listesi ve baska adresler sayilmaz`() {
         assertNull(YouTube.parse("https://www.youtube.com/watch?v=$id&list=RD$id&start_radio=1")?.listId)
         assertNull(YouTube.parse("https://www.youtube.com/@kanal"))

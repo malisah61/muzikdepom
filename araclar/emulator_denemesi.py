@@ -330,6 +330,45 @@ def test_search():
     check("Arama sonuç getiriyor", ok)
 
 
+def choose_place(label):
+    """"YouTube şarkıları nerede çalsın?" sorusunu yanıtlar. Telefonda YouTube uygulaması yoksa soru çıkmaz."""
+    if wait_for("YouTube şarkıları nerede çalsın?", 6) is None:
+        return False
+    return tap_text(label, 5)
+
+
+def top_app():
+    found = re.search(r"(?:topResumedActivity|mResumedActivity|ResumedActivity).*? ([\w.]+)/", shell("dumpsys activity activities"))
+    return found.group(1) if found else ""
+
+
+def test_hand_over():
+    """Premium yolu: YouTube şarkısı YouTube'un kendi uygulamasında açılmalı, buradaki müzik susmalı."""
+    if not shell("pm path com.google.android.youtube").strip():
+        return note("Bu emülatörde YouTube uygulaması yok, devretme sınanamadı")
+    back_to_app()
+    to_tab("Ana sayfa")
+    shell("input swipe 540 600 540 2000 250")
+    time.sleep(1)
+    tap_text("Ayarlar")
+    time.sleep(2)
+    tap_text("YouTube uygulamasında", 8)
+    shot("22-ayar-youtube")
+    shell("input keyevent 4")
+    adb("logcat", "-c")
+    share(VIDEO)
+    wait_for("Listeye ekle", 25)
+    shot("23-paylas-premium")
+    tap_text("Çal")
+    time.sleep(8)
+    shot("24-youtube-uygulamasi")
+    sent = [line for line in adb("logcat", "-d").splitlines() if "START u0" in line and "com.google.android.youtube" in line]
+    note(sent[0][:260] if sent else "YouTube'a giden istek günlükte yok")
+    check("YouTube şarkısı YouTube uygulamasına devrediliyor", top_app() == "com.google.android.youtube", top_app())
+    shell("am force-stop com.google.android.youtube")
+    back_to_app()
+
+
 def test_youtube():
     shell(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '{VIDEO}' -n {MAIN}")
     ok = wait_for("Listeye ekle", 25) is not None
@@ -338,8 +377,8 @@ def test_youtube():
     check("YouTube'dan paylaşılan video tanınıyor", ok)
     tap_text("Çal")
     time.sleep(2)
-    shot("13-youtube-notu")
-    tap_text("Anladım", 8)
+    shot("13-nerede-calsin")
+    choose_place("Müzik Depom’un içinde")
     time.sleep(15)
     shot("14-youtube-oynatici")
     for line in adb("logcat", "-d").splitlines():
@@ -417,8 +456,7 @@ def test_two_players():
     share(VIDEO)
     wait_for("Listeye ekle", 25)
     tap_text("Çal")
-    check("İlk YouTube parçasından önce açıklama çıkıyor", wait_for("Anladım", 8) is not None)
-    tap_text("Anladım", 5)
+    note(f"Nerede çalsın sorusu çıktı: {choose_place('Müzik Depom’un içinde')}")
     time.sleep(5)
     shot("30-taklit-oynatici")
     check("YouTube sahnesi çalıyor", on_stage())
@@ -568,7 +606,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     report.append(f"# Android {shell('getprop ro.build.version.release').strip()}")
     start(sys.argv[1], APP)
-    run([test_home, test_turkish, test_stream_in_background, test_radio, test_search, test_youtube, test_youtube_site, test_shelf])
+    run([test_home, test_turkish, test_stream_in_background, test_radio, test_search, test_youtube, test_youtube_site, test_shelf, test_hand_over])
     shell(f"am force-stop {PKG}")
     if len(sys.argv) > 2:
         report.append("\n# Taklit oynatıcıyla geçişler")

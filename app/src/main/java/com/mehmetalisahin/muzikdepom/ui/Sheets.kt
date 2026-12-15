@@ -19,6 +19,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -34,11 +36,11 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlaylistRemove
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,11 +57,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -70,18 +74,13 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mehmetalisahin.muzikdepom.data.Source
 import com.mehmetalisahin.muzikdepom.data.Track
+import com.mehmetalisahin.muzikdepom.data.YouTubePlace
 import com.mehmetalisahin.muzikdepom.player.Sleep
 
 fun openPage(context: Context, page: String?) {
     if (page == null) return
     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, page.toUri())) }
 }
-
-/** Telefonda YouTube Music kuruluysa parçayı orada açan istek. Arka planda çalma orada Premium üyelere açık. */
-private fun youTubeMusic(context: Context, track: Track): Intent? =
-    Intent(Intent.ACTION_VIEW, "https://music.youtube.com/watch?v=${track.stream}".toUri())
-        .setPackage("com.google.android.apps.youtube.music")
-        .takeIf { it.resolveActivity(context.packageManager) != null }
 
 /** Alttan açılan bütün pencereler ve ad soran kutu. */
 @Composable
@@ -105,15 +104,17 @@ fun Sheets(model: DepoModel) {
         }
     }
     model.nameDialog?.let { NameBox(model, it) }
-    if (model.youtubeNotice != null) YouTubeNotice(model::closeYouTubeNotice)
+    if (model.youtubeQuestion != null) YouTubePlaceBox(model)
 }
 
 @Composable
 private fun TrackSheet(model: DepoModel, sheet: Sheet.ForTrack) {
     val track = sheet.track
     val shelf by model.shelf.collectAsStateWithLifecycle()
+    val place by model.settings.youtubePlace.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val liked = shelf.isLiked(track.id)
+    val elsewhere = track.isYouTube && place != null && place != YouTubePlace.HERE
     val close = { model.sheet = null }
 
     Column(Modifier.navigationBarsPadding().verticalScroll(rememberScrollState()).padding(bottom = 12.dp)) {
@@ -128,6 +129,9 @@ private fun TrackSheet(model: DepoModel, sheet: Sheet.ForTrack) {
             }
         }
         Action(Icons.Rounded.PlayArrow, if (track.isLive) "Dinle" else "Çal") { close(); model.play(listOf(track), 0, track.source.label) }
+        if (elsewhere) {
+            Action(Icons.Rounded.SmartDisplay, "Burada izle") { close(); model.playHere(listOf(track), 0, track.source.label) }
+        }
         Action(
             if (liked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
             when {
@@ -137,7 +141,7 @@ private fun TrackSheet(model: DepoModel, sheet: Sheet.ForTrack) {
             tint = if (liked) Ink.Coral else Ink.Cream,
         ) { close(); model.toggleLike(track) }
         Action(Icons.AutoMirrored.Rounded.PlaylistAdd, "Listeye ekle") { model.sheet = Sheet.AddToList(track) }
-        if (!track.isLive) {
+        if (!track.isLive && !elsewhere) {
             Action(Icons.Rounded.SkipNext, "Sıradaki yap") { close(); model.hub.playNext(track) }
             Action(Icons.AutoMirrored.Rounded.QueueMusic, "Sıranın sonuna ekle") { close(); model.hub.addToQueue(track) }
         }
@@ -151,14 +155,9 @@ private fun TrackSheet(model: DepoModel, sheet: Sheet.ForTrack) {
             Action(Icons.AutoMirrored.Rounded.OpenInNew, place) { close(); openPage(context, track.page) }
             Action(Icons.Rounded.Share, "Paylaş") { close(); model.share(track)?.let { runCatching { context.startActivity(it) } } }
         }
-        if (track.isYouTube) {
-            val music = remember { youTubeMusic(context, track) }
-            if (music != null) {
-                Action(Icons.Rounded.MusicNote, "YouTube Music’te aç") { close(); runCatching { context.startActivity(music) } }
-            }
+        if (track.isYouTube && place != null) {
             Text(
-                if (music == null) "YouTube parçaları ekran açıkken ya da küçük pencerede çalar."
-                else "YouTube parçaları burada ekran açıkken ya da küçük pencerede çalar. YouTube Premium üyeliğin varsa YouTube Music’te ekran kapalıyken de çalar.",
+                "Çal’a basınca ${place!!.label} çalar. Yerini Ayarlar’dan değiştirebilirsin.",
                 style = Type.meta, color = Ink.Muted, modifier = Modifier.padding(horizontal = Edge, vertical = 10.dp),
             )
         }
@@ -312,17 +311,43 @@ private fun NameBox(model: DepoModel, dialog: NameDialog) {
     )
 }
 
+/** İlk YouTube parçasında bir kez sorulur. */
 @Composable
-private fun YouTubeNotice(onClose: () -> Unit) {
+private fun YouTubePlaceBox(model: DepoModel) {
     AlertDialog(
-        onDismissRequest = onClose,
+        onDismissRequest = { model.answerYouTubePlace(null) },
         containerColor = Ink.Shelf,
-        title = { Text("YouTube şarkıları ekran açıkken çalar") },
+        title = { Text("YouTube şarkıları nerede çalsın?") },
         text = {
-            Text(
-                "YouTube, kendi oynatıcısının ekran kapalıyken çalmasına izin vermiyor. Başka uygulamaya geçersen video küçük pencerede sürer.\n\nEkran kapalıyken radyolar ve diğer kaynaklardaki şarkılar çalar.",
-            )
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                YouTubePlaceChoices(model.youtubePlaces, chosen = null, onChoose = model::answerYouTubePlace)
+                Text("Sonra Ayarlar’dan değiştirebilirsin.", style = Type.meta, color = Ink.Muted, modifier = Modifier.padding(top = 10.dp))
+            }
         },
-        confirmButton = { TextButton(onClick = onClose) { Text("Anladım") } },
+        confirmButton = {},
+        dismissButton = { TextButton(onClick = { model.answerYouTubePlace(null) }) { Text("Vazgeç") } },
     )
+}
+
+@Composable
+fun YouTubePlaceChoices(places: List<YouTubePlace>, chosen: YouTubePlace?, onChoose: (YouTubePlace) -> Unit) {
+    Column(Modifier.selectableGroup()) {
+        for (place in places) {
+            val selected = place == chosen
+            Row(
+                Modifier
+                    .padding(vertical = 4.dp)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(if (selected) Ink.Mustard else Ink.ShelfHigh)
+                    .selectable(selected = selected, role = Role.RadioButton, onClick = { onChoose(place) })
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+            ) {
+                Column {
+                    Text(place.label, style = Type.title, color = if (selected) Ink.Ground else Ink.Cream)
+                    Text(place.hint, style = Type.meta, color = if (selected) Ink.Ground else Ink.Muted)
+                }
+            }
+        }
+    }
 }

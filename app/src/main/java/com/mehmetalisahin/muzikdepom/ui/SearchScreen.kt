@@ -30,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.compose.material3.Icon
@@ -45,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -182,7 +184,7 @@ private fun Suggestions(model: DepoModel, searches: List<String>, onPick: (Strin
 
 /** Uygulama içi YouTube'a açılan kapı. */
 @Composable
-private fun YouTubeDoor(title: String, hint: String, onOpen: () -> Unit) {
+private fun YouTubeDoor(title: String, hint: String, icon: ImageVector = Icons.Rounded.SmartDisplay, onOpen: () -> Unit) {
     Row(
         Modifier
             .padding(horizontal = Edge, vertical = 6.dp)
@@ -193,7 +195,7 @@ private fun YouTubeDoor(title: String, hint: String, onOpen: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Rounded.SmartDisplay, contentDescription = null, tint = Ink.Cream, modifier = Modifier.size(28.dp))
+        Icon(icon, contentDescription = null, tint = Ink.Cream, modifier = Modifier.size(28.dp))
         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
             Text(title, style = Type.title, color = Ink.Cream, maxLines = 2)
             Text(hint, style = Type.meta, color = Ink.Muted)
@@ -228,6 +230,13 @@ private fun LazyListScope.results(state: SearchState, filter: Filter, now: Now, 
 
     if (wants(Filter.YOUTUBE)) {
         val found = state.youtube
+        if (model.playsByName) {
+            item(key = "yt-adiyla") {
+                YouTubeDoor("“${state.ran}” YouTube Music’te çal", "En uygun şarkı hemen başlar, arka planda da sürer", Icons.Rounded.PlayArrow) {
+                    model.playByName(state.ran)
+                }
+            }
+        }
         if (found == null) {
             item(key = "yt-kapi") {
                 if (model.hasYouTubeKey) {

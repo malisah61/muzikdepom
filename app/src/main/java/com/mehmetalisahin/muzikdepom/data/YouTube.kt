@@ -76,6 +76,13 @@ class YouTube(private val http: Http, private val key: () -> String) {
         data("playlists", "part" to "snippet", "id" to listId)
             .list("items").firstOrNull().at("snippet").text("title")?.plain() ?: "YouTube listesi"
 
+    /**
+     * Videolardan YouTube'un kendi geçici listesini oluşturur ("Adsız liste", en çok 50 video) ve kimliğini verir.
+     * Böylece bir çalma listesinin tamamı YouTube uygulamasında art arda çalabilir.
+     */
+    suspend fun temporaryList(videoIds: List<String>): String? =
+        listIn(http.destination("https://www.youtube.com/watch_videos", "video_ids" to videoIds.take(50).joinToString(",")))
+
     private suspend fun data(path: String, vararg params: Pair<String, String?>): JsonElement =
         http.json("https://www.googleapis.com/youtube/v3/$path", *params, "key" to key().trim())
 
@@ -133,6 +140,10 @@ class YouTube(private val http: Http, private val key: () -> String) {
             val list = query["list"]?.takeIf { it.length > 11 && !it.startsWith("RD") }
             return if (video == null && list == null) null else YouTubeLink(video, list)
         }
+
+        /** Adresteki geçici liste kimliği; arada onay sayfası olsa da içinden bulunur. */
+        internal fun listIn(address: String): String? =
+            Regex("list(?:=|%3D)(TLGG[A-Za-z0-9_-]+)").find(address)?.groupValues?.get(1)
 
         fun searchPage(query: String): String =
             "https://m.youtube.com/results?search_query=" + URLEncoder.encode(query, "UTF-8")

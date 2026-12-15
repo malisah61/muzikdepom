@@ -3,11 +3,15 @@ package com.mehmetalisahin.muzikdepom.data
 import java.io.IOException
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.JsonElement
 import okhttp3.Call
 import okhttp3.Callback
@@ -44,6 +48,10 @@ class Http(private val client: OkHttpClient) {
             response.header("Content-Type").orEmpty().substringBefore(';').trim().lowercase()
         }
 
+    /** Yönlendirmeler izlendikten sonra varılan adres. Sayfanın kendisi indirilmez. */
+    suspend fun destination(base: String, vararg params: Pair<String, String?>): String =
+        send(Request.Builder().url(address(base, *params)).build()) { it.request.url.toString() }
+
     private suspend fun text(url: HttpUrl): String =
         send(Request.Builder().url(url).header("Accept", "application/json").build()) { response ->
             val body = response.body?.string().orEmpty()
@@ -73,17 +81,32 @@ internal fun address(base: String, vararg params: Pair<String, String?>): HttpUr
         for ((name, value) in params) if (value != null) addQueryParameter(name, value)
     }.build()
 
-/** Sıradaki sunucuyu dener; hepsi başarısızsa son hatayı fırlatır. */
-internal suspend fun <T> firstWorking(hosts: List<String>, request: suspend (String) -> T): T {
-    var last: Exception? = null
-    for (host in hosts) {
-        try {
-            return request(host)
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            last = e
-        }
+/**
+ * Aynı veriyi veren sunuculardan ilk yanıtı alır. İlki [patience] içinde yanıt vermezse ya da hata verirse beklemeden
+ * sıradaki de denenir; hepsi başarısızsa son hata fırlatılır.
+ */
+internal suspend fun <T> firstWorking(hosts: List<String>, patience: Long = 2_500, request: suspend (String) -> T): T = coroutineScope {
+    val answers = Channel<Result<T>>(hosts.size)
+    val running = ArrayList<Job>()
+    fun ask(host: String) {
+        running += launch { answers.send(runCatching { request(host) }) }
     }
-    throw last ?: IOException("Sunucu bulunamadı")
+
+    var next = 0
+    var pending = 0
+    var last: Throwable = IOException("Sunucu bulunamadı")
+    while (next < hosts.size || pending > 0) {
+        if (next < hosts.size) {
+            ask(hosts[next++])
+            pending++
+        }
+        val answer = if (next < hosts.size) withTimeoutOrNull(patience) { answers.receive() } else answers.receive()
+        if (answer == null) continue
+        pending--
+        answer.onSuccess { value ->
+            running.forEach { it.cancel() }
+            return@coroutineScope value
+        }.onFailure { last = it }
+    }
+    throw last
 }

@@ -16,6 +16,7 @@ import com.mehmetalisahin.muzikdepom.data.USER_AGENT
 import com.mehmetalisahin.muzikdepom.data.YouTube
 import com.mehmetalisahin.muzikdepom.player.PlayerHub
 import com.mehmetalisahin.muzikdepom.player.QueuePlayer
+import com.mehmetalisahin.muzikdepom.player.YouTubeApps
 import com.mehmetalisahin.muzikdepom.player.YouTubeStage
 import java.io.File
 import java.util.concurrent.TimeUnit
@@ -65,6 +66,7 @@ class Depo(app: Application) {
     val queueStore = QueueStore(File(app.filesDir, "sira.json"), scope)
 
     val stage = YouTubeStage()
+    val youtubeApps = YouTubeApps(app)
     val hub = PlayerHub(app, this)
 
     /** Servis ayaktayken dolu; arayüz YouTube ile arka plan arasındaki geçişi buradan yönetir. */

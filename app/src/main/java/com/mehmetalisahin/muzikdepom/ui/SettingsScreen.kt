@@ -61,7 +61,13 @@ fun SettingsScreen(model: DepoModel) {
         PageTitle("Ayarlar", model::back)
         Column(Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
 
-            SectionTitle("YouTube’u aramaya kat", Modifier.padding(top = 0.dp))
+            val place by model.settings.youtubePlace.collectAsStateWithLifecycle()
+            SectionTitle("YouTube şarkıları nerede çalsın?")
+            Column(Modifier.padding(horizontal = Edge)) {
+                YouTubePlaceChoices(model.youtubePlaces, place, model.settings::setYoutubePlace)
+            }
+
+            SectionTitle("YouTube’u aramaya kat")
             Column(Modifier.padding(horizontal = Edge)) {
                 Text(
                     "Kendi ücretsiz YouTube anahtarını eklersen arama sonuçları doğrudan uygulamada listelenir, YouTube listelerini de linkiyle aktarabilirsin. Günde 100 arama hakkın olur. Anahtar yalnızca bu telefonda durur.",

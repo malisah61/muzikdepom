@@ -20,6 +20,7 @@ import com.mehmetalisahin.muzikdepom.data.RadioGenre
 import com.mehmetalisahin.muzikdepom.data.Source
 import com.mehmetalisahin.muzikdepom.data.Track
 import com.mehmetalisahin.muzikdepom.data.YouTube
+import com.mehmetalisahin.muzikdepom.data.YouTubePlace
 import com.mehmetalisahin.muzikdepom.depo
 import com.mehmetalisahin.muzikdepom.player.YouTubeStage
 import java.io.IOException
@@ -40,6 +41,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.KSerializer
 
 sealed interface Load<out T> {
@@ -157,8 +159,6 @@ sealed interface Sheet {
     data object SleepTimer : Sheet
 }
 
-data class PendingPlay(val tracks: List<Track>, val index: Int, val from: String)
-
 /** Ad sorulan pencere: yeni liste ya da var olanın adını değiştirme. */
 data class NameDialog(val listId: String? = null, val current: String = "", val track: Track? = null)
 
@@ -210,8 +210,8 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
     var sheet by mutableStateOf<Sheet?>(null)
     var nameDialog by mutableStateOf<NameDialog?>(null)
 
-    /** İlk YouTube parçasından önce gösterilen açıklama; kapanınca [PendingPlay] çalmaya başlar. */
-    var youtubeNotice by mutableStateOf<PendingPlay?>(null)
+    /** "YouTube şarkıları nerede çalsın?" sorusu. Yanıtlanınca bekleyen iş yapılır. */
+    var youtubeQuestion by mutableStateOf<(() -> Unit)?>(null)
         private set
 
     /** YouTube oynatıcısının ekranda kapladığı yer (piksel). */
@@ -306,16 +306,98 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
             openPlayer()
             return
         }
-        if (track.isYouTube && !settings.youtubeNoticeSeen) {
-            youtubeNotice = PendingPlay(tracks, index, from)
+        if (track.isYouTube) {
+            withYouTubePlace { place ->
+                if (place == YouTubePlace.HERE) playHere(tracks, index, from)
+                else handOver(place, tracks.drop(index) + tracks.take(index)) { playHere(tracks, index, from) }
+            }
             return
         }
-        if (track.isYouTube) openPlayer()
-        hub.play(tracks, index, from)
+        // YouTube parçaları başka uygulamada çalacaksa buradaki sıraya karışmasınlar.
+        val mine = if (givesAway) tracks.filterNot { it.isYouTube } else tracks
+        hub.play(mine, mine.indexOf(track), from)
     }
 
     fun shuffle(tracks: List<Track>, from: String) {
-        hub.shuffle(tracks, from)
+        val videos = tracks.filter { it.isYouTube }
+        if (videos.isEmpty()) {
+            hub.shuffle(tracks, from)
+            return
+        }
+        withYouTubePlace { place ->
+            when {
+                place == YouTubePlace.HERE -> hub.shuffle(tracks, from)
+                videos.size * 2 >= tracks.size -> handOver(place, videos.shuffled()) { hub.shuffle(tracks, from) }
+                else -> hub.shuffle(tracks - videos.toSet(), from)
+            }
+        }
+    }
+
+    /** Parçayı, ayar ne olursa olsun, uygulamanın içindeki oynatıcıda açar. */
+    fun playHere(tracks: List<Track>, index: Int, from: String) {
+        openPlayer()
+        hub.play(tracks, index, from)
+    }
+
+    // ---- YouTube parçaları nerede çalsın?
+
+    private val givesAway: Boolean
+        get() = settings.youtubePlace.value.let { it != null && it != YouTubePlace.HERE }
+
+    /** Seçilebilecek yerler: kurulu olmayan uygulama gösterilmez. */
+    val youtubePlaces: List<YouTubePlace>
+        get() = YouTubePlace.entries.filter { it == YouTubePlace.HERE || depo.youtubeApps.installed(it) }
+
+    private fun withYouTubePlace(action: (YouTubePlace) -> Unit) {
+        val place = settings.youtubePlace.value?.takeIf { it in youtubePlaces }
+        when {
+            place != null -> action(place)
+            youtubePlaces.size == 1 -> action(YouTubePlace.HERE)
+            else -> youtubeQuestion = { settings.youtubePlace.value?.let(action) }
+        }
+    }
+
+    /** Soru yanıtlandı (null: vazgeçildi). */
+    fun answerYouTubePlace(place: YouTubePlace?) {
+        val waiting = youtubeQuestion
+        youtubeQuestion = null
+        if (place == null) return
+        settings.setYoutubePlace(place)
+        waiting?.invoke()
+    }
+
+    /**
+     * YouTube parçalarını YouTube'un uygulamasına devreder. Birden çok parça varsa geçici bir YouTube listesi
+     * yapılır ki orada art arda çalsınlar; liste yapılamazsa yalnızca ilk parça açılır.
+     */
+    private fun handOver(place: YouTubePlace, tracks: List<Track>, otherwise: () -> Unit) {
+        val videos = tracks.filter { it.isYouTube }.distinctBy { it.id }.take(50)
+        val first = videos.firstOrNull() ?: return
+        hub.pause()
+        viewModelScope.launch {
+            val listId = if (videos.size < 2) null else withTimeoutOrNull(4_000) {
+                runCatching { depo.youtube.temporaryList(videos.map { it.stream }) }.getOrNull()
+            }
+            if (depo.youtubeApps.open(place, first, listId)) library.remember(first) else otherwise()
+        }
+    }
+
+    /** Yalnızca adı bilinen şarkı: YouTube Music'te doğrudan çalar ya da YouTube'da aranır. */
+    fun playByName(query: String, title: String? = null, artist: String? = null) = withYouTubePlace { place ->
+        when {
+            place == YouTubePlace.HERE -> searchYouTube(query)
+            depo.youtubeApps.playByName(place, query, title, artist) -> hub.pause()
+            else -> searchYouTube(query)
+        }
+    }
+
+    private fun searchYouTube(query: String) {
+        if (depo.youtube.hasKey) {
+            openTab(Screen.Search)
+            submitSearch(query)
+        } else {
+            open(Screen.YouTubePage(query))
+        }
     }
 
     fun toggleLike(track: Track) {
@@ -330,12 +412,6 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
         )
     }
 
-    fun closeYouTubeNotice() {
-        settings.youtubeNoticeSeen = true
-        val pending = youtubeNotice ?: return
-        youtubeNotice = null
-        play(pending.tracks, pending.index, pending.from)
-    }
 
     // ---- Arama
 
@@ -499,17 +575,14 @@ class DepoModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    /** Listede adı geçen şarkıyı YouTube'da bulur. */
-    fun findOnYouTube(song: ChartSong) {
-        if (depo.youtube.hasKey) {
-            openTab(Screen.Search)
-            submitSearch(song.query)
-        } else {
-            open(Screen.YouTubePage(song.query))
-        }
-    }
+    /** Listede adı geçen şarkıyı YouTube'da bulur ve çalar. */
+    fun findOnYouTube(song: ChartSong) = playByName(song.query, song.title, song.artist)
 
     val hasYouTubeKey: Boolean get() = depo.youtube.hasKey
+
+    /** Aranan şarkı adıyla doğrudan çalınabiliyor mu? (YouTube Music seçili ve kurulu) */
+    val playsByName: Boolean
+        get() = settings.youtubePlace.value == YouTubePlace.MUSIC && depo.youtubeApps.installed(YouTubePlace.MUSIC)
 
     // ---- Listeler
 
