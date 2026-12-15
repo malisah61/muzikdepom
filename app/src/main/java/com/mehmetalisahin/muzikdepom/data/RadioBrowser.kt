@@ -74,6 +74,7 @@ class RadioBrowser(private val http: Http) {
                     artwork = item.text("favicon")?.takeIf { it.startsWith("http") },
                     stream = stream,
                     page = item.text("homepage")?.takeIf { it.startsWith("http") },
+                    hls = item.flag("hls") == true || ".m3u8" in stream,
                 )
             }.distinctBy { it.title.lowercase() }
         }

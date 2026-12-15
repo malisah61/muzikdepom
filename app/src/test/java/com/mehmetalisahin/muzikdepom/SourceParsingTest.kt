@@ -101,7 +101,7 @@ class SourceParsingTest {
                 """[
                 {"stationuuid":"1","name":"  Radyo   Bir ","url":"http://a","url_resolved":"http://a/stream","favicon":"","tags":"music,arabesk","state":"İstanbul"},
                 {"stationuuid":"2","name":"radyo bir","url":"http://b"},
-                {"stationuuid":"3","name":"Radyo İki","url":"http://c","favicon":"https://c/logo.png"},
+                {"stationuuid":"3","name":"Radyo İki","url":"http://c","favicon":"https://c/logo.png","hls":1},
                 {"stationuuid":"4","name":"Adressiz"}
                 ]""",
             ),
@@ -111,6 +111,7 @@ class SourceParsingTest {
         assertEquals("Arabesk, İstanbul", stations[0].artist)
         assertNull(stations[0].artwork)
         assertTrue(stations.all { it.isLive })
+        assertEquals(listOf(false, true), stations.map { it.hls })
     }
 
     @Test

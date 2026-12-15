@@ -32,6 +32,8 @@ data class Track(
     /** Parçanın kaynak sitedeki sayfası. */
     val page: String? = null,
     val album: String? = null,
+    /** Yayın HLS listesi (m3u8) mi? Adresten anlaşılmadığında oynatıcıya söylemek gerekir. */
+    val hls: Boolean = false,
 ) {
     val isLive: Boolean get() = source == Source.RADIO
     val isYouTube: Boolean get() = source == Source.YOUTUBE

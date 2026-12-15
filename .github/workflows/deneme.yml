@@ -56,3 +56,43 @@ jobs:
           cat "$f" | tee -a "$GITHUB_STEP_SUMMARY"
           ozet=$(cat "$f"); ozet="${ozet//'%'/'%25'}"; ozet="${ozet//$'\r'/}"; ozet="${ozet//$'\n'/'%0A'}"
           echo "::notice title=Kaynaklar::$ozet"
+
+  emulator:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Emülatörde dene
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 araclar/emulator_denemesi.py app-release.apk
+
+      - name: Rapor
+        if: always()
+        run: cat ekranlar/rapor.md | tee -a "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekranlar
+          path: ekranlar

@@ -66,7 +66,7 @@ class Archive(private val http: Http) {
                     Track(
                         id = "archive:$id/$name",
                         source = Source.ARCHIVE,
-                        title = file.text("title")?.plain() ?: tidy(key),
+                        title = file.text("title")?.plain() ?: if (best.size == 1) album.title else tidy(key),
                         artist = (file.text("creator") ?: file.text("artist"))?.plain() ?: album.artist,
                         artwork = album.artwork,
                         stream = "https://archive.org/download/$id/" + encodePath(name),

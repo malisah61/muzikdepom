@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Telefona gidecek APK'yı emülatörde bir kullanıcı gibi dener.
+
+Sınadıkları: uygulama açılıyor mu, parça ve radyo çalıyor mu, ana ekrana dönünce ve ekran kapanınca
+çalmaya devam ediyor mu, YouTube oynatıcısı açılıyor mu, küçük pencere ve geçişler çalışıyor mu.
+Ekran görüntüleri `ekranlar/` klasörüne, özet `ekranlar/rapor.md` dosyasına yazılır.
+
+Kullanım: araclar/emulator_denemesi.py uygulama.apk
+"""
+
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+PKG = "com.mehmetalisahin.muzikdepom"
+MAIN = f"{PKG}/.MainActivity"
+OUT = "ekranlar"
+VIDEO = "https://youtu.be/jNQXAC9IVRw"
+
+report = []
+failures = []
+
+
+def adb(*args, binary=False, timeout=90):
+    try:
+        done = subprocess.run(["adb", *args], capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return b"" if binary else ""
+    return done.stdout if binary else done.stdout.decode("utf-8", "replace")
+
+
+def shell(command, timeout=90):
+    return adb("shell", command, timeout=timeout)
+
+
+def shot(name):
+    data = adb("exec-out", "screencap", "-p", binary=True)
+    if data:
+        with open(f"{OUT}/{name}.png", "wb") as file:
+            file.write(data)
+
+
+def check(name, ok, detail=""):
+    line = f"- {'GEÇTİ' if ok else 'KALDI'}: {name}" + (f" ({detail})" if detail else "")
+    print(line, flush=True)
+    report.append(line)
+    if not ok:
+        failures.append(name)
+    return ok
+
+
+def note(text):
+    print("  " + text, flush=True)
+    report.append("  " + text)
+
+
+def nodes():
+    for _ in range(5):
+        if "dumped" in shell("uiautomator dump /sdcard/ekran.xml 2>&1"):
+            raw = adb("exec-out", "cat", "/sdcard/ekran.xml", binary=True)
+            try:
+                return list(ET.fromstring(raw).iter("node"))
+            except ET.ParseError:
+                pass
+        time.sleep(1.5)
+    return []
+
+
+def box(node):
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", node.get("bounds")))
+    return x1, y1, x2, y2
+
+
+def find(text, exact=True, tree=None):
+    for node in tree if tree is not None else nodes():
+        for value in (node.get("text", ""), node.get("content-desc", "")):
+            if (value == text) if exact else (text.lower() in value.lower()):
+                x1, y1, x2, y2 = box(node)
+                if x2 > x1 and y2 > y1:
+                    return node
+    return None
+
+
+def wait_for(text, seconds=30, exact=True):
+    end = time.time() + seconds
+    while time.time() < end:
+        node = find(text, exact)
+        if node is not None:
+            return node
+        time.sleep(1.5)
+    return None
+
+
+def tap(node):
+    x1, y1, x2, y2 = box(node)
+    shell(f"input tap {(x1 + x2) // 2} {(y1 + y2) // 2}")
+    time.sleep(1.2)
+
+
+def tap_text(text, seconds=20, exact=True):
+    node = wait_for(text, seconds, exact)
+    if node is None:
+        note(f"“{text}” ekranda bulunamadı")
+        return False
+    tap(node)
+    return True
+
+
+def session():
+    """Uygulamanın medya oturumu: (durum, konum ms, açıklama)."""
+    dump = shell("dumpsys media_session")
+    for block in re.split(r"\n(?=\s{4,6}\S.*" + re.escape(PKG) + ")", dump):
+        if PKG not in block:
+            continue
+        state = re.search(r"state=PlaybackState \{state=(?:\w+\()?(\d+)\)?, position=(-?\d+)", block)
+        about = re.search(r"description=(.*)", block)
+        if state:
+            return int(state.group(1)), int(state.group(2)), (about.group(1).strip() if about else "")
+    return 0, 0, ""
+
+
+def audio_running():
+    """Ses sistemine göre uygulama şu an gerçekten ses veriyor mu?"""
+    uid = re.search(r"userId=(\d+)", shell(f"dumpsys package {PKG}"))
+    dump = shell("dumpsys audio")
+    players = [line for line in dump.splitlines() if "AudioPlaybackConfiguration" in line]
+    return any(uid and f"u/pid:{uid.group(1)}/" in line and "state:started" in line for line in players)
+
+
+def wait_playing(seconds=40):
+    end = time.time() + seconds
+    while time.time() < end:
+        if session()[0] == 3:
+            return True
+        time.sleep(1.5)
+    return False
+
+
+def crashes():
+    log = adb("logcat", "-d", "-b", "crash")
+    return log if PKG in log else ""
+
+
+def back_to_app():
+    shell(f"am start -n {MAIN}")
+    time.sleep(2.5)
+
+
+def wake():
+    shell("input keyevent 224")
+    time.sleep(1)
+    shell("wm dismiss-keyguard")
+    time.sleep(1.5)
+
+
+def start(apk):
+    adb("install", "-r", "-g", apk, timeout=180)
+    shell("settings put system screen_off_timeout 1800000")
+    shell("settings put global window_animation_scale 1")
+    adb("logcat", "-c")
+    shell(f"am start -W -n {MAIN}")
+
+
+def test_home():
+    ok = wait_for("Türkiye radyoları", 40) is not None
+    check("Uygulama açılıyor", ok and not crashes())
+    time.sleep(12)
+    shot("01-ana-sayfa")
+    shell("input swipe 540 1700 540 500 350")
+    time.sleep(5)
+    shot("02-ana-sayfa-devam")
+    shell("input swipe 540 1700 540 300 350")
+    time.sleep(5)
+    shot("03-ana-sayfa-son")
+
+
+def test_stream_in_background():
+    tap_text("Ara")
+    time.sleep(2)
+    shot("04-ara")
+    tap_text("Pop")
+    if not tap_text("Çal", 40):
+        shot("hata-tur")
+        return check("Tür listesi açılıyor", False)
+    playing = wait_playing()
+    check("Audius parçası çalıyor", playing, session()[2])
+    shot("05-liste-ve-mini-oynatici")
+    shell(f"am start -n {MAIN} --ez oynaticiyi_ac true")
+    time.sleep(4)
+    shot("06-oynatici")
+
+    shell("input keyevent 3")
+    time.sleep(12)
+    check("Ana ekrana dönünce çalmaya devam ediyor", session()[0] == 3 and audio_running())
+    shot("07-ana-ekranda")
+
+    shell("input keyevent 127")
+    time.sleep(2)
+    before = session()
+    shell("input keyevent 126")
+    time.sleep(2)
+    shell("input keyevent 223")
+    time.sleep(60)
+    off = "Asleep" in shell("dumpsys power | grep mWakefulness=") or "Dozing" in shell("dumpsys power | grep mWakefulness=")
+    alive = session()[0] == 3 and audio_running()
+    shell("input keyevent 127")
+    time.sleep(2)
+    after = session()
+    moved = (after[1] - before[1]) / 1000
+    changed = before[2] != after[2]
+    check(
+        "Ekran kapalıyken çalmaya devam ediyor",
+        off and alive and (changed or moved > 50),
+        f"ekran kapalı={off}, {'parça değişti' if changed else f'{moved:.0f} saniye ilerledi'}",
+    )
+    shell("input keyevent 126")
+    time.sleep(3)
+    shell("input keyevent 224")
+    time.sleep(3)
+    shot("08-kilit-ekrani")
+    title = session()[2]
+    shell("input keyevent 87")
+    time.sleep(6)
+    check("Kilit ekranından sonraki parçaya geçiliyor", session()[2] != title, f"{title} → {session()[2]}")
+    wake()
+
+
+def test_radio():
+    back_to_app()
+    shell("input keyevent 4")
+    time.sleep(1)
+    tap_text("Ana sayfa")
+    shell("input swipe 540 600 540 2000 250")
+    time.sleep(1)
+    tree = nodes()
+    title = find("Türkiye radyoları", tree=tree)
+    if title is None:
+        shot("hata-radyo")
+        return check("Radyo bölümü görünüyor", False)
+    y = box(title)[3] + 150
+    shell(f"input tap 160 {y}")
+    ok = wait_playing(45)
+    time.sleep(8)
+    check("Radyo çalıyor", ok and audio_running(), session()[2])
+    tap_text("Tümü")
+    time.sleep(3)
+    shot("09-radyolar")
+    shell(f"am start -n {MAIN} --ez oynaticiyi_ac true")
+    time.sleep(3)
+    shot("10-radyo-oynatici")
+    tap_text("Beğen")
+    shell("input keyevent 4")
+    time.sleep(1)
+
+
+def test_search():
+    tap_text("Ara")
+    time.sleep(1)
+    field = find("Şarkı, sanatçı, radyo ya da YouTube linki")
+    if field is None:
+        shot("hata-arama")
+        return check("Arama kutusu bulunuyor", False)
+    tap(field)
+    shell("input text 'istanbul'")
+    shell("input keyevent 66")
+    ok = wait_for("Arka planda çalan şarkılar", 30) is not None
+    time.sleep(10)
+    shot("11-arama-sonuclari")
+    check("Arama sonuç getiriyor", ok)
+
+
+def test_youtube():
+    shell(f"am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '{VIDEO}' -n {MAIN}")
+    ok = wait_for("Listeye ekle", 25) is not None
+    time.sleep(2)
+    shot("12-youtube-paylasildi")
+    check("YouTube'dan paylaşılan video tanınıyor", ok)
+    tap_text("Çal")
+    time.sleep(2)
+    shot("13-youtube-notu")
+    tap_text("Anladım", 8)
+    time.sleep(12)
+    shot("14-youtube-oynatici")
+    state = web_audio = audio_running()
+    note(f"YouTube sesi ses sisteminde görünüyor: {web_audio}")
+    shell("input keyevent 4")
+    time.sleep(3)
+    shot("15-youtube-altta")
+    shell("input keyevent 3")
+    time.sleep(5)
+    shot("16-kucuk-pencere")
+    pip = "mode=pinned" in shell("dumpsys activity activities") or "pinned" in shell("dumpsys activity activities | grep -i windowingMode")
+    if state:
+        check("Küçük pencereye geçiyor", pip)
+    else:
+        note(f"YouTube bu sunucuda çalmadığı için küçük pencere sınanamadı (pencere={pip})")
+    back_to_app()
+
+
+def test_youtube_site():
+    tap_text("Ara")
+    tap_text("Aramayı temizle", 5)
+    time.sleep(1)
+    shell("input keyevent 111")
+    tap_text("YouTube’da gez", 10)
+    time.sleep(20)
+    shot("17-youtube-sitesi")
+    shell("input keyevent 4")
+    time.sleep(2)
+
+
+def test_shelf():
+    tap_text("Depom")
+    time.sleep(2)
+    tap_text("Yeni liste")
+    time.sleep(2)
+    shell("input text 'Yolculuk'")
+    time.sleep(1)
+    tap_text("Kaydet")
+    time.sleep(2)
+    shot("18-yeni-liste")
+    tap_text("Depom")
+    time.sleep(2)
+    shot("19-depom")
+    check("Liste oluşturuluyor", find("Yolculuk") is not None)
+    tap_text("Ana sayfa")
+    tap_text("Ayarlar")
+    time.sleep(2)
+    shot("20-ayarlar")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    start(sys.argv[1])
+    steps = [test_home, test_stream_in_background, test_radio, test_search, test_youtube, test_youtube_site, test_shelf]
+    for step in steps:
+        try:
+            step()
+        except Exception as error:  # bir adım çökse de diğerleri denensin
+            check(step.__name__, False, repr(error))
+        crash = crashes()
+        if crash:
+            check("Çökme yok", False, step.__name__)
+            note(crash[:3000])
+            adb("logcat", "-c")
+            adb("logcat", "-b", "crash", "-c")
+            back_to_app()
+    with open(f"{OUT}/gunluk.txt", "w") as file:
+        file.write(adb("logcat", "-d", "-t", "4000", timeout=120))
+    with open(f"{OUT}/rapor.md", "w") as file:
+        file.write("\n".join(report) + "\n")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()

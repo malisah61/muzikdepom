@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.core.net.toUri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.source.MediaSource
@@ -24,6 +25,7 @@ fun Track.toMediaItem(): MediaItem {
     return MediaItem.Builder()
         .setMediaId(id)
         .setUri(if (isYouTube) "$YOUTUBE_SCHEME:$stream" else stream)
+        .setMimeType(if (hls) MimeTypes.APPLICATION_M3U8 else null)
         .setMediaMetadata(
             MediaMetadata.Builder()
                 .setTitle(title)
