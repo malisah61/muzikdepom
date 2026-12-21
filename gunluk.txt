@@ -1,0 +1,783 @@
+12-21 09:56:12.759   523   839 I ActivityManager: Force stopping com.mehmetalisahin.muzikdepom appid=10167 user=0: from pid 9908
+12-21 09:56:12.759   523   839 I ActivityManager: Killing 3547:com.mehmetalisahin.muzikdepom/u0a167 (adj 0): stop com.mehmetalisahin.muzikdepom due to from pid 9908
+12-21 09:56:12.760   523   839 W ActivityTaskManager: Force removing ActivityRecord{893b66d u0 com.mehmetalisahin.muzikdepom/.MainActivity t9 f}}: app died, no saved state
+12-21 09:56:12.767   756   756 D MediaDataManager: Not removing 0|com.mehmetalisahin.muzikdepom|1001|null|10167 because resumable
+12-21 09:56:12.768   756   756 D MediaTimeout: migrating key 0|com.mehmetalisahin.muzikdepom|1001|null|10167 to com.mehmetalisahin.muzikdepom, for resumption
+12-21 09:56:12.768   756   756 V MediaTimeout: schedule timeout for com.mehmetalisahin.muzikdepom
+12-21 09:56:12.784   523  1399 D MediaSessionService: Media button session is changed to null
+12-21 09:56:12.784   523  2310 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=29, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.mehmetalisahin.muzikdepom] ], android.os.BinderProxy@3607f7e)
+12-21 09:56:12.784   523   690 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=29, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10167 AdministratorUids: [] RequestorUid: 10167 RequestorPackageName: com.mehmetalisahin.muzikdepom] ] (release request)
+12-21 09:56:12.784   737   737 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: packageName=com.mehmetalisahin.muzikdepom
+12-21 09:56:12.784   737   737 W AvrcpMediaPlayerList: com.mehmetalisahin.muzikdepom is already the active player
+12-21 09:56:12.785   737   737 W AvrcpMediaPlayerWrapper: The session was destroyed com.mehmetalisahin.muzikdepom
+12-21 09:56:12.785   737   737 D AvrcpMediaPlayerList: sessionUpdatedCallback(): packageName: com.mehmetalisahin.muzikdepom
+12-21 09:56:12.786   737   737 D AvrcpMediaPlayerList: Removing media player com.mehmetalisahin.muzikdepom
+12-21 09:56:12.786   737   737 D AvrcpMediaPlayerList: com.mehmetalisahin.muzikdepom doesn't have a browse service. Recycle player ID.
+12-21 09:56:12.872   523   585 I PackageDexOptimizer: Running dexopt (dexoptNeeded=1) on: /data/app/~~cazZEucM93C1jttTtfQt1Q==/com.mehmetalisahin.muzikdepom.deneme-xTWYFA8ORDq5bV4IgoI_Ag==/base.apk pkg=com.mehmetalisahin.muzikdepom.deneme isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~cazZEucM93C1jttTtfQt1Q==/com.mehmetalisahin.muzikdepom.deneme-xTWYFA8ORDq5bV4IgoI_Ag==/oat classLoaderContext=PCL[]{}
+12-21 09:56:12.873   449  1643 V installd: DexInv: --- BEGIN '/data/app/~~cazZEucM93C1jttTtfQt1Q==/com.mehmetalisahin.muzikdepom.deneme-xTWYFA8ORDq5bV4IgoI_Ag==/base.apk' ---
+12-21 09:56:12.891  9915  9915 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~cazZEucM93C1jttTtfQt1Q==/com.mehmetalisahin.muzikdepom.deneme-xTWYFA8ORDq5bV4IgoI_Ag== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+12-21 09:56:13.564   449  1643 V installd: DexInv: --- END '/data/app/~~cazZEucM93C1jttTtfQt1Q==/com.mehmetalisahin.muzikdepom.deneme-xTWYFA8ORDq5bV4IgoI_Ag==/base.apk' (success) ---
+12-21 09:56:13.565   523   585 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.mehmetalisahin.muzikdepom.deneme token=2 restoreSet=0
+12-21 09:56:13.571  1715  1715 I MediaProvider: Invalidating LocalCallingIdentity cache for package com.mehmetalisahin.muzikdepom.deneme. Reason: package android.intent.action.PACKAGE_ADDED
+12-21 09:56:13.574  1725  1725 I GsaVoiceInteractionSrv: O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 (has extras) }
+12-21 09:56:13.575   523   843 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+12-21 09:56:13.578   737   737 D AvrcpMediaPlayerList: Name of package changed: com.mehmetalisahin.muzikdepom.deneme
+12-21 09:56:13.583   523   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+12-21 09:56:13.583   523   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+12-21 09:56:13.583   523   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-21 09:56:13.583   523   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+12-21 09:56:13.583   523   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+12-21 09:56:13.637  1418  9977 I ChromeSync: [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+12-21 09:56:13.638  1218  9962 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-21 09:56:13.640  1218  9983 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.mehmetalisahin.muzikdepom.deneme flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-21 09:56:13.646  1418  9970 I FontsPackageChangeOp: Package com.mehmetalisahin.muzikdepom.deneme has no metadata
+12-21 09:56:13.663  1418  9977 I ChromeSync: [Persistence,AffiliationManager] One of affiliation or grouping data for android://rbYCLaeXvEfU1W7eQQN5KKIRgv9tljFOJphAsE3MNP54YSt7kIrueIRdb_p2bTMaexUFpsTMdzStnEhLHdjjBQ==@com.mehmetalisahin.muzikdepom.deneme/ was not found. Marking affiliation data as stale...
+12-21 09:56:13.754   523  3270 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity} from uid 2000
+12-21 09:56:13.781   523   570 I ActivityManager: Start proc 10024:com.mehmetalisahin.muzikdepom.deneme/u0a168 for pre-top-activity {com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}
+12-21 09:56:15.252   523   568 D ArtManagerInternalImpl: /data/misc/iorapd/com.mehmetalisahin.muzikdepom.deneme/1/com.mehmetalisahin.muzikdepom.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-21 09:56:15.260   523   568 I ActivityTaskManager: Displayed com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity: +1s482ms
+12-21 09:56:15.266 10024 10024 I ExoPlayerImpl: Init d134eb8 [AndroidXMedia3/1.8.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-21 09:56:15.308   737   737 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: com.mehmetalisahin.muzikdepom.deneme
+12-21 09:56:15.311   737   737 I AvrcpMediaPlayerList: Adding wrapped media player: com.mehmetalisahin.muzikdepom.deneme at key: 1
+12-21 09:56:15.315 10024 10024 I TetheringManager: registerTetheringEventCallback:com.mehmetalisahin.muzikdepom.deneme
+12-21 09:56:15.315   523  2286 D ConnectivityService: requestNetwork for uid/pid:10168/10024 NetworkRequest [ TRACK_DEFAULT id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ]
+12-21 09:56:15.319   523   686 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:56:15.319   523   686 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:56:15.322  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:56:15.415 10076 10076 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:15.417 10076 10076 I AndroidRuntime: Using default boot image
+12-21 09:56:15.417 10076 10076 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:15.561 10076 10076 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:16.652 10076 10076 D AndroidRuntime: Shutting down VM
+12-21 09:56:17.104   523  2286 I ActivityTaskManager: START u0 {act=android.intent.action.SEND typ=text/plain flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity (has extras)} from uid 2000
+12-21 09:56:17.164 10142 10142 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:17.165 10142 10142 I AndroidRuntime: Using default boot image
+12-21 09:56:17.165 10142 10142 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:17.215 10142 10142 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:18.606 10142 10142 D AndroidRuntime: Shutting down VM
+12-21 09:56:19.085 10175 10175 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:19.087 10175 10175 I AndroidRuntime: Using default boot image
+12-21 09:56:19.087 10175 10175 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:19.136 10175 10175 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:19.610 10024 10191 D ProfileInstaller: Installing profile for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:56:20.152 10175 10175 D AndroidRuntime: Shutting down VM
+12-21 09:56:20.631 10195 10195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:20.632 10195 10195 I AndroidRuntime: Using default boot image
+12-21 09:56:20.632 10195 10195 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:20.681 10195 10195 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:56:20.687 10195 10195 D AndroidRuntime: Shutting down VM
+12-21 09:56:22.347 10213 10213 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:22.349 10213 10213 I AndroidRuntime: Using default boot image
+12-21 09:56:22.349 10213 10213 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:22.398 10213 10213 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:23.422 10213 10213 D AndroidRuntime: Shutting down VM
+12-21 09:56:23.898 10234 10234 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:23.899 10234 10234 I AndroidRuntime: Using default boot image
+12-21 09:56:23.899 10234 10234 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:23.952 10234 10234 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:24.969 10234 10234 D AndroidRuntime: Shutting down VM
+12-21 09:56:25.443 10256 10256 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:25.444 10256 10256 I AndroidRuntime: Using default boot image
+12-21 09:56:25.444 10256 10256 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:25.500 10256 10256 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:56:25.512 10256 10256 D AndroidRuntime: Shutting down VM
+12-21 09:56:25.799 10024 10024 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:56:25.799 10024 10024 I cr_CachingUmaRecorder: Flushed 3 samples from 3 histograms.
+12-21 09:56:25.829 10024 10024 E cr_VariationsSeedLoader: Failed loading variations seed. Variations disabled.
+12-21 09:56:25.846 10024 10024 E chromium: [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.mehmetalisahin.muzikdepom.deneme/cache/WebView/Crashpad: No such file or directory (2)
+12-21 09:56:25.851   523   570 I ActivityManager: Start proc 10291:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.mehmetalisahin.muzikdepom.deneme/org.chromium.content.app.SandboxedProcessService0:0}
+12-21 09:56:25.880   523  2286 D ConnectivityService: requestNetwork for uid/pid:10168/10024 NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ]
+12-21 09:56:25.882   523   686 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:56:25.882   523   686 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:56:25.884  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:56:25.898 10291 10291 I cr_ChildProcessService: Creating new ChildProcessService pid=10291
+12-21 09:56:25.910 10024 10285 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-21 09:56:25.981 10024 10299 W cr_media: Requires BLUETOOTH permission
+12-21 09:56:26.017 10291 10325 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:56:26.017 10291 10325 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:56:26.268 10024 10326 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-21 09:56:26.279  8247  8326 I cr_VariationsUtils: Throttling seed download job
+12-21 09:56:26.279  8247  8326 I cr_VariationsUtils: Writing new seed to app's data directory
+12-21 09:56:26.990 10024 10024 I MuzikDepom: YouTube durumu: -1
+12-21 09:56:26.990 10024 10024 I MuzikDepom: YouTube durumu: 3
+12-21 09:56:27.583 10024 10024 I MuzikDepom: YouTube durumu: 1
+12-21 09:56:29.775  9728  9728 E cr_BTSPrefs: No data found for task id: 53
+12-21 09:56:29.776  9728  9728 E cr_BkgrdTaskScheduler: Task cannot be canceled because no data was found instorage or data was invalid
+12-21 09:56:32.444 10352 10352 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:32.445 10352 10352 I AndroidRuntime: Using default boot image
+12-21 09:56:32.445 10352 10352 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:32.501 10352 10352 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:33.529 10352 10352 D AndroidRuntime: Shutting down VM
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: PID: 10352
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:540)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:871)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:447)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:998)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:702)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache.refreshCachedNodeLocked(AccessibilityCache.java:251)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:208)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:750)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.executeMessage(AccessibilityService.java:2280)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at com.android.internal.os.HandlerCaller$MyHandler.handleMessage(HandlerCaller.java:44)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:223)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: Error reporting crash
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:540)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:348)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:306)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:134)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4558)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4555)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4546)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:158)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-21 09:56:33.530 10352 10367 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2203)
+12-21 09:56:33.622 10371 10371 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:33.624 10371 10371 I AndroidRuntime: Using default boot image
+12-21 09:56:33.624 10371 10371 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:33.676 10371 10371 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:56:33.679 10371 10371 D AndroidRuntime: Shutting down VM
+12-21 09:56:35.924 10394 10394 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:35.925 10394 10394 I AndroidRuntime: Using default boot image
+12-21 09:56:35.926 10394 10394 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:35.974 10394 10394 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:36.187 10024 10040 I chatty  : uid=10168(com.mehmetalisahin.muzikdepom.deneme) identical 2 lines
+12-21 09:56:37.620 10394 10394 D AndroidRuntime: Shutting down VM
+12-21 09:56:38.089 10416 10416 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:38.090 10416 10416 I AndroidRuntime: Using default boot image
+12-21 09:56:38.090 10416 10416 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:38.144 10416 10416 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:39.600 10416 10416 D AndroidRuntime: Shutting down VM
+12-21 09:56:40.082 10435 10435 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:40.083 10435 10435 I AndroidRuntime: Using default boot image
+12-21 09:56:40.083 10435 10435 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:40.131 10435 10435 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:56:40.136 10435 10435 D AndroidRuntime: Shutting down VM
+12-21 09:56:41.807 10453 10453 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:41.809 10453 10453 I AndroidRuntime: Using default boot image
+12-21 09:56:41.809 10453 10453 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:41.861 10453 10453 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:44.631 10453 10453 D AndroidRuntime: Shutting down VM
+12-21 09:56:45.101 10474 10474 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:45.102 10474 10474 I AndroidRuntime: Using default boot image
+12-21 09:56:45.102 10474 10474 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:45.156 10474 10474 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:56:45.161 10474 10474 D AndroidRuntime: Shutting down VM
+12-21 09:56:46.811 10499 10499 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:46.813 10499 10499 I AndroidRuntime: Using default boot image
+12-21 09:56:46.813 10499 10499 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:46.868 10499 10499 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:49.648 10499 10499 D AndroidRuntime: Shutting down VM
+12-21 09:56:50.111 10520 10520 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:50.113 10520 10520 I AndroidRuntime: Using default boot image
+12-21 09:56:50.113 10520 10520 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:50.160 10520 10520 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:51.646 10520 10520 D AndroidRuntime: Shutting down VM
+12-21 09:56:52.111 10539 10539 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:52.112 10539 10539 I AndroidRuntime: Using default boot image
+12-21 09:56:52.112 10539 10539 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:52.161 10539 10539 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:56:52.166 10539 10539 D AndroidRuntime: Shutting down VM
+12-21 09:56:53.846 10556 10556 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:53.847 10556 10556 I AndroidRuntime: Using default boot image
+12-21 09:56:53.847 10556 10556 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:53.913 10556 10556 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:56:54.939 10556 10556 D AndroidRuntime: Shutting down VM
+12-21 09:56:55.437 10575 10575 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:56:55.438 10575 10575 I AndroidRuntime: Using default boot image
+12-21 09:56:55.438 10575 10575 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:56:55.492 10575 10575 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:56:55.498 10575 10575 D AndroidRuntime: Shutting down VM
+12-21 09:56:58.124   523   843 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity (has extras)} from uid 2000
+12-21 09:57:00.681 10606 10606 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:00.683 10606 10606 I AndroidRuntime: Using default boot image
+12-21 09:57:00.683 10606 10606 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:00.753 10606 10606 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:02.620 10606 10606 D AndroidRuntime: Shutting down VM
+12-21 09:57:03.103 10625 10625 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:03.104 10625 10625 I AndroidRuntime: Using default boot image
+12-21 09:57:03.104 10625 10625 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:03.161 10625 10625 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:03.166 10625 10625 D AndroidRuntime: Shutting down VM
+12-21 09:57:04.555 10024 10024 I MuzikDepom: YouTube durumu: 0
+12-21 09:57:04.562   523  2286 I MediaFocusControl: requestAudioFocus() from uid/pid 10168/10024 clientId=android.media.AudioManager@5acc029q4.c@5d07fae callingPack=com.mehmetalisahin.muzikdepom.deneme req=1 flags=0x0 sdk=36
+12-21 09:57:04.596   523  2286 I ActivityManager: Killing 10291:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a168i2 (adj 0): isolated not needed
+12-21 09:57:04.597 10024 10024 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (10291) crash detected (code -1).
+12-21 09:57:04.600   523   690 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=58, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] (release request)
+12-21 09:57:04.674  9728  9728 I cr_media: Create MediaDrmBridge with level L3 and origin 1963FDC12D798093ACB21D9F1F8C919A
+12-21 09:57:04.793   523   523 D NotificationService: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168: granting content://settings/system/notification_sound
+12-21 09:57:04.793   523   523 D NotificationService: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168: granting content://settings/system/notification_sound
+12-21 09:57:04.802   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:04.802   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:04.813   756   756 D MediaResumeListener: Checking for service component for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:04.820   756   853 D MediaResumeListener: Testing if we can connect to ComponentInfo{com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.player.PlaybackService}
+12-21 09:57:04.929   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:04.929   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:04.977   756   756 D MediaResumeListener: Checking for service component for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:04.982   756   853 D MediaResumeListener: Testing if we can connect to ComponentInfo{com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.player.PlaybackService}
+12-21 09:57:04.985  9728  9728 I cr_media: Provisioning origin ID 1963FDC12D798093ACB21D9F1F8C919A
+12-21 09:57:04.986  9728  9728 E cr_media: EventListener: No session for event 1.
+12-21 09:57:05.174   756   853 D MediaResumeListener: yes we can resume with ComponentInfo{com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.player.PlaybackService}
+12-21 09:57:05.204  9728  9728 I cr_media: Create MediaDrmBridge with level L1 and origin 1963FDC12D798093ACB21D9F1F8C919A
+12-21 09:57:05.280  9728  9728 E cr_media: Security level L1 not supported!
+12-21 09:57:05.290  9728  9728 I cr_media: Create MediaDrmBridge with level L3 and origin BC3936E8A4B359853A3090845B5227EF
+12-21 09:57:05.388   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:05.388   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:05.455  9728  9728 I cr_media: Provisioning origin ID BC3936E8A4B359853A3090845B5227EF
+12-21 09:57:05.458  9728  9728 E cr_media: EventListener: No session for event 1.
+12-21 09:57:05.572  9728  9728 I cr_media: Create MediaDrmBridge with level L1 and origin BC3936E8A4B359853A3090845B5227EF
+12-21 09:57:05.658  9728  9728 E cr_media: Security level L1 not supported!
+12-21 09:57:05.689   523   570 I ActivityManager: Start proc 10659:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0ai1 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:1}
+12-21 09:57:05.761 10659 10659 I cr_ChildProcessService: Creating new ChildProcessService pid=10659
+12-21 09:57:05.802 10659 10678 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:05.802 10659 10678 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:05.852 10659 10678 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-21 09:57:05.854   523   839 I ActivityManager: Killing 10659:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a131i-8999 (adj 0): isolated not needed
+12-21 09:57:06.334   523   570 I ActivityManager: Start proc 10691:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0ai2 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:2}
+12-21 09:57:06.469 10691 10691 I cr_ChildProcessService: Creating new ChildProcessService pid=10691
+12-21 09:57:06.485   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:06.491   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:06.522 10691 10710 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:06.522 10691 10710 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:06.563   523   523 D MediaSessionService: Media button session is changed to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 09:57:06.564   737   737 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: token=com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:06.565   737   737 D AvrcpMediaPlayerList: setActivePlayer(): setting player to com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:06.589   737   737 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:06.589   737   737 D AvrcpMediaPlayerList: Already have a controller for the player: com.mehmetalisahin.muzikdepom.deneme, updating instead
+12-21 09:57:06.643   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=26184, speed=1.0, updated=563131, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:57:06.644   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:06.644   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=26184, speed=1.0, updated=563131, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:57:06.645   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:06.669   523   839 I ActivityManager: Killing 10691:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a131i-8998 (adj 0): isolated not needed
+12-21 09:57:06.718 10024 10040 I chatty  : uid=10168(com.mehmetalisahin.muzikdepom.deneme) identical 1 line
+12-21 09:57:06.888   523   570 I ActivityManager: Start proc 10716:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0ai3 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:3}
+12-21 09:57:06.900   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:06.900   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:06.959 10716 10716 I cr_ChildProcessService: Creating new ChildProcessService pid=10716
+12-21 09:57:06.992 10716 10736 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:06.992 10716 10736 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:07.076   523   843 I ActivityManager: Killing 10716:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0a131i-8997 (adj 0): isolated not needed
+12-21 09:57:07.241   523   839 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity (has extras)} from uid 2000
+12-21 09:57:07.571   523   570 I ActivityManager: Start proc 10752:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0ai4 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:4}
+12-21 09:57:07.651 10752 10752 I cr_ChildProcessService: Creating new ChildProcessService pid=10752
+12-21 09:57:07.687 10752 10770 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:07.687 10752 10770 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:07.773   523   839 I ActivityManager: Killing 10752:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0a131i-8996 (adj 0): isolated not needed
+12-21 09:57:08.605   523   570 I ActivityManager: Start proc 10776:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0ai5 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:5}
+12-21 09:57:08.695 10776 10776 I cr_ChildProcessService: Creating new ChildProcessService pid=10776
+12-21 09:57:08.738 10776 10794 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:08.738 10776 10794 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:08.776 10776 10794 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-21 09:57:08.777   523   839 I ActivityManager: Killing 10776:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0a131i-8995 (adj 0): isolated not needed
+12-21 09:57:09.863   523   570 I ActivityManager: Start proc 10806:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0ai6 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:6}
+12-21 09:57:09.910 10806 10806 I cr_ChildProcessService: Creating new ChildProcessService pid=10806
+12-21 09:57:09.958 10805 10805 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:09.991 10805 10805 I AndroidRuntime: Using default boot image
+12-21 09:57:09.991 10805 10805 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:10.006 10806 10824 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:10.006 10806 10824 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:10.043 10806 10824 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-21 09:57:10.045   523   679 I ActivityManager: Killing 10806:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0a131i-8994 (adj 0): isolated not needed
+12-21 09:57:10.195 10805 10805 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:11.313 10805 10805 D AndroidRuntime: Shutting down VM
+12-21 09:57:11.396   523   570 I ActivityManager: Start proc 10844:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0ai7 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:7}
+12-21 09:57:11.467 10844 10844 I cr_ChildProcessService: Creating new ChildProcessService pid=10844
+12-21 09:57:11.518 10844 10863 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:11.519 10844 10863 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:11.575 10844 10863 I chromium: [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+12-21 09:57:11.577   523   839 I ActivityManager: Killing 10844:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0a131i-8993 (adj 0): isolated not needed
+12-21 09:57:11.934 10873 10873 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:11.936 10873 10873 I AndroidRuntime: Using default boot image
+12-21 09:57:11.975 10873 10873 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:12.077 10873 10873 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:12.141 10873 10873 D AndroidRuntime: Shutting down VM
+12-21 09:57:12.222   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=568711, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:57:12.223   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:12.223   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=568713, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:57:12.223   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:12.223   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=568713, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:57:12.223   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:12.418   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:12.418   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:13.357   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=3648, speed=1.0, updated=569873, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:57:13.367   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:13.367   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=3648, speed=1.0, updated=569876, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:57:13.367   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.408 10891 10891 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:13.436 10891 10891 I AndroidRuntime: Using default boot image
+12-21 09:57:13.436 10891 10891 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:13.549 10891 10891 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:13.616   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:13.617   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:13.657 10891 10891 D AndroidRuntime: Shutting down VM
+12-21 09:57:13.768   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=570287, actions=7340027, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.772   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=570290, actions=7340027, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.777   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:13.777   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=570294, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.778   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.778   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=570295, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.778   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.778   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=570295, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.778   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.778   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=570295, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.779   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.783   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=570302, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.783   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.783   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=570303, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.784   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.789   756   756 V MediaTimeout: schedule timeout for 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:13.823   523   679 D ConnectivityService: requestNetwork for uid/pid:10168/10024 NetworkRequest [ TRACK_DEFAULT id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ]
+12-21 09:57:13.827   523   686 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:57:13.828   523   686 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:57:13.829  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:57:13.833 10024 10685 I chatty  : uid=10168(com.mehmetalisahin.muzikdepom.deneme) identical 2 lines
+12-21 09:57:13.871   523   570 I ActivityManager: Start proc 10909:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i3 for  {com.mehmetalisahin.muzikdepom.deneme/org.chromium.content.app.SandboxedProcessService0:1}
+12-21 09:57:13.935 10909 10909 I cr_ChildProcessService: Creating new ChildProcessService pid=10909
+12-21 09:57:13.953   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:13.953   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.955   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=570473, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:13.955   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:13.964 10909 10928 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:57:13.964 10909 10928 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:57:14.139   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:14.139   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:14.179   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:14.182   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:14.528 10024 10024 I MuzikDepom: YouTube durumu: -1
+12-21 09:57:14.528 10024 10024 I MuzikDepom: YouTube durumu: 3
+12-21 09:57:15.147 10024 10024 I MuzikDepom: YouTube durumu: 1
+12-21 09:57:18.194 10946 10946 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:18.195 10946 10946 I AndroidRuntime: Using default boot image
+12-21 09:57:18.195 10946 10946 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:18.246 10946 10946 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:19.282 10946 10946 D AndroidRuntime: Shutting down VM
+12-21 09:57:19.744 10965 10965 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:19.745 10965 10965 I AndroidRuntime: Using default boot image
+12-21 09:57:19.745 10965 10965 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:19.800 10965 10965 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:19.803   523   843 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_HEADSETHOOK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=576321, downTime=576321, deviceId=-1, source=0x0, displayId=-1 } to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 09:57:19.803   523   843 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_HEADSETHOOK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=576321, downTime=576321, deviceId=-1, source=0x0, displayId=-1 } to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 09:57:19.804 10965 10965 D AndroidRuntime: Shutting down VM
+12-21 09:57:20.107   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=2, position=0, buffered position=0, speed=0.0, updated=576626, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:20.108   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:20.113 10024 10024 I MuzikDepom: YouTube durumu: 2
+12-21 09:57:20.113   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:20.113   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:20.118   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=2, position=0, buffered position=2000, speed=0.0, updated=576638, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:20.118   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:20.315   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:20.315   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:20.332   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:20.349   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:22.255 10986 10986 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:22.257 10986 10986 I AndroidRuntime: Using default boot image
+12-21 09:57:22.257 10986 10986 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:22.305 10986 10986 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:23.326 10986 10986 D AndroidRuntime: Shutting down VM
+12-21 09:57:23.796 11010 11010 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:23.798 11010 11010 I AndroidRuntime: Using default boot image
+12-21 09:57:23.798 11010 11010 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:23.848 11010 11010 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:24.867 11010 11010 D AndroidRuntime: Shutting down VM
+12-21 09:57:25.328 11029 11029 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:25.330 11029 11029 I AndroidRuntime: Using default boot image
+12-21 09:57:25.330 11029 11029 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:25.377 11029 11029 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:25.380   523  2310 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_HEADSETHOOK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=581898, downTime=581898, deviceId=-1, source=0x0, displayId=-1 } to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 09:57:25.380   523  2310 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_HEADSETHOOK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=581898, downTime=581898, deviceId=-1, source=0x0, displayId=-1 } to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 09:57:25.380 11029 11029 D AndroidRuntime: Shutting down VM
+12-21 09:57:25.682   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=582202, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:57:25.687   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 09:57:25.687   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:57:25.688 10024 10024 I MuzikDepom: YouTube durumu: 1
+12-21 09:57:25.887   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:25.887   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:25.922   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:25.922   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:57:27.848 11052 11052 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:27.849 11052 11052 I AndroidRuntime: Using default boot image
+12-21 09:57:27.849 11052 11052 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:27.915 11052 11052 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:29.728 11052 11052 D AndroidRuntime: Shutting down VM
+12-21 09:57:30.192 11071 11071 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:30.193 11071 11071 I AndroidRuntime: Using default boot image
+12-21 09:57:30.193 11071 11071 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:30.248 11071 11071 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:30.250 11071 11071 D AndroidRuntime: Shutting down VM
+12-21 09:57:30.624   523  2538 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e45d327 u0 com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}, surfaceController Surface(name=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity)/@0xfbdd1c6
+12-21 09:57:35.628   523  2286 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity} from uid 2000
+12-21 09:57:35.632   523   679 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e45d327 u0 com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}, surfaceController Surface(name=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity)/@0xfbdd1c6
+12-21 09:57:39.214 11163 11163 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:39.215 11163 11163 I AndroidRuntime: Using default boot image
+12-21 09:57:39.215 11163 11163 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:39.269 11163 11163 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:40.730 11163 11163 D AndroidRuntime: Shutting down VM
+12-21 09:57:41.227 11182 11182 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:41.228 11182 11182 I AndroidRuntime: Using default boot image
+12-21 09:57:41.228 11182 11182 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:41.310 11182 11182 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:41.322 11182 11182 D AndroidRuntime: Shutting down VM
+12-21 09:57:42.803 11199 11199 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:42.805 11199 11199 I AndroidRuntime: Using default boot image
+12-21 09:57:42.805 11199 11199 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:42.854 11199 11199 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:44.766 11199 11199 D AndroidRuntime: Shutting down VM
+12-21 09:57:45.229 11220 11220 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:45.230 11220 11220 I AndroidRuntime: Using default boot image
+12-21 09:57:45.230 11220 11220 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:45.286 11220 11220 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:57:48.764 11220 11220 D AndroidRuntime: Shutting down VM
+12-21 09:57:49.227 11239 11239 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:49.228 11239 11239 I AndroidRuntime: Using default boot image
+12-21 09:57:49.229 11239 11239 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:49.278 11239 11239 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:49.282 11239 11239 D AndroidRuntime: Shutting down VM
+12-21 09:57:50.956 11254 11254 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:57:50.957 11254 11254 I AndroidRuntime: Using default boot image
+12-21 09:57:50.957 11254 11254 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:57:51.036 11254 11254 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:57:51.043 11254 11254 D AndroidRuntime: Shutting down VM
+12-21 09:57:51.389   523  2286 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e45d327 u0 com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}, surfaceController Surface(name=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity)/@0xfbdd1c6
+12-21 09:57:55.579   523   839 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity} from uid 2000
+12-21 09:57:55.583   523   679 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e45d327 u0 com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}, surfaceController Surface(name=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity)/@0xfbdd1c6
+12-21 09:57:58.106   523   839 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity (has extras)} from uid 2000
+12-21 09:58:00.650 11298 11298 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:58:00.651 11298 11298 I AndroidRuntime: Using default boot image
+12-21 09:58:00.651 11298 11298 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:58:00.731 11298 11298 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:58:02.739 11298 11298 D AndroidRuntime: Shutting down VM
+12-21 09:58:03.210 11317 11317 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:58:03.212 11317 11317 I AndroidRuntime: Using default boot image
+12-21 09:58:03.212 11317 11317 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:58:03.261 11317 11317 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:58:03.265 11317 11317 D AndroidRuntime: Shutting down VM
+12-21 09:58:30.258 11361 11361 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:58:30.260 11361 11361 I AndroidRuntime: Using default boot image
+12-21 09:58:30.260 11361 11361 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:58:30.320 11361 11361 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:58:30.333 11361 11361 D AndroidRuntime: Shutting down VM
+12-21 09:58:32.809 11381 11381 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:58:32.810 11381 11381 I AndroidRuntime: Using default boot image
+12-21 09:58:32.810 11381 11381 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:58:32.867 11381 11381 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:58:34.734 11381 11381 D AndroidRuntime: Shutting down VM
+12-21 09:58:35.197 11400 11400 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:58:35.198 11400 11400 I AndroidRuntime: Using default boot image
+12-21 09:58:35.198 11400 11400 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:58:35.249 11400 11400 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:58:35.252 11400 11400 D AndroidRuntime: Shutting down VM
+12-21 09:58:36.238   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=652757, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:36.239   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=652759, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:36.241   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:36.241   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=652761, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:36.241   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:58:36.241   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=652761, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:36.242   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:58:36.243   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=2, position=0, buffered position=0, speed=0.0, updated=652763, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:36.243   523   679 I MediaFocusControl: requestAudioFocus() from uid/pid 10168/10024 clientId=android.media.AudioManager@5acc029q4.c@5d07fae callingPack=com.mehmetalisahin.muzikdepom.deneme req=1 flags=0x0 sdk=36
+12-21 09:58:36.244   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:36.245   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=652764, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:36.247   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:36.247   756   756 V MediaTimeout: media timeout cancelled for  0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168, reason: playback started - PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=652764, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}, 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:36.252 10024 10024 I MuzikDepom: YouTube durumu: 2
+12-21 09:58:36.253   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:36.253   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:58:36.455   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:36.455   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:36.480   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:36.480   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:36.529   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:36.530   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:37.094   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=3528, speed=1.0, updated=653614, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:37.095   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:37.096   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=3528, speed=1.0, updated=653614, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:37.096   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:58:37.305   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:37.306   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:58:39.248 10024 10024 I MediaController: Release aec895d [AndroidXMedia3/1.8.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.session, media3.exoplayer, media3.decoder, media3.datasource, media3.datasource.okhttp, media3.extractor]
+12-21 09:58:42.831   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=5434, buffered position=78624, speed=1.0, updated=659351, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:42.833   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:45.836   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=8435, buffered position=78624, speed=1.0, updated=662355, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:45.837   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:48.839   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=11441, buffered position=78624, speed=1.0, updated=665359, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:48.841   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:51.843   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=14450, buffered position=78624, speed=1.0, updated=668363, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:51.844   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:54.847   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=17446, buffered position=78624, speed=1.0, updated=671367, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:54.849   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:58:57.851   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=20454, buffered position=78624, speed=1.0, updated=674371, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:58:57.852   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:00.854   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=23454, buffered position=78624, speed=1.0, updated=677374, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:00.856   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:03.857   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=26463, buffered position=78624, speed=1.0, updated=680377, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:03.859   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:08.807 11440 11440 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:59:08.809 11440 11440 I AndroidRuntime: Using default boot image
+12-21 09:59:08.809 11440 11440 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:59:08.862 11440 11440 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:59:08.868 11440 11440 D AndroidRuntime: Shutting down VM
+12-21 09:59:08.905   523   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
+12-21 09:59:09.037   523   690 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=62, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] (release request)
+12-21 09:59:09.038 10024 10024 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (10909) crash detected (code -1).
+12-21 09:59:09.042   523  2413 I ActivityManager: Killing 10909:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a168i3 (adj 0): isolated not needed
+12-21 09:59:09.050   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=31653, buffered position=104856, speed=1.0, updated=685569, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:09.052   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:12.001   523   832 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity} from uid 2000
+12-21 09:59:12.060   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=34664, buffered position=104856, speed=1.0, updated=688578, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:12.061   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:15.109   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=37707, buffered position=104856, speed=1.0, updated=691625, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:15.110   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:16.502   523   839 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity (has extras)} from uid 2000
+12-21 09:59:18.141   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=40734, buffered position=104856, speed=1.0, updated=694656, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:18.145   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:19.192 11504 11504 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:59:19.196 11504 11504 I AndroidRuntime: Using default boot image
+12-21 09:59:19.196 11504 11504 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:59:19.339 11504 11504 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:59:20.653 11504 11504 D AndroidRuntime: Shutting down VM
+12-21 09:59:21.193   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=43797, buffered position=104856, speed=1.0, updated=697713, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:21.206   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:21.421 11525 11525 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:59:21.451 11525 11525 I AndroidRuntime: Using default boot image
+12-21 09:59:21.451 11525 11525 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:59:21.560 11525 11525 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:59:21.665 11525 11525 D AndroidRuntime: Shutting down VM
+12-21 09:59:21.703   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=698222, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:21.726   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:21.727   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=698231, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:21.727   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:21.727   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=698237, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:21.728   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:21.980   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:21.980   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:22.721   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=1152, speed=1.0, updated=699241, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:22.730   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:22.731   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=1152, speed=1.0, updated=699242, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:22.731   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:22.903 11543 11543 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:59:22.927 11543 11543 I AndroidRuntime: Using default boot image
+12-21 09:59:22.931 11543 11543 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:59:23.095   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:23.095   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:23.193 11543 11543 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:59:23.283 11543 11543 D AndroidRuntime: Shutting down VM
+12-21 09:59:23.332   756   756 V MediaTimeout: schedule timeout for 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:23.335 10024 11421 I chatty  : uid=10168(com.mehmetalisahin.muzikdepom.deneme) identical 2 lines
+12-21 09:59:23.343   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=699843, actions=7340027, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.355   523   832 D ConnectivityService: requestNetwork for uid/pid:10168/10024 NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ]
+12-21 09:59:23.365  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:59:23.366   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:23.366   523   686 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:59:23.366   523   686 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 09:59:23.368   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=699848, actions=7340027, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.372   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=699852, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.372   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.372   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=699853, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.373   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.373   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=699853, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.373   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.375   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=699855, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.376   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.376   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=699855, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.377   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.377   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=699856, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.377   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.414   523   570 I ActivityManager: Start proc 11561:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0i4 for  {com.mehmetalisahin.muzikdepom.deneme/org.chromium.content.app.SandboxedProcessService0:2}
+12-21 09:59:23.480   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:23.481   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.490   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=700002, actions=7340029, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 09:59:23.490   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.490   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:23.490   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:23.501 11561 11561 I cr_ChildProcessService: Creating new ChildProcessService pid=11561
+12-21 09:59:23.538 11561 11580 I cr_LibraryLoader: Loaded native library version number "83.0.4103.106"
+12-21 09:59:23.538 11561 11580 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-21 09:59:23.674   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:23.674   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:23.750   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:23.750   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:24.134 10024 10024 I MuzikDepom: YouTube durumu: -1
+12-21 09:59:24.168 10024 10024 I MuzikDepom: YouTube durumu: 3
+12-21 09:59:24.765 10024 10024 I MuzikDepom: YouTube durumu: 1
+12-21 09:59:27.823 11596 11596 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:59:27.825 11596 11596 I AndroidRuntime: Using default boot image
+12-21 09:59:27.825 11596 11596 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:59:27.884 11596 11596 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 09:59:28.906 11596 11596 D AndroidRuntime: Shutting down VM
+12-21 09:59:29.369 11618 11618 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:59:29.370 11618 11618 I AndroidRuntime: Using default boot image
+12-21 09:59:29.370 11618 11618 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:59:29.435 11618 11618 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:59:29.437 11618 11618 D AndroidRuntime: Shutting down VM
+12-21 09:59:29.792   523  1292 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e45d327 u0 com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}, surfaceController Surface(name=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity)/@0xfee090f
+12-21 09:59:33.953 11651 11651 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 09:59:33.955 11651 11651 I AndroidRuntime: Using default boot image
+12-21 09:59:33.955 11651 11651 I AndroidRuntime: Leaving lock profiling enabled
+12-21 09:59:34.055 11651 11651 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 09:59:34.059 11651 11651 D AndroidRuntime: Shutting down VM
+12-21 09:59:34.954   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=711472, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:34.967   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=711476, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:34.970   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:34.974   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=711491, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:34.974   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:34.974   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=711492, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:34.974   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:34.980   523   679 I MediaFocusControl: requestAudioFocus() from uid/pid 10168/10024 clientId=android.media.AudioManager@5acc029q4.c@5d07fae callingPack=com.mehmetalisahin.muzikdepom.deneme req=1 flags=0x0 sdk=36
+12-21 09:59:34.981   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=2, position=0, buffered position=0, speed=0.0, updated=711492, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:34.982   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:34.982   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=711497, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:34.982   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:34.992 10024 10024 I MuzikDepom: YouTube durumu: 2
+12-21 09:59:35.014   756   756 V MediaTimeout: media timeout cancelled for  0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168, reason: playback started - PlaybackState {state=6, position=0, buffered position=0, speed=0.0, updated=711497, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}, 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:35.196   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:35.197   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:35.258   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:35.258   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:35.812   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=2640, speed=1.0, updated=712332, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:35.813   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:35.817   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=0, buffered position=2640, speed=1.0, updated=712333, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:35.819   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 09:59:36.031   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:36.031   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 09:59:37.980 10024 10024 I MediaController: Release ce2bd82 [AndroidXMedia3/1.8.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30] [media3.common, media3.session, media3.exoplayer, media3.decoder, media3.datasource, media3.datasource.okhttp, media3.extractor]
+12-21 09:59:41.621   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=5383, buffered position=78624, speed=1.0, updated=718140, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:41.622   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:44.624   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=8389, buffered position=78624, speed=1.0, updated=721144, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:44.627   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:47.628   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=11388, buffered position=78624, speed=1.0, updated=724148, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:47.630   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:50.631   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=14387, buffered position=78624, speed=1.0, updated=727151, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:50.633   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:53.633   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=17394, buffered position=78624, speed=1.0, updated=730153, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:53.634   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:56.637   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=20393, buffered position=78624, speed=1.0, updated=733156, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:56.638   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 09:59:59.640   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=23398, buffered position=78624, speed=1.0, updated=736160, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 09:59:59.641   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:02.644   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=26407, buffered position=78624, speed=1.0, updated=739164, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:02.645   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:07.650 11687 11687 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 10:00:07.651 11687 11687 I AndroidRuntime: Using default boot image
+12-21 10:00:07.651 11687 11687 I AndroidRuntime: Leaving lock profiling enabled
+12-21 10:00:07.709 11687 11687 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 10:00:07.714 11687 11687 D AndroidRuntime: Shutting down VM
+12-21 10:00:07.735   523   569 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.USER_PRESENT flg=0x24200010 } to com.android.chrome/org.chromium.chrome.browser.sharing.click_to_call.ClickToCallMessageHandler$PhoneUnlockedReceiver
+12-21 10:00:08.212   523   690 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=64, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] (release request)
+12-21 10:00:08.217 10024 10024 E chromium: [ERROR:aw_browser_terminator.cc(125)] Renderer process (11561) crash detected (code -1).
+12-21 10:00:08.220   523  2310 I ActivityManager: Killing 11561:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a168i4 (adj 0): isolated not needed
+12-21 10:00:08.282   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=32006, buffered position=104856, speed=1.0, updated=744765, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:08.347   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:10.765   523  2310 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity} from uid 2000
+12-21 10:00:10.779   523   679 V WindowManager: Orientation start waiting for draw, mDrawState=DRAW_PENDING in Window{e45d327 u0 com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}, surfaceController Surface(name=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity)/@0x171fe62
+12-21 10:00:11.376   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=35128, buffered position=104856, speed=1.0, updated=747895, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:11.389   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:13.449 11735 11735 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 10:00:13.451 11735 11735 I AndroidRuntime: Using default boot image
+12-21 10:00:13.451 11735 11735 I AndroidRuntime: Leaving lock profiling enabled
+12-21 10:00:13.602 11735 11735 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 10:00:13.612   523   557 D MediaSessionService: Sending KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=750124, downTime=750124, deviceId=-1, source=0x0, displayId=-1 } to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 10:00:13.664   523   843 D MediaSessionService: Sending KeyEvent { action=ACTION_UP, keyCode=KEYCODE_MEDIA_PAUSE, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=750124, downTime=750124, deviceId=-1, source=0x0, displayId=-1 } to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 10:00:13.668 11735 11735 D AndroidRuntime: Shutting down VM
+12-21 10:00:13.669   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=2, position=37418, buffered position=104856, speed=0.0, updated=750181, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:13.710   756   756 V MediaTimeout: schedule timeout for 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:13.741   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:13.746   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=2, position=37418, buffered position=104856, speed=0.0, updated=750184, actions=7339997, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:13.747   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:13.933   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:13.933   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:16.132   523  1292 I ActivityManager: Force stopping com.mehmetalisahin.muzikdepom.deneme appid=10168 user=0: from pid 11752
+12-21 10:00:16.132   523  1292 I ActivityManager: Killing 10024:com.mehmetalisahin.muzikdepom.deneme/u0a168 (adj 0): stop com.mehmetalisahin.muzikdepom.deneme due to from pid 11752
+12-21 10:00:16.133   523  1292 W ActivityTaskManager: Force removing ActivityRecord{6fc6b43 u0 com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity t13 f}}: app died, no saved state
+12-21 10:00:16.147   756   756 D MediaDataManager: Not removing 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168 because resumable
+12-21 10:00:16.148   756   756 D MediaTimeout: migrating key 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168 to com.mehmetalisahin.muzikdepom.deneme, for resumption
+12-21 10:00:16.148   756   756 V MediaTimeout: schedule timeout for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:16.165   523  2310 D MediaSessionService: Media button session is changed to null
+12-21 10:00:16.166   737   737 W AvrcpMediaPlayerWrapper: The session was destroyed com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:16.166   737   737 D AvrcpMediaPlayerList: sessionUpdatedCallback(): packageName: com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:16.166   523  1830 D ConnectivityService: ConnectivityService NetworkRequestInfo binderDied(NetworkRequest [ TRACK_DEFAULT id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ], android.os.BinderProxy@2b5b372)
+12-21 10:00:16.166   523   690 D ConnectivityService: releasing NetworkRequest [ TRACK_DEFAULT id=57, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] (release request)
+12-21 10:00:16.166   737   737 D AvrcpMediaPlayerList: Removing media player com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:16.166   737   737 D AvrcpMediaPlayerList: com.mehmetalisahin.muzikdepom.deneme doesn't have a browse service. Recycle player ID.
+12-21 10:00:18.168   523   679 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity} from uid 2000
+12-21 10:00:18.198   523   570 I ActivityManager: Start proc 11767:com.mehmetalisahin.muzikdepom.deneme/u0a168 for pre-top-activity {com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity}
+12-21 10:00:18.532 11767 11790 I TetheringManager: registerTetheringEventCallback:com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:19.349   523   568 D ArtManagerInternalImpl: /data/misc/iorapd/com.mehmetalisahin.muzikdepom.deneme/1/com.mehmetalisahin.muzikdepom.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-21 10:00:19.349   523   568 I ActivityTaskManager: Displayed com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.MainActivity: +1s168ms
+12-21 10:00:19.510 11767 11767 I ExoPlayerImpl: Init fa5e375 [AndroidXMedia3/1.8.0] [generic_x86_64_arm64, sdk_gphone_x86_64, Google, 30]
+12-21 10:00:19.563   523  2537 D MediaSessionService: Media button session is changed to com.mehmetalisahin.muzikdepom.deneme/androidx.media3.session.id. (userId=0)
+12-21 10:00:19.575   737   737 I AvrcpMediaPlayerList: Adding wrapped media player: com.mehmetalisahin.muzikdepom.deneme at key: 1
+12-21 10:00:19.575   737   737 I AvrcpMediaPlayerList: onMediaKeyEventSessionChanged: token=com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:19.575   737   737 D AvrcpMediaPlayerList: setActivePlayer(): setting player to com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:19.597   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no queue
+12-21 10:00:19.605   523  2411 D ConnectivityService: requestNetwork for uid/pid:10168/11767 NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ]
+12-21 10:00:19.606   523   686 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 10:00:19.606   523   686 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 10:00:19.606  1104  1104 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=66, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10168 AdministratorUids: [] RequestorUid: 10168 RequestorPackageName: com.mehmetalisahin.muzikdepom.deneme] ] with score 60 and providerId 3
+12-21 10:00:19.607   737   737 D AvrcpMediaPlayerList: onActiveSessionsChanged: controller: com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:19.607   737   737 D AvrcpMediaPlayerList: Already have a controller for the player: com.mehmetalisahin.muzikdepom.deneme, updating instead
+12-21 10:00:19.984   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=0, buffered position=0, speed=0.0, updated=756498, actions=7339653, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=0, error=null}
+12-21 10:00:19.988   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:20.196   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no queue
+12-21 10:00:20.230   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:20.230   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=37418, buffered position=37418, speed=0.0, updated=756726, actions=7339669, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:20.230   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:20.230   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=37418, buffered position=37418, speed=0.0, updated=756727, actions=7339669, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:20.230   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:20.230   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=0, position=37418, buffered position=37418, speed=0.0, updated=756727, actions=7339669, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:20.230   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:23.174   450 11762 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/com.mehmetalisahin.muzikdepom.deneme/1/com.mehmetalisahin.muzikdepom.MainActivity/raw_traces/1797847223173974307.perfetto_trace.pb
+12-21 10:00:24.051 11767 11817 D ProfileInstaller: Skipping profile installation for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:26.735 11823 11823 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 10:00:26.736 11823 11823 I AndroidRuntime: Using default boot image
+12-21 10:00:26.737 11823 11823 I AndroidRuntime: Leaving lock profiling enabled
+12-21 10:00:26.786 11823 11823 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 10:00:27.853 11823 11823 D AndroidRuntime: Shutting down VM
+12-21 10:00:28.325 11846 11846 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 10:00:28.326 11846 11846 I AndroidRuntime: Using default boot image
+12-21 10:00:28.326 11846 11846 I AndroidRuntime: Leaving lock profiling enabled
+12-21 10:00:28.375 11846 11846 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-21 10:00:29.409 11846 11846 D AndroidRuntime: Shutting down VM
+12-21 10:00:29.872 11865 11865 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-21 10:00:29.873 11865 11865 I AndroidRuntime: Using default boot image
+12-21 10:00:29.873 11865 11865 I AndroidRuntime: Leaving lock profiling enabled
+12-21 10:00:29.922 11865 11865 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-21 10:00:29.928 11865 11865 D AndroidRuntime: Shutting down VM
+12-21 10:00:29.943   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=2, position=37418, buffered position=37418, speed=0.0, updated=766463, actions=7339669, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:29.945   523  2412 I MediaFocusControl: requestAudioFocus() from uid/pid 10168/11767 clientId=android.media.AudioManager@967a471q4.c@5a1a256 callingPack=com.mehmetalisahin.muzikdepom.deneme req=1 flags=0x0 sdk=36
+12-21 10:00:29.954   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:29.955   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=37418, buffered position=37418, speed=0.0, updated=766464, actions=7339667, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:29.955   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:29.958   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:29.959   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:30.158   523   523 D NotificationService: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168: granting content://settings/system/notification_sound
+12-21 10:00:30.158   523   523 D NotificationService: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168: granting content://settings/system/notification_sound
+12-21 10:00:30.166   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:30.177   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:30.180   756   756 D MediaResumeListener: Checking for service component for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:30.196   756   853 D MediaResumeListener: Testing if we can connect to ComponentInfo{com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.player.PlaybackService}
+12-21 10:00:30.221   756   756 D MediaResumeListener: Checking for service component for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:30.223   756   853 D MediaResumeListener: Testing if we can connect to ComponentInfo{com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.player.PlaybackService}
+12-21 10:00:30.343   756   853 D MediaResumeListener: yes we can resume with ComponentInfo{com.mehmetalisahin.muzikdepom.deneme/com.mehmetalisahin.muzikdepom.player.PlaybackService}
+12-21 10:00:32.080   737   737 V AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:32.081   737   737 W AvrcpMediaPlayerWrapper: onQueueChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:32.108   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=37418, buffered position=37418, speed=0.0, updated=768619, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:32.109   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:32.369   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:32.369   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:33.003   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=6, position=37418, buffered position=37418, speed=0.0, updated=769523, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:33.003   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:33.555   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=37440, buffered position=58680, speed=1.0, updated=770072, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:33.557   737   737 V AvrcpMediaPlayerWrapper: trySendMediaUpdate(): Metadata has been updated for com.mehmetalisahin.muzikdepom.deneme
+12-21 10:00:33.562   737   737 V AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme : PlaybackState {state=3, position=37440, buffered position=58680, speed=1.0, updated=770081, actions=7339995, custom actions=[Action:mName='Beğen, mIcon=2130968604, mExtras=Bundle[mParcelledData.dataSize=140]], active item id=1, error=null}
+12-21 10:00:33.563   737   737 W AvrcpMediaPlayerWrapper: onPlaybackStateChanged(): com.mehmetalisahin.muzikdepom.deneme tried to update with no new data
+12-21 10:00:33.847   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
+12-21 10:00:33.848   756   756 D InterruptionStateProvider: No alerting: filtered notification: 0|com.mehmetalisahin.muzikdepom.deneme|1001|null|10168
