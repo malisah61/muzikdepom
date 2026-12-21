@@ -161,6 +161,16 @@ def crashes():
     return log if PKG in log else ""
 
 
+def scroll_up_to(text, tries=6):
+    """Sayfayı başa doğru kaydırıp yazıyı ekranda arar (yavaş emülatörde tek kaydırma yetmiyor)."""
+    for _ in range(tries):
+        if find(text) is not None:
+            return True
+        shell("input swipe 540 700 540 2000 300")
+        time.sleep(1.2)
+    return find(text) is not None
+
+
 def back_to_app():
     shell(f"am start -n {MAIN}")
     time.sleep(2.5)
@@ -198,7 +208,8 @@ def test_home():
 
 
 def test_stream_in_background():
-    tap_text("Ara")
+    back_to_app()
+    to_tab("Ara")
     time.sleep(2)
     shot("04-ara")
     tap_text("Pop")
@@ -255,8 +266,7 @@ def test_turkish():
     """Türkçe türler: sayfa açılıyor, ilk birkaç radyodan en az ikisi gerçekten çalıyor mu?"""
     back_to_app()
     to_tab("Ana sayfa")
-    shell("input swipe 540 600 540 2000 250")
-    time.sleep(1)
+    scroll_up_to("Arabesk")
     tap_text("Arabesk")
     time.sleep(3)
     shot("08-arabesk")
@@ -287,8 +297,7 @@ def test_turkish():
 def test_radio():
     back_to_app()
     to_tab("Ana sayfa")
-    shell("input swipe 540 600 540 2000 250")
-    time.sleep(1)
+    scroll_up_to("Türkiye radyoları")
     tree = nodes()
     title = find("Türkiye radyoları", tree=tree)
     if title is None:
